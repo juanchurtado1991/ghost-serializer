@@ -27,7 +27,8 @@ import com.ghost.serialization.writer.strings.GhostJsonStringWriter
  * `.reset`; capacity above this is released instead of kept for reuse on the same thread.
  * @property maxWarmCharWriteBufferCapacity Max retained capacity for `FlatCharArrayWriter`
  * after `.reset`. Smaller than [maxWarmWriteBufferCapacity] since the char writer only serves
- * `ghostInternalEncodeToString`, where huge String outputs are rare.
+ * `ghostInternalEncodeToString`, where huge String outputs are rare. Also the largest input the
+ * pooled `GhostJsonStringReader` keeps between calls.
  * @property encodeToStringViaUtf8Bytes When true, [com.ghost.serialization.Ghost.encodeToString]
  * goes through the UTF-8 flat writer + byte-to-String conversion instead of
  * [com.ghost.serialization.writer.strings.GhostJsonStringWriter] +

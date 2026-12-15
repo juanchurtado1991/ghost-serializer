@@ -24,5 +24,9 @@ actual fun <T> ghostProtoInternalUseFlatReader(
         length = length
     )
 
-    return block(reader).also { reader.requireEndOfInput() }
+    try {
+        return block(reader).also { reader.requireEndOfInput() }
+    } finally {
+        reader.releaseInput()
+    }
 }

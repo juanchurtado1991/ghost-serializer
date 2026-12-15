@@ -3,6 +3,7 @@
 package com.ghost.serialization.yaml
 
 import com.ghost.serialization.InternalGhostApi
+import com.ghost.serialization.parser.bytes.RELEASED_INPUT
 import com.ghost.serialization.parser.yaml.GhostYamlFlatReader
 import com.ghost.serialization.parser.yaml.reset
 import com.ghost.serialization.writer.bytes.FlatByteArrayWriter
@@ -24,7 +25,11 @@ actual fun <T> ghostYamlInternalUseFlatReader(
     } else {
         reader.reset(newData = bytes)
     }
-    return block(reader)
+    try {
+        return block(reader)
+    } finally {
+        reader.reset(newData = RELEASED_INPUT)
+    }
 }
 
 @InternalGhostApi

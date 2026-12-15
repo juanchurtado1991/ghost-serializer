@@ -150,6 +150,18 @@ class GhostJsonStringReader(
         return nextTokenByte
     }
 
+    /**
+     * Drops an oversized input so a pooled reader does not keep the last payload alive between
+     * calls. Up to [GhostHeuristics.maxWarmCharWriteBufferCapacity] chars stay warm for reuse.
+     */
+    internal fun releaseInput() {
+        invalidateUtf8Cache()
+        if (rawChars.size > GhostHeuristics.maxWarmCharWriteBufferCapacity) {
+            rawChars = CharArray(0)
+            reset(newData = "")
+        }
+    }
+
     @Suppress("StringReferentialEquality")
     fun requireEndOfInput() {
         if (peekNextToken() != SCN.MATCH_END) {
@@ -266,9 +278,8 @@ class GhostJsonStringReader(
                 var columnNumber = 0
                 var lineNumber = 0
                 var byteIndex = 0
-                val chars = rawChars
                 while (byteIndex < errorEnd) {
-                    if (chars[byteIndex].code == TOK.NEWLINE_INT) {
+                    if (localData[byteIndex].code == TOK.NEWLINE_INT) {
                         lineNumber++
                         columnNumber = 0
                     } else {

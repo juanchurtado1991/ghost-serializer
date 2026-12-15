@@ -121,7 +121,11 @@ actual fun <T> ghostInternalUseFlatReader(
                 .also { cachedFlatReader = it }
 
         reader.resetSlice(buffer = data, offset = offset, length = length)
-        block(reader).also { reader.requireEndOfInput() }
+        try {
+            block(reader).also { reader.requireEndOfInput() }
+        } finally {
+            reader.releaseInput()
+        }
     }
 }
 
@@ -134,7 +138,11 @@ actual fun <T> ghostInternalUseSource(
             .also { cachedSourceReader = it }
 
     reader.reset(okioSource = prepareUtf8JsonSource(source = source))
-    return block(reader).also { reader.requireEndOfInput() }
+    try {
+        return block(reader).also { reader.requireEndOfInput() }
+    } finally {
+        reader.releaseInput()
+    }
 }
 
 actual fun <T> ghostInternalUseStringReader(
@@ -146,5 +154,9 @@ actual fun <T> ghostInternalUseStringReader(
             .also { cachedStringReader = it }
 
     reader.reset(newData = json)
-    return block(reader).also { reader.requireEndOfInput() }
+    try {
+        return block(reader).also { reader.requireEndOfInput() }
+    } finally {
+        reader.releaseInput()
+    }
 }
