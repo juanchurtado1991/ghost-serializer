@@ -45,7 +45,8 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants 
  * @property strictMode When true, rejects unknown/unmapped fields and enforces strict comma
  * validation; `false` favors lenient parsing performance.
  * @property materializeRawJsonCaptures When true, [captureRawJson] copies into an owned array
- * instead of slicing [rawData]; set by the [GhostJsonStringReader] deserialize bridge.
+ * instead of slicing [rawData]. Required whenever [rawData] is a pooled buffer, which the next decode
+ * overwrites while the captured value is still in use; [releaseInput] turns it off again.
  * @property source String-decoding backend ([GhostSource.decodeJsonStringRange]); built via
  * [createByteArraySource] so JVM/Android use ISO-8859-1 for known 7-bit spans. Typed as
  * [ByteArrayGhostSource] so [resetSlice] can rebind its buffer without reallocating.
@@ -255,6 +256,7 @@ open class GhostJsonFlatReader(
             offset = 0,
             length = 0
         )
+        materializeRawJsonCaptures = false
     }
 
     fun requireEndOfInput() {
