@@ -357,7 +357,7 @@ class GhostJsonReader(
                     end = errorPosition
                 )
             },
-            path = errorPath,
+            computePath = { errorPath },
             hint = message.hintForJsonError(),
         )
     }
