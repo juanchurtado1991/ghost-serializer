@@ -2,6 +2,7 @@ package com.ghost.serialization.proto
 
 import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.parser.proto.GhostProtoJsonFlatReader
+import com.ghost.serialization.take
 
 private val flatProtoReaderPool = ThreadLocal<GhostProtoJsonFlatReader>()
 
@@ -12,9 +13,7 @@ actual fun <T> ghostProtoInternalUseFlatReader(
     length: Int,
     block: (GhostProtoJsonFlatReader) -> T
 ): T {
-    val reader = flatProtoReaderPool.get()
-        ?: GhostProtoJsonFlatReader(rawData = bytes)
-            .also { flatProtoReaderPool.set(it) }
+    val reader = flatProtoReaderPool.take() ?: GhostProtoJsonFlatReader(rawData = bytes)
 
     reader.resetSlice(
         buffer = bytes,
@@ -26,5 +25,6 @@ actual fun <T> ghostProtoInternalUseFlatReader(
         return block(reader).also { reader.requireEndOfInput() }
     } finally {
         reader.releaseInput()
+        flatProtoReaderPool.set(reader)
     }
 }
