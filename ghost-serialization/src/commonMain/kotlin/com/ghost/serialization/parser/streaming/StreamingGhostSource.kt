@@ -8,6 +8,7 @@ import com.ghost.serialization.parser.bytes.ghostReadLong8
 import com.ghost.serialization.parser.common.AbstractGhostSource
 import com.ghost.serialization.parser.common.GhostHeuristics
 import com.ghost.serialization.parser.common.GhostSource
+import com.ghost.serialization.parser.common.createByteArraySource
 import com.ghost.serialization.parser.common.isEscapeOrControlByte
 import com.ghost.serialization.parser.common.isNonWhitespace
 import com.ghost.serialization.parser.common.rollingHashImpl
@@ -45,6 +46,7 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants 
  * [IndexOutOfBoundsException].
  *
  * [bufferStart]/[bufferEnd] bound the currently cached [bufferBytes] window as absolute indices;
+ * [windowSource] decodes strings that lie inside that window with the platform's in-memory decoder;
  * [tempBuffer] is reused across every [getSlow] and [decodeToString] call to avoid
  * per-operation allocations.
  */
@@ -55,6 +57,7 @@ class StreamingGhostSource(val okioSource: BufferedSource) : AbstractGhostSource
     private val tempBuffer = Buffer()
     override val size: Int get() = Int.MAX_VALUE
     private val bufferBytes = ByteArray(WR.STREAMING_BUFFER_SIZE)
+    private val windowSource = createByteArraySource(data = bufferBytes)
     private var bufferStart = -1
     private var bufferEnd = -1
 
@@ -175,6 +178,23 @@ class StreamingGhostSource(val okioSource: BufferedSource) : AbstractGhostSource
         return okioSource.rangeEquals((start - discarded).toLong(), expected)
     }
 
+    override fun decodeJsonStringRange(
+        start: Int,
+        end: Int,
+        isKnown7BitContent: Boolean
+    ): String {
+        val windowStart = bufferStart
+        val isInsideWindow = start >= windowStart && end <= bufferEnd
+        if (!isInsideWindow) {
+            return decodeToString(start = start, end = end)
+        }
+        return windowSource.decodeJsonStringRange(
+            start = start - windowStart,
+            end = end - windowStart,
+            isKnown7BitContent = isKnown7BitContent
+        )
+    }
+
     override fun decodeToString(start: Int, end: Int): String {
         val length = end - start
         val segmentStart = bufferStart
@@ -196,6 +216,16 @@ class StreamingGhostSource(val okioSource: BufferedSource) : AbstractGhostSource
         buffer.copyTo(tempBuffer, (start - discarded).toLong(), length.toLong())
         return tempBuffer.readUtf8(length.toLong())
     }
+
+    override fun decodeUtf8(
+        bytes: ByteArray,
+        start: Int,
+        end: Int
+    ): String = windowSource.decodeUtf8(
+        bytes = bytes,
+        start = start,
+        end = end
+    )
 
     override fun findNextNonWhitespace(position: Int, limit: Int): Int {
         var currentPosition = position
