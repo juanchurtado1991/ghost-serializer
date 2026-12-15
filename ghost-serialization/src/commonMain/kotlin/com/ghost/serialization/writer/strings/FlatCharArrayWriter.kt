@@ -195,6 +195,20 @@ class FlatCharArrayWriter(private val initialCapacity: Int = INITIAL_WRITE_BUFFE
         size += length
     }
 
+    /** Writes the first [length] bytes of [bytes], which must be ASCII, as chars. */
+    fun writeAscii(
+        bytes: ByteArray,
+        length: Int
+    ) {
+        ensureCapacity(length)
+        val backingArray = array
+        val start = size
+        for (i in 0 until length) {
+            backingArray[start + i] = bytes[i].toInt().toChar()
+        }
+        size = start + length
+    }
+
     fun writeDotZero() {
         ensureCapacity(2)
         val backingArray = array
