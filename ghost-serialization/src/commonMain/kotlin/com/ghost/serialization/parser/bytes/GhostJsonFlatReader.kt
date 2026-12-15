@@ -248,6 +248,15 @@ open class GhostJsonFlatReader(
         return nextTokenByte
     }
 
+    /** Drops the input so a pooled reader does not keep the last payload alive between calls. */
+    internal fun releaseInput() {
+        resetSlice(
+            buffer = RELEASED_INPUT,
+            offset = 0,
+            length = 0
+        )
+    }
+
     fun requireEndOfInput() {
         if (peekNextToken() != SCN.MATCH_END) {
             throwError(message = EM.ERR_EXPECTED_EOF)
@@ -369,7 +378,7 @@ open class GhostJsonFlatReader(
                 var lineNumber = 0
                 var byteIndex = 0
                 while (byteIndex < errorEnd) {
-                    if ((rawData[byteIndex].toInt() and TOK.BYTE_MASK) == TOK.NEWLINE_INT) {
+                    if ((localData[byteIndex].toInt() and TOK.BYTE_MASK) == TOK.NEWLINE_INT) {
                         lineNumber++
                         columnNumber = 0
                     } else {

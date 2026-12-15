@@ -8,6 +8,7 @@ import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.exception.GhostJsonException
 import com.ghost.serialization.exception.hintForJsonError
 import com.ghost.serialization.parser.bytes.ByteArrayGhostSource
+import com.ghost.serialization.parser.bytes.RELEASED_INPUT
 import com.ghost.serialization.parser.common.GhostDiscriminatorPeeker
 import com.ghost.serialization.parser.common.GhostHeuristics
 import com.ghost.serialization.parser.common.narrowToByte
@@ -493,6 +494,11 @@ class GhostJsonReader(
                 (digitValue1 shl SCN.SHIFT_8) or
                 (digitValue2 shl SCN.SHIFT_4) or
                 digitValue3
+    }
+
+    /** Drops the source so a pooled reader does not keep the last stream alive between calls. */
+    internal fun releaseInput() {
+        reset(newSource = createByteArraySource(data = RELEASED_INPUT))
     }
 
     fun reset(newData: ByteArray, newLimit: Int = newData.size) {

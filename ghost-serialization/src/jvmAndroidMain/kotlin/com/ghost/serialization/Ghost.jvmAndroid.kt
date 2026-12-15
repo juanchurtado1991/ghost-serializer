@@ -110,7 +110,11 @@ actual fun <T> ghostInternalUseFlatReader(
                 .also { flatReaderPool.set(it) }
 
         reader.resetSlice(buffer = data, offset = offset, length = length)
-        block(reader).also { reader.requireEndOfInput() }
+        try {
+            block(reader).also { reader.requireEndOfInput() }
+        } finally {
+            reader.releaseInput()
+        }
     }
 }
 
@@ -123,7 +127,11 @@ actual fun <T> ghostInternalUseSource(
             .also { sourceReaderPool.set(it) }
 
     reader.reset(prepareUtf8JsonSource(source = source))
-    return block(reader).also { reader.requireEndOfInput() }
+    try {
+        return block(reader).also { reader.requireEndOfInput() }
+    } finally {
+        reader.releaseInput()
+    }
 }
 
 actual fun <T> ghostInternalUseStringReader(
@@ -135,5 +143,9 @@ actual fun <T> ghostInternalUseStringReader(
             .also { stringReaderPool.set(it) }
 
     reader.reset(json)
-    return block(reader).also { reader.requireEndOfInput() }
+    try {
+        return block(reader).also { reader.requireEndOfInput() }
+    } finally {
+        reader.releaseInput()
+    }
 }

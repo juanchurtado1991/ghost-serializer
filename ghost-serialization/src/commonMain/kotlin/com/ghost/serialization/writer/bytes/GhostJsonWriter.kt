@@ -520,6 +520,11 @@ class GhostJsonWriter private constructor(
             }
         }
 
+        val flat = flatSink
+        if (flat != null) {
+            flat.writeQuotedEscaped(text = value, plainPrefixLength = breakIndex)
+            return
+        }
         writeStringValueRawSlow(value = value, length = length, breakIndex = breakIndex)
     }
 
