@@ -14,9 +14,8 @@ actual fun <T> ghostProtoInternalUseFlatReader(
     length: Int,
     block: (GhostProtoJsonFlatReader) -> T
 ): T {
-    val reader = cachedProtoReader
-        ?: GhostProtoJsonFlatReader(rawData = bytes)
-            .also { cachedProtoReader = it }
+    val reader = cachedProtoReader ?: GhostProtoJsonFlatReader(rawData = bytes)
+    cachedProtoReader = null
 
     reader.resetSlice(
         buffer = bytes,
@@ -28,5 +27,6 @@ actual fun <T> ghostProtoInternalUseFlatReader(
         return block(reader).also { reader.requireEndOfInput() }
     } finally {
         reader.releaseInput()
+        cachedProtoReader = reader
     }
 }

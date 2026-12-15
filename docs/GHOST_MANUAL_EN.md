@@ -1479,10 +1479,12 @@ actual fun ghostInternalEncodeWithWriter(
     val pair = acquireFlatWriterPair()
     block(pair.writer)
     val result = pair.byteWriter.toByteArray()
-    pair.byteWriter.reset()
+    releaseFlatWriterPair(pair)
     return result
 }
 ```
+
+A reader or writer leaves its pool while in use, so a serializer can call Ghost itself: the inner call gets its own instance.
 
 **discoverRegistries()** on JVM:
 

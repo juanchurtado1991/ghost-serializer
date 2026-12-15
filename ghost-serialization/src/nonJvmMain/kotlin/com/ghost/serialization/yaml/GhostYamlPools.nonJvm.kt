@@ -24,17 +24,15 @@ actual fun <T> ghostYamlInternalUseFlatReader(
     bytes: ByteArray,
     block: (GhostYamlFlatReader) -> T
 ): T {
-    var reader = cachedReader
-    if (reader == null) {
-        reader = GhostYamlFlatReader(rawData = bytes)
-        cachedReader = reader
-    } else {
-        reader.reset(newData = bytes)
-    }
+    val cached = cachedReader
+    cachedReader = null
+    cached?.reset(newData = bytes)
+    val reader = cached ?: GhostYamlFlatReader(rawData = bytes)
     try {
         return block(reader)
     } finally {
         reader.reset(newData = RELEASED_INPUT)
+        cachedReader = reader
     }
 }
 
@@ -44,14 +42,19 @@ actual fun <T> ghostYamlInternalUseFlatWriter(
 ): T {
     var writer = cachedWriter
     var buffer = cachedWriterBuffer
+    cachedWriter = null
+    cachedWriterBuffer = null
     if (writer == null || buffer == null) {
         buffer = FlatByteArrayWriter()
         writer = GhostYamlWriter(flatBuffer = buffer)
-        cachedWriter = writer
-        cachedWriterBuffer = buffer
     } else {
         writer.reset()
         buffer.reset()
     }
-    return block(writer, buffer)
+    try {
+        return block(writer, buffer)
+    } finally {
+        cachedWriter = writer
+        cachedWriterBuffer = buffer
+    }
 }

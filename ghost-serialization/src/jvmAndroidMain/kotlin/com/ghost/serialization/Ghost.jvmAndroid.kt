@@ -20,16 +20,24 @@ private val sourceReaderPool = ThreadLocal<GhostJsonReader>()
 @PublishedApi
 internal val writerPool = ThreadLocal<WriterSinkPair>()
 
-/** Per-thread [WriterSinkPair], reset for a fresh encode
- *  the buffer survives across calls so it only grows once and stays warm. */
+/**
+ * Takes this thread's [WriterSinkPair] out of the pool, reset for a fresh encode; [releaseFlatWriterPair]
+ * puts it back. The buffer survives across calls so it only grows once and stays warm.
+ */
 @PublishedApi
 internal fun acquireFlatWriterPair(): WriterSinkPair {
-    val pair = writerPool.get() ?: WriterSinkPair()
-            .also { writerPool.set(it) }
-
+    val pair = writerPool.take() ?: return WriterSinkPair()
     pair.writer.reset()
     pair.byteWriter.reset()
     return pair
+}
+
+@PublishedApi
+internal fun releaseFlatWriterPair(
+    pair: WriterSinkPair
+) {
+    pair.byteWriter.reset()
+    writerPool.set(pair)
 }
 
 actual fun <K, V> createAtomicMap(): MutableMap<K, V> = ConcurrentHashMap()
@@ -41,12 +49,18 @@ internal val stringWriterPool = ThreadLocal<WriterStringPair>()
 
 @PublishedApi
 internal fun acquireStringWriterPair(): WriterStringPair {
-    val pair = stringWriterPool.get() ?: WriterStringPair()
-        .also { stringWriterPool.set(it) }
-
+    val pair = stringWriterPool.take() ?: return WriterStringPair()
     pair.writer.reset()
     pair.charWriter.reset()
     return pair
+}
+
+@PublishedApi
+internal fun releaseStringWriterPair(
+    pair: WriterStringPair
+) {
+    pair.charWriter.reset()
+    stringWriterPool.set(pair)
 }
 
 @InternalGhostApi
@@ -55,7 +69,7 @@ actual inline fun ghostInternalEncodeAndDiscard(
 ) {
     val pair = acquireFlatWriterPair()
     block(pair.writer)
-    pair.byteWriter.reset()
+    releaseFlatWriterPair(pair = pair)
 }
 
 @InternalGhostApi
@@ -70,7 +84,7 @@ actual inline fun ghostInternalEncodeAndDrainTo(
         0,
         pair.byteWriter.size
     )
-    pair.byteWriter.reset()
+    releaseFlatWriterPair(pair = pair)
 }
 
 @InternalGhostApi
@@ -84,7 +98,7 @@ actual inline fun ghostInternalEncodeToString(
         0,
         pair.charWriter.size
     )
-    pair.charWriter.reset()
+    releaseStringWriterPair(pair = pair)
     return result
 }
 
@@ -95,7 +109,7 @@ actual inline fun ghostInternalEncodeWithWriter(
     val pair = acquireFlatWriterPair()
     block(pair.writer)
     val result = pair.byteWriter.toByteArray()
-    pair.byteWriter.reset()
+    releaseFlatWriterPair(pair = pair)
     return result
 }
 
@@ -105,15 +119,14 @@ actual fun <T> ghostInternalUseFlatReader(
     block: (GhostJsonFlatReader) -> T
 ): T {
     return withPreparedUtf8Json(bytes = bytes, limit = limit) { data, offset, length ->
-        val reader = flatReaderPool.get()
-            ?: GhostJsonFlatReader(rawData = data)
-                .also { flatReaderPool.set(it) }
+        val reader = flatReaderPool.take() ?: GhostJsonFlatReader(rawData = data)
 
         reader.resetSlice(buffer = data, offset = offset, length = length)
         try {
             block(reader).also { reader.requireEndOfInput() }
         } finally {
             reader.releaseInput()
+            flatReaderPool.set(reader)
         }
     }
 }
@@ -122,15 +135,14 @@ actual fun <T> ghostInternalUseSource(
     source: BufferedSource,
     block: (GhostJsonReader) -> T
 ): T {
-    val reader = sourceReaderPool.get()
-        ?: GhostJsonReader(source)
-            .also { sourceReaderPool.set(it) }
+    val reader = sourceReaderPool.take() ?: GhostJsonReader(source)
 
     reader.reset(prepareUtf8JsonSource(source = source))
     try {
         return block(reader).also { reader.requireEndOfInput() }
     } finally {
         reader.releaseInput()
+        sourceReaderPool.set(reader)
     }
 }
 
@@ -138,14 +150,13 @@ actual fun <T> ghostInternalUseStringReader(
     json: String,
     block: (GhostJsonStringReader) -> T
 ): T {
-    val reader = stringReaderPool.get()
-        ?: GhostJsonStringReader(rawData = json)
-            .also { stringReaderPool.set(it) }
+    val reader = stringReaderPool.take() ?: GhostJsonStringReader(rawData = json)
 
     reader.reset(json)
     try {
         return block(reader).also { reader.requireEndOfInput() }
     } finally {
         reader.releaseInput()
+        stringReaderPool.set(reader)
     }
 }
