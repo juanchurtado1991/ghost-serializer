@@ -1,10 +1,13 @@
 package com.ghost.serialization.spring
 
 import com.ghost.serialization.Ghost
+import com.ghost.serialization.GhostStreamBuffers
+import com.ghost.serialization.REQUEST_SCRATCH_INITIAL_SIZE
 import com.ghost.serialization.applyOptions
 import com.ghost.serialization.contract.GhostRegistry
 import com.ghost.serialization.contract.GhostSerializer
 import com.ghost.serialization.ghostInternalUseFlatReader
+import com.ghost.serialization.parser.bytes.GhostJsonFlatReader
 import com.ghost.serialization.proto.ghostProtoInternalUseFlatReader
 import org.springframework.http.HttpInputMessage
 import org.springframework.http.HttpOutputMessage
@@ -24,8 +27,8 @@ import kotlin.reflect.KClass
  * Resolves serializers through [registry] (defaults to the global [Ghost] singleton) rather than
  * calling [Ghost] directly, so tests can substitute a fake [GhostRegistry].
  *
- * **Read path:** Extracts the request body as a [ByteArray] and feeds it
- * directly to the pooled flat reader, avoiding intermediate Okio wrappers.
+ * **Read path:** Reads the request body into a pooled buffer and feeds it directly to the pooled
+ * flat reader. The buffer is reused by later requests, so `RawJson` captures are copied out of it.
  *
  * **Write path:** Serializes through the pooled in-memory `GhostJsonWriter`
  * and writes the resulting [ByteArray] in a single bulk call.
@@ -57,8 +60,8 @@ class GhostHttpMessageConverter(
                 inputMessage
             )
         return deserialize(
-            serializer,
-            inputMessage.body.readBytes().asUtf8From(charset = inputMessage.headers.contentType?.charset)
+            serializer = serializer,
+            inputMessage = inputMessage
         )
     }
 
@@ -69,8 +72,8 @@ class GhostHttpMessageConverter(
                 inputMessage
             )
         return deserialize(
-            serializer,
-            inputMessage.body.readBytes().asUtf8From(charset = inputMessage.headers.contentType?.charset)
+            serializer = serializer,
+            inputMessage = inputMessage
         )
     }
 
@@ -83,22 +86,36 @@ class GhostHttpMessageConverter(
         outputMessage.body.flush()
     }
 
-    private fun deserialize(serializer: GhostSerializer<Any>, bytes: ByteArray): Any {
-        val isStrict = GhostSpringConfig.strict.get()
-        val isCoerce = GhostSpringConfig.coerce.get()
+    private fun decodeRequest(
+        serializer: GhostSerializer<Any>,
+        reader: GhostJsonFlatReader
+    ): Any {
+        reader.materializeRawJsonCaptures = true
+        reader.applyOptions(
+            isStrict = GhostSpringConfig.strict.get(),
+            isCoerce = GhostSpringConfig.coerce.get()
+        )
+        return serializer.deserialize(reader)
+    }
 
+    private fun deserialize(
+        serializer: GhostSerializer<Any>,
+        inputMessage: HttpInputMessage
+    ): Any = GhostStreamBuffers.readToScratch(
+        stream = inputMessage.body,
+        charset = inputMessage.headers.contentType?.charset,
+        initialSize = REQUEST_SCRATCH_INITIAL_SIZE
+    ) { buffer, length ->
         // @GhostProtoSerialization classes need GhostProtoJsonFlatReader's proto3 leniency.
         // The annotation is BINARY-retained; `serializer.isProto` is the runtime signal.
         if (serializer.isProto) {
-            return ghostProtoInternalUseFlatReader(bytes = bytes) { reader ->
-                reader.applyOptions(isStrict = isStrict, isCoerce = isCoerce)
-                serializer.deserialize(reader)
+            ghostProtoInternalUseFlatReader(bytes = buffer, length = length) { reader ->
+                decodeRequest(serializer = serializer, reader = reader)
             }
-        }
-
-        return ghostInternalUseFlatReader(bytes = bytes) { reader ->
-            reader.applyOptions(isStrict = isStrict, isCoerce = isCoerce)
-            serializer.deserialize(reader)
+        } else {
+            ghostInternalUseFlatReader(bytes = buffer, limit = length) { reader ->
+                decodeRequest(serializer = serializer, reader = reader)
+            }
         }
     }
 

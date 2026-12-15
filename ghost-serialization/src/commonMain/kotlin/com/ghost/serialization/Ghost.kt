@@ -642,9 +642,11 @@ object Ghost : GhostRegistry {
             }
             return ghostInternalUseFlatReader(
                 bytes = bytes,
-                limit = limit,
-                block = block
-            )
+                limit = limit
+            ) { reader ->
+                reader.materializeRawJsonCaptures = true
+                block(reader)
+            }
         } finally {
             releaseScratchBuffer(buffer = bytes)
         }

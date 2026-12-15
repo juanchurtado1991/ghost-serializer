@@ -49,6 +49,7 @@ class GhostContentConverter(
                 return null
             }
             ghostInternalUseFlatReader(bytes = scratch, limit = offset) { reader ->
+                reader.materializeRawJsonCaptures = true
                 configurer?.invoke(reader)
                 serializer.deserialize(reader)
             }

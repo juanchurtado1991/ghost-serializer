@@ -8,6 +8,8 @@ import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.annotations.GhostCoerce
 import com.ghost.serialization.annotations.GhostStrict
 import com.ghost.serialization.GhostReflectTypeSerializers
+import com.ghost.serialization.GhostStreamBuffers
+import com.ghost.serialization.RESPONSE_SCRATCH_INITIAL_SIZE
 import com.ghost.serialization.contract.GhostRegistry
 import com.ghost.serialization.contract.GhostSerializer
 import com.ghost.serialization.ghostInternalUseFlatReader
@@ -75,13 +77,15 @@ class GhostConverterFactory private constructor(
 
         return Converter { body ->
             body.use {
-                GhostRetrofitBuffers.readToScratch(
+                GhostStreamBuffers.readToScratch(
                     stream = it.byteStream(),
-                    charset = it.contentType()?.charset()
+                    charset = it.contentType()?.charset(),
+                    initialSize = RESPONSE_SCRATCH_INITIAL_SIZE
                 ) { scratch, offset ->
                     ghostInternalUseFlatReader(
                         bytes = scratch, limit = offset
                     ) { reader ->
+                        reader.materializeRawJsonCaptures = true
                         reader.applyOptions(isStrict = isStrict, isCoerce = isCoerce)
                         if (reader.isNextNullValue()) {
                             reader.consumeNull()

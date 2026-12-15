@@ -68,6 +68,7 @@ object GhostProto {
                 offset += count
             }
             return ghostProtoInternalUseFlatReader(bytes = bytes, length = offset) { reader ->
+                reader.materializeRawJsonCaptures = true
                 val serializer = Ghost.resolveSerializer<T>()
                 serializer.deserialize(reader = reader)
             }
