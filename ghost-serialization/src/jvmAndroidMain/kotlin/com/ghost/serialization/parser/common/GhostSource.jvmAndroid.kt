@@ -13,8 +13,8 @@ private val NO_DECODE_SCRATCH = CharArray(0)
 /**
  * Overrides [decodeJsonStringRange] to use [StandardCharsets.ISO_8859_1] for known 7-bit
  * content: a direct byte copy with no ASCII validation, safe since isKnown7BitContent
- * already guarantees all bytes are < 128. Non-ASCII ranges up to [MAX_DECODE_SCRATCH_CHARS]
- * go through [ghostDecodeWellFormedUtf8] with a scratch allocated on first use and
+ * already guarantees all bytes are < 128. Other content up to [MAX_DECODE_SCRATCH_CHARS] bytes
+ * goes through [ghostDecodeWellFormedUtf8] with a scratch allocated on first use and
  * reused for the source's lifetime.
  */
 @InternalGhostApi
@@ -30,7 +30,8 @@ class JvmByteArraySource(
         isKnown7BitContent: Boolean
     ): String {
         if (!isKnown7BitContent) {
-            return decodeNonAsciiRange(
+            return decodeUtf8(
+                bytes = data,
                 start = start,
                 end = end
             )
@@ -43,20 +44,21 @@ class JvmByteArraySource(
         )
     }
 
-    private fun decodeNonAsciiRange(
+    override fun decodeUtf8(
+        bytes: ByteArray,
         start: Int,
         end: Int
     ): String {
         val length = end - start
         if (length > MAX_DECODE_SCRATCH_CHARS) {
-            return decodeToString(start = start, end = end)
+            return bytes.decodeToString(startIndex = start, endIndex = end)
         }
         return ghostDecodeWellFormedUtf8(
-            bytes = data,
+            bytes = bytes,
             start = start,
             end = end,
             scratch = decodeScratchFor(length = length)
-        ) ?: decodeToString(start = start, end = end)
+        ) ?: bytes.decodeToString(startIndex = start, endIndex = end)
     }
 
     private fun decodeScratchFor(length: Int): CharArray {

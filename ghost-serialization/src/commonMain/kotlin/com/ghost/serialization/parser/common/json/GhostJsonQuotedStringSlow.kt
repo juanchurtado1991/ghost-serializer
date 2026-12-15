@@ -30,6 +30,7 @@ internal inline fun readQuotedStringSlowCore(
     setNextTokenByte: (Int) -> Unit,
     parseUnicodeHex: (Int) -> Int,
     grow: (ByteArray, Int) -> ByteArray,
+    decode: (ByteArray, Int) -> String,
     throwError: (String) -> Nothing,
 ): String {
     var outBuffer = acquireScratchBuffer(minSize = WR.TIER_SMALL_INT)
@@ -42,7 +43,7 @@ internal inline fun readQuotedStringSlowCore(
             if (byteValue == TOK.QUOTE_INT) {
                 setPosition(pos)
                 setNextTokenByte(SCN.RESET_TOKEN_BYTE)
-                return outBuffer.decodeToString(0, outPos)
+                return decode(outBuffer, outPos)
             }
 
             if (byteValue == TOK.BACKSLASH_INT) {

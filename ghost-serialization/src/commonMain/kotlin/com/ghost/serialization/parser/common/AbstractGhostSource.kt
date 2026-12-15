@@ -8,7 +8,8 @@ import com.ghost.serialization.parser.common.constants.GhostJsonTokens
  * Skeletal [GhostSource] — extend this instead of implementing [GhostSource] directly for the
  * defaults most implementations don't need to customize: [byteOrEof] delegates to [GhostSource.get]
  * with an EOF sentinel, [decodeJsonStringRange] ignores the 7-bit hint and delegates to
- * [GhostSource.decodeToString], [rawSourceData] reports [GhostJsonTokens.EMPTY_BYTES].
+ * [GhostSource.decodeToString], [decodeUtf8] uses the stdlib decoder, [rawSourceData] reports
+ * [GhostJsonTokens.EMPTY_BYTES].
  */
 @InternalGhostApi
 abstract class AbstractGhostSource : GhostSource {
@@ -22,6 +23,15 @@ abstract class AbstractGhostSource : GhostSource {
         end: Int,
         isKnown7BitContent: Boolean
     ): String = decodeToString(start = start, end = end)
+
+    override fun decodeUtf8(
+        bytes: ByteArray,
+        start: Int,
+        end: Int
+    ): String = bytes.decodeToString(
+        startIndex = start,
+        endIndex = end
+    )
 
     override val rawSourceData: ByteArray get() = GhostJsonTokens.EMPTY_BYTES
 }

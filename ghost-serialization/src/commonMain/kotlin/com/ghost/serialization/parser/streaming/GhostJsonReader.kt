@@ -418,6 +418,7 @@ class GhostJsonReader(
             setNextTokenByte = { nextTokenByte = it },
             parseUnicodeHex = { parseUnicodeHex(it) },
             grow = { buf, outPos -> growBuffer(outBuffer = buf, outPos = outPos) },
+            decode = { buf, outPos -> source.decodeUtf8(bytes = buf, start = 0, end = outPos) },
             throwError = { throwError(it) },
         )
 

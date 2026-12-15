@@ -17,7 +17,8 @@ import okio.ByteString
  *
  * All members are abstract; extend [AbstractGhostSource] instead of implementing this directly
  * for the defaults most implementations don't need to customize: [AbstractGhostSource.byteOrEof],
- * [AbstractGhostSource.decodeJsonStringRange], [AbstractGhostSource.rawSourceData].
+ * [AbstractGhostSource.decodeJsonStringRange], [AbstractGhostSource.decodeUtf8],
+ * [AbstractGhostSource.rawSourceData].
  */
 @InternalGhostApi
 interface GhostSource {
@@ -40,6 +41,16 @@ interface GhostSource {
     fun decodeJsonStringRange(start: Int, end: Int, isKnown7BitContent: Boolean): String
 
     fun decodeToString(start: Int, end: Int): String
+
+    /**
+     * Decodes `bytes[start, end)` as UTF-8, where [bytes] is a caller's buffer (unescaped string
+     * content), not this source's data. JVM/Android reuse the scratch they already hold.
+     */
+    fun decodeUtf8(
+        bytes: ByteArray,
+        start: Int,
+        end: Int
+    ): String
 
     operator fun get(index: Int): Int
 
