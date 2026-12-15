@@ -113,6 +113,13 @@ fun releaseScratchBuffer(buffer: ByteArray) {
 const val RESPONSE_SCRATCH_INITIAL_SIZE = TIER_XLARGE
 
 /**
+ * Initial size (16 KiB, a pool tier) for request-body scratch buffers. Smaller than the response one because
+ * a server keeps one per request thread, and allocates one per request on virtual threads.
+ */
+@InternalGhostApi
+const val REQUEST_SCRATCH_INITIAL_SIZE = TIER_MEDIUM
+
+/**
  * Doubles [scratch]: acquires a buffer twice its size, copies the first [usedBytes] over, and
  * returns the old one to the pool. Shared by the Retrofit/Ktor response-body read loops.
  */
