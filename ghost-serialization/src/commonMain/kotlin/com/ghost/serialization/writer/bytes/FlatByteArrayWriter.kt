@@ -3,6 +3,7 @@ package com.ghost.serialization.writer.bytes
 import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.parser.common.GhostHeuristics
 import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.SHIFT_12
+import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.SHIFT_4
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.HIGH_SURROGATE_END
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.HIGH_SURROGATE_START
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.LOW_SURROGATE_END
@@ -23,6 +24,7 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.UTF8_REPLACEMENT_CHAR
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.UTF8_SHIFT_18
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.UTF8_SHIFT_6
+import com.ghost.serialization.writer.common.GhostJsonEscapeHelpers
 import okio.ByteString
 import com.ghost.serialization.parser.common.constants.GhostJsonErrorMessages as EM
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens as TOK
@@ -41,6 +43,9 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants 
  * faster small-encode throughput. The full encoded payload is exposed at
  * the end of the encoded via [toByteArray] / [toStringUtf8] (or accessed
  * directly via [array] + [size] for zero-copy fast paths).
+ *
+ * [writeQuotedEscaped] escapes and UTF-8 encodes in one pass straight into [array]: flushing a
+ * scratch buffer per non-ASCII char, as the Okio sink path does, cost ~20% of encode throughput.
  */
 @InternalGhostApi
 class FlatByteArrayWriter(
@@ -201,6 +206,75 @@ class FlatByteArrayWriter(
         writeByte(TOK.QUOTE_INT)
     }
 
+    /** Writes [text] quoted; its first [plainPrefixLength] chars are caller-verified plain ASCII. */
+    internal fun writeQuotedEscaped(
+        text: String,
+        plainPrefixLength: Int
+    ) {
+        val length = text.length
+        ensureCapacity(extraBytes = plainPrefixLength + WR.STRING_QUOTE_PAIR_BYTES)
+        var backingArray = array
+        var writeIndex = size
+        backingArray[writeIndex++] = TOK.QUOTE_BYTE
+
+        var charIndex = 0
+        while (charIndex < plainPrefixLength) {
+            backingArray[writeIndex++] = text[charIndex++].code.toByte()
+        }
+
+        while (charIndex < length) {
+            val chunkEnd = minOf(charIndex + WR.ESCAPE_CHUNK_CHARS, length)
+            size = writeIndex
+            ensureCapacity(
+                extraBytes = (chunkEnd - charIndex) * TOK.UNICODE_ESCAPE_LENGTH + WR.STRING_QUOTE_PAIR_BYTES
+            )
+            backingArray = array
+            while (charIndex < chunkEnd) {
+                val charCode = text[charIndex].code
+                when {
+                    GhostJsonEscapeHelpers.isPlainAsciiSafe(code = charCode) -> {
+                        backingArray[writeIndex++] = charCode.toByte()
+                    }
+
+                    charCode < UTF8_1BYTE_LIMIT -> {
+                        writeIndex = putAsciiEscape(
+                            target = backingArray,
+                            index = writeIndex,
+                            charCode = charCode
+                        )
+                    }
+
+                    charCode !in HIGH_SURROGATE_START..LOW_SURROGATE_END -> {
+                        writeIndex = putBmpCodeUnit(
+                            target = backingArray,
+                            index = writeIndex,
+                            charCode = charCode
+                        )
+                    }
+
+                    isSurrogatePairAt(text = text, index = charIndex) -> {
+                        writeIndex = putSurrogatePair(
+                            target = backingArray,
+                            index = writeIndex,
+                            highSurrogate = charCode,
+                            lowSurrogate = text[++charIndex].code
+                        )
+                    }
+
+                    else -> {
+                        writeIndex = putReplacementChar(
+                            target = backingArray,
+                            index = writeIndex
+                        )
+                    }
+                }
+                charIndex++
+            }
+        }
+        backingArray[writeIndex++] = TOK.QUOTE_BYTE
+        size = writeIndex
+    }
+
     override fun writeUtf8(text: String) {
         writeUtf8(text, 0, text.length)
     }
@@ -292,6 +366,78 @@ class FlatByteArrayWriter(
             sourceIndex++
         }
         size = writeIndex
+    }
+
+    private fun isSurrogatePairAt(
+        text: String,
+        index: Int
+    ): Boolean = text[index].isHighSurrogate() &&
+        index + 1 < text.length &&
+        text[index + 1].isLowSurrogate()
+
+    private fun putAsciiEscape(
+        target: ByteArray,
+        index: Int,
+        charCode: Int
+    ): Int {
+        val replacement = WR.ESCAPE_REPLACEMENTS[charCode]
+        if (replacement != null) {
+            target[index] = replacement[0]
+            target[index + 1] = replacement[1]
+            return index + replacement.size
+        }
+        var writeIndex = index
+        target[writeIndex++] = TOK.BACKSLASH
+        target[writeIndex++] = TOK.UNICODE_PREFIX_U
+        target[writeIndex++] = TOK.ZERO
+        target[writeIndex++] = TOK.ZERO
+        target[writeIndex++] = TOK.HEX_CHARS[(charCode shr SHIFT_4) and TOK.HEX_MASK]
+        target[writeIndex++] = TOK.HEX_CHARS[charCode and TOK.HEX_MASK]
+        return writeIndex
+    }
+
+    @Suppress("NOTHING_TO_INLINE")
+    private inline fun putBmpCodeUnit(
+        target: ByteArray,
+        index: Int,
+        charCode: Int
+    ): Int {
+        var writeIndex = index
+        if (charCode < UTF8_2BYTE_LIMIT) {
+            target[writeIndex++] = (UTF8_2BYTE_PREFIX or (charCode shr UTF8_SHIFT_6)).toByte()
+        } else {
+            target[writeIndex++] = (UTF8_3BYTE_PREFIX or (charCode shr SHIFT_12)).toByte()
+            target[writeIndex++] = (UTF8_CONT_PREFIX or ((charCode shr UTF8_SHIFT_6) and UTF8_CONT_MASK)).toByte()
+        }
+        target[writeIndex++] = (UTF8_CONT_PREFIX or (charCode and UTF8_CONT_MASK)).toByte()
+        return writeIndex
+    }
+
+    private fun putReplacementChar(
+        target: ByteArray,
+        index: Int
+    ): Int {
+        UTF8_REPLACEMENT_CHAR.copyInto(
+            destination = target,
+            destinationOffset = index
+        )
+        return index + UTF8_REPLACEMENT_CHAR.size
+    }
+
+    private fun putSurrogatePair(
+        target: ByteArray,
+        index: Int,
+        highSurrogate: Int,
+        lowSurrogate: Int
+    ): Int {
+        val codePoint = UNICODE_BASE +
+            (((highSurrogate - HIGH_SURROGATE_START) shl SHIFT_10) or (lowSurrogate - LOW_SURROGATE_START))
+        var writeIndex = index
+        target[writeIndex++] = (UTF8_4BYTE_PREFIX or (codePoint shr UTF8_SHIFT_18)).toByte()
+        target[writeIndex++] = (UTF8_CONT_PREFIX or ((codePoint shr SHIFT_12) and UTF8_CONT_MASK)).toByte()
+        target[writeIndex++] = (UTF8_CONT_PREFIX or ((codePoint shr UTF8_SHIFT_6) and UTF8_CONT_MASK)).toByte()
+        target[writeIndex++] = (UTF8_CONT_PREFIX or (codePoint and UTF8_CONT_MASK)).toByte()
+        return writeIndex
     }
 
     private fun writeBmpUtf8CodeUnit(codePoint: Int) {

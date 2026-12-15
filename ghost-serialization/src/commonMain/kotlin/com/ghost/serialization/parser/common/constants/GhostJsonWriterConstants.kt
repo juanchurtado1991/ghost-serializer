@@ -69,6 +69,9 @@ object GhostJsonWriterConstants {
      */
     const val PLAIN_ASCII_FAST_PATH_LIMIT = 512
 
+    /** Chars escaped per capacity reservation, so a long string does not reserve its worst case at once. */
+    const val ESCAPE_CHUNK_CHARS = 256
+
     const val SCRATCH_BUFFER_SIZE = 48
     const val BASE_TEN = 10
     const val BASE_HUNDRED = 100
