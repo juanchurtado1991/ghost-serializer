@@ -4,6 +4,13 @@
 
 ### Fixed
 - **`RawJson.asStringOrNull()` / `asDisplayString()` decode UTF-8 text in a string that holds an escape.** With a backslash escape anywhere in the string, each byte of a character outside ASCII became a character of its own (`"Hernández\n"` read as `HernÃ¡ndez`); strings without an escape, and typed decoding (`Ghost.deserialize<String>`), were correct. The text between escapes is now decoded as UTF-8.
+- **Pooled readers release the payload once a decode ends.** The per-thread readers kept the last input (bytes, `String` or stream, for JSON, YAML and proto3) alive until the next decode on the same thread, so a thread that read a 50 MB payload held it while idle. `GhostJsonException.line`/`column` read the input of the decode that failed, so they stay correct after later decodes on that thread.
+
+### Performance
+- **Strings with non-ASCII text or escapes are written in one pass** by the in-memory byte writer: they go straight into the output array, with capacity reserved per chunk, instead of flushing a scratch buffer and making a separate write per character. `benchmarkTwitter`: Encode (Bytes) 459 → 345 µs and Encode (Streaming) 453 → 340 µs (−25%), same allocation.
+- **`Double` values with 17 or more digits or a large exponent decode about twice as fast.** Values outside the exact fast path used to build a `String` and call the platform parser; they now go through Eisel-Lemire first, which does not allocate, and fall back only for the inputs it cannot decide. `Ghost.deserialize<List<Double>>(bytes)`, 50,000 values: 17-digit coordinates ~9,960 → ~4,885 µs, scientific notation from 1e-30 to 1e30 ~9,430 → ~5,180 µs; two-decimal prices are unchanged. Checked bit for bit against `String.toDouble()` on 4.78 million inputs.
+- **The bytes reader hashes short strings eight bytes at a time** for its string pool: 1% to 2% less decode time on the Twitter payload.
+- **Strings with escapes or non-ASCII text allocate less when decoded on JVM and Android.** `String(bytes, UTF_8)` makes intermediate copies for every non-ASCII string; the bytes and streaming readers now decode strings of up to 8,192 bytes into a reused buffer instead. Malformed UTF-8 still goes through the platform decoder, so U+FFFD replacement is unchanged. `benchmarkTwitter`: Decode (Bytes) 621.9 → 332.7 KB/op (−47%) and Decode (Streaming) 1,268.6 → 991.5 KB/op (−22%), same decode time.
 
 ## [1.3.5] - 2026-10-11
 
