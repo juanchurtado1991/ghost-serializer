@@ -1,6 +1,8 @@
 package com.ghost.serialization.spring
 
 import com.ghost.serialization.Ghost
+import com.ghost.serialization.GhostStreamBuffers
+import com.ghost.serialization.REQUEST_SCRATCH_INITIAL_SIZE
 import com.ghost.serialization.applyOptions
 import com.ghost.serialization.contract.GhostRegistry
 import com.ghost.serialization.contract.GhostSerializer
@@ -67,7 +69,7 @@ class GhostYamlHttpMessageConverter(
             )
         return deserializeYaml(
             serializer = serializer,
-            bytes = inputMessage.body.readBytes().asUtf8From(charset = inputMessage.headers.contentType?.charset)
+            inputMessage = inputMessage
         )
     }
 
@@ -79,7 +81,7 @@ class GhostYamlHttpMessageConverter(
             )
         return deserializeYaml(
             serializer = serializer,
-            bytes = inputMessage.body.readBytes().asUtf8From(charset = inputMessage.headers.contentType?.charset)
+            inputMessage = inputMessage
         )
     }
 
@@ -98,14 +100,24 @@ class GhostYamlHttpMessageConverter(
         outputMessage.body.flush()
     }
 
-    private fun deserializeYaml(serializer: GhostSerializer<Any>, bytes: ByteArray): Any {
-        val isStrict = GhostSpringConfig.strict.get()
-        val isCoerce = GhostSpringConfig.coerce.get()
+    private fun deserializeYaml(
+        serializer: GhostSerializer<Any>,
+        inputMessage: HttpInputMessage
+    ): Any {
         @Suppress("UNCHECKED_CAST")
         val yamlSerializer = serializer as GhostYamlSerializer<Any>
-        return ghostYamlInternalUseFlatReader(bytes = bytes) { reader ->
-            reader.applyOptions(isStrict = isStrict, isCoerce = isCoerce)
-            yamlSerializer.deserialize(reader)
+        return GhostStreamBuffers.readToScratch(
+            stream = inputMessage.body,
+            charset = inputMessage.headers.contentType?.charset,
+            initialSize = REQUEST_SCRATCH_INITIAL_SIZE
+        ) { buffer, length ->
+            ghostYamlInternalUseFlatReader(bytes = buffer.copyOf(newSize = length)) { reader ->
+                reader.applyOptions(
+                    isStrict = GhostSpringConfig.strict.get(),
+                    isCoerce = GhostSpringConfig.coerce.get()
+                )
+                yamlSerializer.deserialize(reader)
+            }
         }
     }
 

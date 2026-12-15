@@ -5,6 +5,8 @@ package com.ghost.serialization.retrofit
 import com.ghost.serialization.Ghost
 import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.GhostReflectTypeSerializers
+import com.ghost.serialization.GhostStreamBuffers
+import com.ghost.serialization.RESPONSE_SCRATCH_INITIAL_SIZE
 import com.ghost.serialization.contract.GhostRegistry
 import com.ghost.serialization.contract.GhostSerializer
 import com.ghost.serialization.yaml.contract.GhostYamlSerializer
@@ -74,9 +76,10 @@ class GhostYamlConverterFactory private constructor(
 
         return Converter { body ->
             body.use {
-                GhostRetrofitBuffers.readToScratch(
+                GhostStreamBuffers.readToScratch(
                     stream = it.byteStream(),
-                    charset = it.contentType()?.charset()
+                    charset = it.contentType()?.charset(),
+                    initialSize = RESPONSE_SCRATCH_INITIAL_SIZE
                 ) { scratch, offset ->
                     val bytesToParse =
                         if (offset == scratch.size) scratch else scratch.copyOf(offset)
