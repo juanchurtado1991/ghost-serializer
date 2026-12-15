@@ -82,6 +82,7 @@ class GhostConverterFactory private constructor(
                     ghostInternalUseFlatReader(
                         bytes = scratch, limit = offset
                     ) { reader ->
+                        reader.materializeRawJsonCaptures = true
                         reader.applyOptions(isStrict = isStrict, isCoerce = isCoerce)
                         if (reader.isNextNullValue()) {
                             reader.consumeNull()

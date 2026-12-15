@@ -80,6 +80,7 @@ class GhostProtoConverterFactory private constructor(
                     charset = it.contentType()?.charset()
                 ) { scratch, offset ->
                     ghostProtoInternalUseFlatReader(bytes = scratch, length = offset) { reader ->
+                        reader.materializeRawJsonCaptures = true
                         if (reader.isNextNullValue()) {
                             reader.consumeNull()
                             null

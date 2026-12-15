@@ -53,6 +53,7 @@ class GhostProtoContentConverter(
             charset = charset
         ) { scratch, offset ->
             ghostProtoInternalUseFlatReader(bytes = scratch, length = offset) { reader ->
+                reader.materializeRawJsonCaptures = true
                 configurer?.invoke(reader)
                 serializer.deserialize(reader)
             }
