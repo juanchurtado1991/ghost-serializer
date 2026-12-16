@@ -72,6 +72,7 @@ internal object GhostCodegenConstants {
     const val STR_CAPTURE_RAW_JSON_BYTES_NAME = "captureRawJsonBytes"
     const val STR_CAPTURE_RAW_JSON_NAME = "captureRawJson"
     const val STR_DECODE_BASE64_STRING_NAME = "decodeBase64String"
+    const val STR_AS_RANDOM_ACCESS_LIST_NAME = "asRandomAccessList"
     const val STR_ENCODE_BASE64_STRING_NAME = "encodeBase64String"
     const val STR_PROTO_VALUE_NAME = "protoValue"
     const val STR_CONSUME_NULL_NAME = "consumeNull"
