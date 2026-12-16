@@ -66,15 +66,19 @@ internal fun GhostYamlFlatReader.skipWhitespaceAndComments() {
 /**
  * Recomputes [GhostYamlFlatReader.currentIndent] by counting leading spaces on the current line,
  * and [GhostYamlFlatReader.indentHasTab] by checking whether a tab immediately follows those
- * spaces (i.e. is part of the line's leading whitespace, before any real content).
+ * spaces (i.e. is part of the line's leading whitespace, before any real content). On the line that
+ * was measured last, the known values are reused (see [GhostYamlFlatReader.indentLineStart]).
  */
 private fun GhostYamlFlatReader.recomputeCurrentIndent() {
+    val knownLineStart = indentLineStart
+    val lineStart = findLineStart()
+    indentScanPosition = position
+    if (lineStart == knownLineStart) {
+        currentIndent = indentLineSpaces
+        return
+    }
     val localLimit = limit
     val localRawData = rawData
-    var lineStart = position
-    while (lineStart > 0 && !isLineBreakByte(byte = localRawData[lineStart - 1])) {
-        lineStart--
-    }
     var spaces = 0
     var pointer = lineStart
     while (pointer < localLimit && localRawData[pointer] == TOK.SPACE_BYTE) {
@@ -82,6 +86,23 @@ private fun GhostYamlFlatReader.recomputeCurrentIndent() {
     }
     currentIndent = spaces
     indentHasTab = pointer < localLimit && localRawData[pointer] == TOK.TAB_BYTE
+    indentLineSpaces = spaces
+    indentLineStart = lineStart
+}
+
+/** Start of the line holding [GhostYamlFlatReader.position], walking back only over bytes not seen yet. */
+private fun GhostYamlFlatReader.findLineStart(): Int {
+    val knownLineStart = indentLineStart
+    val knownScanPosition = indentScanPosition
+    val hasKnownLine = knownLineStart != GhostYamlFlatReader.INDENT_LINE_UNKNOWN
+    if (hasKnownLine && position in knownLineStart..knownScanPosition) return knownLineStart
+    val localRawData = rawData
+    var lineStart = position
+    while (lineStart > 0 && !isLineBreakByte(byte = localRawData[lineStart - 1])) {
+        lineStart--
+        if (hasKnownLine && lineStart == knownScanPosition) return knownLineStart
+    }
+    return lineStart
 }
 
 /** Advances [GhostYamlFlatReader.position] to the next newline (exclusive). */
