@@ -31,25 +31,43 @@ internal var cachedWriterPair: WriterSinkPair? = null
 @PublishedApi
 internal var cachedStringWriterPair: WriterStringPair? = null
 
+/**
+ * Takes the cached [WriterSinkPair], reset for a fresh encode; [releaseFlatWriterPair] puts it back. Cached
+ * readers and writers leave their variable while in use, so a Ghost call made from inside a serializer gets
+ * an instance of its own instead of overwriting the one the outer call is still using.
+ */
 @PublishedApi
 internal fun acquireFlatWriterPair(): WriterSinkPair {
-    val pair = cachedWriterPair
-        ?: WriterSinkPair()
-            .also { cachedWriterPair = it }
-
+    val pair = cachedWriterPair ?: return WriterSinkPair()
+    cachedWriterPair = null
     pair.writer.reset()
     pair.byteWriter.reset()
     return pair
 }
 
 @PublishedApi
-internal fun acquireStringWriterPair(): WriterStringPair {
-    val pair = cachedStringWriterPair
-        ?: WriterStringPair().also { cachedStringWriterPair = it }
+internal fun releaseFlatWriterPair(
+    pair: WriterSinkPair
+) {
+    pair.byteWriter.reset()
+    cachedWriterPair = pair
+}
 
+@PublishedApi
+internal fun acquireStringWriterPair(): WriterStringPair {
+    val pair = cachedStringWriterPair ?: return WriterStringPair()
+    cachedStringWriterPair = null
     pair.writer.reset()
     pair.charWriter.reset()
     return pair
+}
+
+@PublishedApi
+internal fun releaseStringWriterPair(
+    pair: WriterStringPair
+) {
+    pair.charWriter.reset()
+    cachedStringWriterPair = pair
 }
 
 actual fun discoverRegistries(): Iterable<GhostRegistry> = emptyList()
@@ -65,7 +83,7 @@ actual inline fun ghostInternalEncodeAndDiscard(
 ) {
     val pair = acquireFlatWriterPair()
     block(pair.writer)
-    pair.byteWriter.reset()
+    releaseFlatWriterPair(pair = pair)
 }
 
 @InternalGhostApi
@@ -80,7 +98,7 @@ actual inline fun ghostInternalEncodeAndDrainTo(
         offset = 0,
         byteCount = pair.byteWriter.size
     )
-    pair.byteWriter.reset()
+    releaseFlatWriterPair(pair = pair)
 }
 
 @InternalGhostApi
@@ -93,7 +111,7 @@ actual inline fun ghostInternalEncodeToString(
         startIndex = 0,
         endIndex = pair.charWriter.size
     )
-    pair.charWriter.reset()
+    releaseStringWriterPair(pair = pair)
     return result
 }
 
@@ -116,15 +134,15 @@ actual fun <T> ghostInternalUseFlatReader(
     block: (GhostJsonFlatReader) -> T
 ): T {
     return withPreparedUtf8Json(bytes = bytes, limit = limit) { data, offset, length ->
-        val reader = cachedFlatReader
-            ?: GhostJsonFlatReader(rawData = data)
-                .also { cachedFlatReader = it }
+        val reader = cachedFlatReader ?: GhostJsonFlatReader(rawData = data)
+        cachedFlatReader = null
 
         reader.resetSlice(buffer = data, offset = offset, length = length)
         try {
             block(reader).also { reader.requireEndOfInput() }
         } finally {
             reader.releaseInput()
+            cachedFlatReader = reader
         }
     }
 }
@@ -133,15 +151,15 @@ actual fun <T> ghostInternalUseSource(
     source: BufferedSource,
     block: (GhostJsonReader) -> T
 ): T {
-    val reader = cachedSourceReader
-        ?: GhostJsonReader(okioSource = source)
-            .also { cachedSourceReader = it }
+    val reader = cachedSourceReader ?: GhostJsonReader(okioSource = source)
+    cachedSourceReader = null
 
     reader.reset(okioSource = prepareUtf8JsonSource(source = source))
     try {
         return block(reader).also { reader.requireEndOfInput() }
     } finally {
         reader.releaseInput()
+        cachedSourceReader = reader
     }
 }
 
@@ -149,14 +167,14 @@ actual fun <T> ghostInternalUseStringReader(
     json: String,
     block: (GhostJsonStringReader) -> T
 ): T {
-    val reader = cachedStringReader
-        ?: GhostJsonStringReader(rawData = json)
-            .also { cachedStringReader = it }
+    val reader = cachedStringReader ?: GhostJsonStringReader(rawData = json)
+    cachedStringReader = null
 
     reader.reset(newData = json)
     try {
         return block(reader).also { reader.requireEndOfInput() }
     } finally {
         reader.releaseInput()
+        cachedStringReader = reader
     }
 }

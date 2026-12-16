@@ -8,6 +8,7 @@ import com.ghost.serialization.parser.yaml.GhostYamlFlatReader
 import com.ghost.serialization.parser.yaml.reset
 import com.ghost.serialization.writer.bytes.FlatByteArrayWriter
 import com.ghost.serialization.writer.yaml.GhostYamlWriter
+import com.ghost.serialization.take
 
 private val flatReaderPool = ThreadLocal<GhostYamlFlatReader>()
 private val flatWriterPool = ThreadLocal<GhostYamlWriter>()
@@ -18,17 +19,14 @@ actual fun <T> ghostYamlInternalUseFlatReader(
     bytes: ByteArray,
     block: (GhostYamlFlatReader) -> T
 ): T {
-    var reader = flatReaderPool.get()
-    if (reader == null) {
-        reader = GhostYamlFlatReader(rawData = bytes)
-        flatReaderPool.set(reader)
-    } else {
-        reader.reset(newData = bytes)
-    }
+    val pooled = flatReaderPool.take()
+    pooled?.reset(newData = bytes)
+    val reader = pooled ?: GhostYamlFlatReader(rawData = bytes)
     try {
         return block(reader)
     } finally {
         reader.reset(newData = RELEASED_INPUT)
+        flatReaderPool.set(reader)
     }
 }
 
@@ -36,16 +34,19 @@ actual fun <T> ghostYamlInternalUseFlatReader(
 actual fun <T> ghostYamlInternalUseFlatWriter(
     block: (GhostYamlWriter, FlatByteArrayWriter) -> T
 ): T {
-    var writer = flatWriterPool.get()
-    var buffer = flatWriterBufferPool.get()
+    var writer = flatWriterPool.take()
+    var buffer = flatWriterBufferPool.take()
     if (writer == null || buffer == null) {
         buffer = FlatByteArrayWriter()
         writer = GhostYamlWriter(flatBuffer = buffer)
-        flatWriterPool.set(writer)
-        flatWriterBufferPool.set(buffer)
     } else {
         writer.reset()
         buffer.reset()
     }
-    return block(writer, buffer)
+    try {
+        return block(writer, buffer)
+    } finally {
+        flatWriterPool.set(writer)
+        flatWriterBufferPool.set(buffer)
+    }
 }

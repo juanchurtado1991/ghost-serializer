@@ -17,7 +17,8 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants 
  * A fixed decimal count isn't inherently round-trip-safe (e.g. `0.1 + 0.2` prints as `"0.3"` at
  * 9 places, which reads back to a different Double). [writeDoubleDirect]/[writeFloatDirect] verify
  * the digits against [finalizeParsedDouble]/[finalizeParsedFloat] before committing, falling back
- * on mismatch. Whole values take their own fast path first, so a fraction that rounds to 0 or up
+ * on mismatch. For a [Double] the fallback is [GhostSchubfach], so only zero, subnormal and non-finite values
+ * reach the platform formatter. Whole values take their own fast path first, so a fraction that rounds to 0 or up
  * to the next whole number at the fixed precision is lost precision and also falls back.
  */
 internal object GhostDoubleFormatter {
@@ -99,6 +100,25 @@ internal object GhostDoubleFormatter {
         value: Double,
         scratch: ByteArray,
         offset: Int,
+    ): Int {
+        val fixedLength = writeFixedDouble(
+            value = value,
+            scratch = scratch,
+            offset = offset
+        )
+        if (fixedLength != FALLBACK_REQUIRED) return fixedLength
+        return GhostSchubfach.write(
+            value = value,
+            scratch = scratch,
+            offset = offset
+        )
+    }
+
+    /** [writeDoubleDirect] for values that at most [MAX_DECIMALS] decimals represent exactly. */
+    private fun writeFixedDouble(
+        value: Double,
+        scratch: ByteArray,
+        offset: Int
     ): Int {
         if (!value.isFinite()) return FALLBACK_REQUIRED
 

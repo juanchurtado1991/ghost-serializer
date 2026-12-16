@@ -116,7 +116,12 @@ inline fun <T> GhostJsonFlatReader.decodeResilient(crossinline block: () -> T): 
     val savedNeedsCommaMask = needsCommaMask
     val savedCommaConsumedMask = commaConsumedMask
     try {
-        return block()
+        resilientDepth++
+        try {
+            return block()
+        } finally {
+            resilientDepth--
+        }
     } catch (_: GhostJsonException) {
         position = savedPos
         nextTokenByte = savedToken

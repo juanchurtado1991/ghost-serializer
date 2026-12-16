@@ -54,8 +54,10 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants 
  * next, assuming declaration-order JSON (the common case for machine-generated payloads). A hit
  * skips straight to a single compare instead of hash+verify; a miss falls back transparently, so
  * only speed is at stake, never correctness. Reset on [beginObject].
- * @property pathTracker Scratch stack for the error JSONPath, rebuilt by re-scanning the input only
- * when [throwError] builds an exception (nothing is tracked on the happy path).
+ * @property resilientDepth How many `decodeResilient` blocks are open. The error JSONPath is rebuilt by
+ * re-scanning the input (nothing is tracked on the happy path). Inside such a block the exception is
+ * discarded, so the path is built only if it is read; elsewhere it is built at once, because the input
+ * may be a pooled buffer that the next decode overwrites.
  *
  * [beginObject]/[beginArray] enforce [maxDepth] against stack overflow. [getByte] masks to a
  * positive int since Kotlin's [Byte] is signed — the same `and BYTE_MASK` pattern recurs
@@ -120,7 +122,7 @@ open class GhostJsonFlatReader(
     internal var commaConsumedMask: Long = 0L
 
     @PublishedApi
-    internal val pathTracker: GhostJsonPathTracker = GhostJsonPathTracker()
+    internal var resilientDepth: Int = 0
 
     private var sliceStart: Int = 0
 
@@ -348,6 +350,28 @@ open class GhostJsonFlatReader(
         missingKey = jsonName
     )
 
+    private fun buildErrorPath(
+        data: ByteArray,
+        start: Int,
+        end: Int,
+        limit: Int,
+        missingKey: String?
+    ): String {
+        val tracker = GhostJsonPathReconstruction.reconstruct(
+            tracker = GhostJsonPathTracker(),
+            start = start,
+            end = end,
+            limit = limit,
+            getByte = { data[it].toInt() and TOK.BYTE_MASK },
+            decodeRange = { from, to -> data.decodeToString(startIndex = from, endIndex = to) }
+        )
+        if (missingKey != null) {
+            tracker.finishScalarValue()
+            tracker.pushKey(name = missingKey)
+        }
+        return tracker.formatPath()
+    }
+
     private fun throwErrorWithPath(
         message: String,
         missingKey: String?
@@ -359,19 +383,19 @@ open class GhostJsonFlatReader(
             errorPosition
         }
         val localData = rawData
-        val tracker = GhostJsonPathReconstruction.reconstruct(
-            tracker = pathTracker,
-            start = sliceStart,
-            end = errorEnd,
-            limit = limit,
-            getByte = { localData[it].toInt() and TOK.BYTE_MASK },
-            decodeRange = { from, to -> localData.decodeToString(startIndex = from, endIndex = to) }
-        )
-        if (missingKey != null) {
-            tracker.finishScalarValue()
-            tracker.pushKey(name = missingKey)
+        val pathStart = sliceStart
+        val pathLimit = limit
+        val computePath = {
+            buildErrorPath(
+                data = localData,
+                start = pathStart,
+                end = errorEnd,
+                limit = pathLimit,
+                missingKey = missingKey
+            )
         }
-        val errorPath = tracker.formatPath()
+        val isDiscardedByCaller = resilientDepth > 0
+        val escapingErrorPath = if (isDiscardedByCaller) null else computePath()
 
         throw GhostJsonException(
             baseMessage = "$message${EM.ERR_AT_POSITION_PREFIX}$errorPosition",
@@ -390,7 +414,7 @@ open class GhostJsonFlatReader(
                 }
                 intArrayOf(lineNumber, columnNumber)
             },
-            path = errorPath,
+            computePath = { escapingErrorPath ?: computePath() },
             hint = message.hintForJsonError(),
         )
     }

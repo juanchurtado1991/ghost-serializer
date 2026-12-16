@@ -28,14 +28,15 @@ import com.ghost.serialization.proto.GhostProtoConstants as PC
  * Exception for JSON parsing/encoding errors.
  *
  * [line]/[column] are computed lazily: the parser can raise this in tight probing
- * loops, so the O(N) source scan only runs if a caller actually reads them.
- * @param path JSONPath of the error (e.g. `$.user.addresses[1].zip`); `"$"` if root/unknown.
+ * loops, so the O(N) source scan only runs if a caller actually reads them. [path] is lazy too,
+ * because a resilient list discards one exception per invalid element.
+ * @property path JSONPath of the error (e.g. `$.user.addresses[1].zip`); `"$"` if root/unknown.
  * @param hint Optional developer-facing fix suggestion.
  */
 class GhostJsonException @InternalGhostApi internal constructor(
     private val baseMessage: String,
     private val computeLineCol: () -> IntArray,
-    val path: String = ROOT_PATH,
+    private val computePath: () -> String,
     val hint: String? = null,
 ) : RuntimeException() {
 
@@ -46,6 +47,10 @@ class GhostJsonException @InternalGhostApi internal constructor(
     val line: Int get() = lineCol[0]
 
     val column: Int get() = lineCol[1]
+
+    val path: String by lazy(mode = LazyThreadSafetyMode.NONE) {
+        computePath()
+    }
 
     override val message: String
         get() = "$baseMessage [at line $line, col $column, path $path]" +
@@ -61,7 +66,7 @@ class GhostJsonException @InternalGhostApi internal constructor(
     ) : this(
         baseMessage = message,
         computeLineCol = { intArrayOf(line, column) },
-        path = path,
+        computePath = { path },
         hint = hint,
     )
 

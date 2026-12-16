@@ -75,33 +75,20 @@ class GhostReactiveDecoder(
 
     /**
      * NDJSON records don't align with [DataBuffer] boundaries, so this re-frames the byte
-     * stream on `\n`, carrying partial lines across buffers and flushing the final
-     * unterminated line at completion.
+     * stream on `\n` ([NdJsonLineFramer]), carrying partial lines across buffers and flushing the
+     * final unterminated line at completion. Buffers still queued on error or cancellation are released.
      */
     private fun decodeStreaming(
         inputStream: Publisher<DataBuffer>,
         elementType: ResolvableType,
         charset: Charset?
     ): Flux<Any> = Flux.defer {
-        var carry = ByteArray(0)
+        val framer = NdJsonLineFramer()
 
         Flux.from(inputStream)
-            .concatMap { buffer ->
-                val bytes = buffer.consumeToByteArray()
-
-                val combined = if (carry.isEmpty()) bytes else carry + bytes
-                val lines = mutableListOf<ByteArray>()
-                var lineStart = 0
-                for (index in combined.indices) {
-                    if (combined[index] == GhostSpringMediaTypes.NDJSON_NEWLINE) {
-                        if (index > lineStart) lines += combined.copyOfRange(lineStart, index)
-                        lineStart = index + 1
-                    }
-                }
-                carry = combined.copyOfRange(lineStart, combined.size)
-                Flux.fromIterable(lines)
-            }
-            .concatWith(Flux.defer { if (carry.isEmpty()) Flux.empty() else Flux.just(carry) })
+            .concatMap { buffer -> Flux.fromIterable(framer.addChunk(chunk = buffer.consumeToByteArray())) }
+            .doOnDiscard(DataBuffer::class.java, DataBufferUtils::release)
+            .concatWith(Flux.defer { remainderOf(framer = framer) })
             .map { line -> deserializeBytes(bytes = line.asUtf8From(charset = charset), elementType = elementType) }
     }
 
@@ -125,6 +112,13 @@ class GhostReactiveDecoder(
                 "$DECODE_ERROR $elementType: ${e.message}"
             )
         }
+    }
+
+    private fun remainderOf(
+        framer: NdJsonLineFramer
+    ): Flux<ByteArray> {
+        val line = framer.takeRemainder()
+        return if (line.isEmpty()) Flux.empty() else Flux.just(line)
     }
 
     companion object {
