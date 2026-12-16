@@ -175,7 +175,7 @@ open class GhostYamlFlatReader(var rawData: ByteArray) {
         crossinline valueParser: () -> V
     ): Map<K, V> {
         beginObject()
-        val map = HashMap<K, V>()
+        val map = LinkedHashMap<K, V>()
         while (hasNext()) {
             val key = keyParser() ?: throwError(EM.ERR_EXPECTED_KEY_BEFORE_OBJECT_END)
             consumeKeySeparator()

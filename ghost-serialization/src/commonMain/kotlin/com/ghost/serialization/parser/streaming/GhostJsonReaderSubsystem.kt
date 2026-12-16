@@ -692,7 +692,7 @@ inline fun <K, V> GhostJsonReader.readMap(
         return emptyMap()
     }
 
-    val map = HashMap<K, V>(initialCollectionCapacity)
+    val map = LinkedHashMap<K, V>(initialCollectionCapacity)
     val maxSize = maxCollectionSize
 
     while (true) {
