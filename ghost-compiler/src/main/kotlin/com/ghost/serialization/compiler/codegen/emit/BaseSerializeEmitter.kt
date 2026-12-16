@@ -18,6 +18,7 @@ import com.ghost.serialization.compiler.model.collectJsonNames
 import com.google.devtools.ksp.symbol.KSType
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.CodeBlock
+import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.TypeSpec
 import com.ghost.serialization.compiler.internal.GhostCommonConstants as CC
 import com.ghost.serialization.compiler.internal.GhostAnalyzerConstants as AC
@@ -37,7 +38,7 @@ internal abstract class BaseSerializeEmitter(
     private val contextualSerializerRegistry = ContextualSerializerRegistry()
 
     /**
-     * Counter for unique loop variable names (`sizeN`, `iN`, `keyN`, `valN`). Nesting depth alone
+     * Counter for unique loop variable names (`listN`, `sizeN`, `iN`, `keyN`, `valN`). Nesting depth alone
      * isn't enough — sibling list/map fields at the same depth would collide on `size0`, `i0`, etc.
      */
     private var loopCounter = 0
@@ -559,10 +560,17 @@ internal abstract class BaseSerializeEmitter(
         val sizeVar = "size$slot"
         val indexVar = "i$slot"
         val itemVar = C.STR_ITEM_PREFIX + slot
+        val listVar = C.STR_LIST_PREFIX + slot
+        val asRandomAccessList = MemberName(
+            packageName = CC.STR_SERIALIZERS_PKG,
+            simpleName = CG.STR_AS_RANDOM_ACCESS_LIST_NAME,
+            isExtension = true
+        )
         code.addStatement(C.STR_WRITER_BEGIN_ARR)
-        code.addStatement("val %L = %L.size", sizeVar, accessor)
+        code.addStatement(C.TEMPLATE_LIST_DECL, listVar, accessor, asRandomAccessList)
+        code.addStatement("val %L = %L.size", sizeVar, listVar)
         code.beginControlFlow("for (%L in 0 until %L)", indexVar, sizeVar)
-        code.addStatement("val %L = %L[%L]", itemVar, accessor, indexVar)
+        code.addStatement("val %L = %L[%L]", itemVar, listVar, indexVar)
         val innerType = type.arguments.firstOrNull()?.type?.resolve()
 
         if (innerType != null) {
