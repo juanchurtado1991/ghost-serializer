@@ -254,6 +254,8 @@ internal object GhostEmitterConstants {
 
     const val TEMPLATE_WRITER_NAME = "writer.name(%L)"
     const val STR_ITEM_PREFIX = "item"
+    const val STR_LIST_PREFIX = "list"
+    const val TEMPLATE_LIST_DECL = "val %L = %L.%M()"
 
     const val STR_MAP_KEY_PREFIX = "mapKey"
     const val STR_MAP_VAL_PREFIX = "mapVal"
