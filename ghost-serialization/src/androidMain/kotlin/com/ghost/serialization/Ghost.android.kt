@@ -8,39 +8,41 @@ import com.ghost.serialization.contract.GhostRegistry
 import java.util.ServiceLoader
 
 
+actual fun discoverRegistries(): Iterable<GhostRegistry> = RememberedRegistries(
+    discovery = Iterable { discoverOnClasspath() }
+)
+
 @SuppressLint("NewApi")
-actual fun discoverRegistries(): Iterable<GhostRegistry> = Iterable {
-    object : Iterator<GhostRegistry> {
-        private val fast = mutableListOf<GhostRegistry>()
-        private var fastLoaded = false
-        private var index = 0
-        private var slow: Iterator<GhostRegistry>? = null
+private fun discoverOnClasspath(): Iterator<GhostRegistry> = object : Iterator<GhostRegistry> {
+    private val fast = mutableListOf<GhostRegistry>()
+    private var fastLoaded = false
+    private var index = 0
+    private var slow: Iterator<GhostRegistry>? = null
 
-        override fun hasNext(): Boolean {
-            if (!fastLoaded) {
-                fastLoaded = true
-                loadFastRegistries(out = fast)
-            }
-            if (index < fast.size) {
-                return true
-            }
-            val slowIterator = slow ?: runCatching {
-                ServiceLoader.load(GhostRegistry::class.java).iterator()
-            }
-                .getOrDefault(defaultValue = emptyList<GhostRegistry>().iterator())
-                .also { slow = it }
-            return slowIterator.hasNext()
+    override fun hasNext(): Boolean {
+        if (!fastLoaded) {
+            fastLoaded = true
+            loadFastRegistries(out = fast)
         }
+        if (index < fast.size) {
+            return true
+        }
+        val slowIterator = slow ?: runCatching {
+            ServiceLoader.load(GhostRegistry::class.java).iterator()
+        }
+            .getOrDefault(defaultValue = emptyList<GhostRegistry>().iterator())
+            .also { slow = it }
+        return slowIterator.hasNext()
+    }
 
-        override fun next(): GhostRegistry {
-            if (!hasNext()) {
-                throw NoSuchElementException()
-            }
-            return if (index < fast.size) {
-                fast[index++]
-            } else {
-                checkNotNull(value = slow).next()
-            }
+    override fun next(): GhostRegistry {
+        if (!hasNext()) {
+            throw NoSuchElementException()
+        }
+        return if (index < fast.size) {
+            fast[index++]
+        } else {
+            checkNotNull(value = slow).next()
         }
     }
 }

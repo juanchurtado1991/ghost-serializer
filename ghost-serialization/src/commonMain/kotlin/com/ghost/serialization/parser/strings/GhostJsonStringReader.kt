@@ -33,9 +33,10 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants 
  * only when a byte API is needed. Sibling of the byte flat reader (`GhostJsonFlatReader`) and
  * the streaming `GhostJsonReader`.
  *
- * [pathTracker] is scratch for the error JSONPath, rebuilt by re-scanning the input only when
- * [throwError] builds an exception (nothing is tracked on the happy path). [predictedFieldIndex] is an optimistic hint for the field-select fast path: the
- * next expected field index when JSON objects list fields in declaration order; reset on
+ * The error JSONPath is rebuilt by re-scanning the input only when it is read from the exception
+ * [throwError] builds (nothing is tracked on the happy path). [predictedFieldIndex] is an optimistic
+ * hint for the field-select fast path: the next expected field index when JSON objects list fields in
+ * declaration order; reset on
  * [beginObject], and a misprediction falls back to hashed dispatch, so it never affects
  * correctness. A leading U+FEFF byte-order mark is skipped ([documentStart]), as the byte and
  * streaming channels skip a UTF-8 BOM. [stringPool]/[stringPoolHashes] are a cross-call string intern pool — same
@@ -59,8 +60,6 @@ class GhostJsonStringReader(
     var needsCommaMask: Long = 0L
     var commaConsumedMask: Long = 0L
 
-    @PublishedApi
-    internal val pathTracker: GhostJsonPathTracker = GhostJsonPathTracker()
     internal var predictedFieldIndex: Int = SCN.FIELD_PREDICTION_START
     var rawChars: CharArray
     private var utf8CacheBytes: ByteArray? = null
@@ -243,6 +242,28 @@ class GhostJsonStringReader(
         missingKey = jsonName
     )
 
+    private fun buildErrorPath(
+        data: String,
+        start: Int,
+        end: Int,
+        limit: Int,
+        missingKey: String?
+    ): String {
+        val tracker = GhostJsonPathReconstruction.reconstruct(
+            tracker = GhostJsonPathTracker(),
+            start = start,
+            end = end,
+            limit = limit,
+            getByte = { data[it].code },
+            decodeRange = { from, to -> data.substring(startIndex = from, endIndex = to) }
+        )
+        if (missingKey != null) {
+            tracker.finishScalarValue()
+            tracker.pushKey(name = missingKey)
+        }
+        return tracker.formatPath()
+    }
+
     private fun byteOrderMarkLength(
         data: String,
         limit: Int
@@ -258,19 +279,8 @@ class GhostJsonStringReader(
         val errorPosition = position
         val errorEnd = if (errorPosition > limit) limit else errorPosition
         val localData = rawData
-        val tracker = GhostJsonPathReconstruction.reconstruct(
-            tracker = pathTracker,
-            start = documentStart,
-            end = errorEnd,
-            limit = limit,
-            getByte = { localData[it].code },
-            decodeRange = { from, to -> localData.substring(startIndex = from, endIndex = to) }
-        )
-        if (missingKey != null) {
-            tracker.finishScalarValue()
-            tracker.pushKey(name = missingKey)
-        }
-        val errorPath = tracker.formatPath()
+        val pathStart = documentStart
+        val pathLimit = limit
 
         throw GhostJsonException(
             baseMessage = "$message${EM.ERR_AT_POSITION_PREFIX}$errorPosition",
@@ -289,7 +299,15 @@ class GhostJsonStringReader(
                 }
                 intArrayOf(lineNumber, columnNumber)
             },
-            path = errorPath,
+            computePath = {
+                buildErrorPath(
+                    data = localData,
+                    start = pathStart,
+                    end = errorEnd,
+                    limit = pathLimit,
+                    missingKey = missingKey
+                )
+            },
             hint = message.hintForJsonError(),
         )
     }

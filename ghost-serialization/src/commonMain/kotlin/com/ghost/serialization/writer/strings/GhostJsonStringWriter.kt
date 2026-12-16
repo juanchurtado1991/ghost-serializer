@@ -3,7 +3,6 @@
 package com.ghost.serialization.writer.strings
 
 import com.ghost.serialization.InternalGhostApi
-import com.ghost.serialization.acquireScratchBuffer
 import com.ghost.serialization.exception.GhostJsonException
 import com.ghost.serialization.parser.common.constants.GhostJsonErrorMessages.ERR_DEPTH_EXCEEDED
 import com.ghost.serialization.parser.common.constants.GhostJsonErrorMessages.ERR_NON_FINITE
@@ -32,7 +31,6 @@ import com.ghost.serialization.parser.common.constants.GhostJsonTokens.T_BYTE_IN
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.LONG_SCRATCH_SIZE
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.STRING_QUOTE_PAIR_BYTES
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.WRITER_SCRATCH_SIZE
-import com.ghost.serialization.releaseScratchBuffer
 import com.ghost.serialization.types.RawJson
 import com.ghost.serialization.writer.common.GhostDoubleFormatter
 import com.ghost.serialization.writer.common.GhostJsonEscapeHelpers
@@ -57,6 +55,7 @@ class GhostJsonStringWriter @InternalGhostApi constructor(
 
     private var depth: Int = 0
 
+    private val digitScratch = ByteArray(WRITER_SCRATCH_SIZE)
     internal var scratch: CharArray? = null
 
     internal fun acquireScratch(): CharArray {
@@ -455,25 +454,19 @@ class GhostJsonStringWriter @InternalGhostApi constructor(
             return
         }
 
-        val scratchBuf = acquireScratch()
-        val byteScratch = acquireScratchBuffer(minSize = WRITER_SCRATCH_SIZE)
-        try {
-            val bytesWrittenLength = GhostDoubleFormatter.writeDoubleDirect(
-                value = number,
-                scratch = byteScratch,
-                offset = 0,
-            )
-            if (bytesWrittenLength == GhostDoubleFormatter.FALLBACK_REQUIRED) {
-                if (!number.isFinite()) {
-                    throw GhostJsonException(ERR_NON_FINITE, 0, 0)
-                }
-                buffer.writeString(text = number.toString())
-            } else if (bytesWrittenLength > 0) {
-                widenAsciiBytesToChars(source = byteScratch, dest = scratchBuf, length = bytesWrittenLength)
-                buffer.write(scratchBuf, 0, bytesWrittenLength)
+        val digits = digitScratch
+        val digitsLength = GhostDoubleFormatter.writeDoubleDirect(
+            value = number,
+            scratch = digits,
+            offset = 0,
+        )
+        if (digitsLength == GhostDoubleFormatter.FALLBACK_REQUIRED) {
+            if (!number.isFinite()) {
+                throw GhostJsonException(ERR_NON_FINITE, 0, 0)
             }
-        } finally {
-            releaseScratchBuffer(buffer = byteScratch)
+            buffer.writeString(text = number.toString())
+        } else if (digitsLength > 0) {
+            buffer.writeAscii(bytes = digits, length = digitsLength)
         }
     }
 
@@ -488,32 +481,19 @@ class GhostJsonStringWriter @InternalGhostApi constructor(
             return
         }
 
-        val scratchBuf = acquireScratch()
-        val byteScratch = acquireScratchBuffer(minSize = WRITER_SCRATCH_SIZE)
-        try {
-            val bytesWrittenLength = GhostDoubleFormatter.writeFloatDirect(
-                value = number,
-                scratch = byteScratch,
-                offset = 0,
-            )
-            if (bytesWrittenLength == GhostDoubleFormatter.FALLBACK_REQUIRED) {
-                if (!number.isFinite()) {
-                    throw GhostJsonException(ERR_NON_FINITE, 0, 0)
-                }
-                buffer.writeString(text = number.toString())
-            } else if (bytesWrittenLength > 0) {
-                widenAsciiBytesToChars(source = byteScratch, dest = scratchBuf, length = bytesWrittenLength)
-                buffer.write(scratchBuf, 0, bytesWrittenLength)
+        val digits = digitScratch
+        val digitsLength = GhostDoubleFormatter.writeFloatDirect(
+            value = number,
+            scratch = digits,
+            offset = 0,
+        )
+        if (digitsLength == GhostDoubleFormatter.FALLBACK_REQUIRED) {
+            if (!number.isFinite()) {
+                throw GhostJsonException(ERR_NON_FINITE, 0, 0)
             }
-        } finally {
-            releaseScratchBuffer(buffer = byteScratch)
-        }
-    }
-
-    /** Widens the first [length] ASCII bytes of [source] into [dest] (double-formatter output). */
-    private inline fun widenAsciiBytesToChars(source: ByteArray, dest: CharArray, length: Int) {
-        for (i in 0 until length) {
-            dest[i] = source[i].toInt().toChar()
+            buffer.writeString(text = number.toString())
+        } else if (digitsLength > 0) {
+            buffer.writeAscii(bytes = digits, length = digitsLength)
         }
     }
 
