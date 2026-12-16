@@ -6,50 +6,52 @@ import com.ghost.serialization.contract.GhostRegistry
 import java.util.ServiceLoader
 
 
-actual fun discoverRegistries(): Iterable<GhostRegistry> = Iterable {
-    object : Iterator<GhostRegistry> {
-        private var fastRegistries: MutableList<GhostRegistry>? = null
-        private var fastIterator: Iterator<GhostRegistry>? = null
-        private var fastChecked = false
-        private var slow: Iterator<GhostRegistry>? = null
+actual fun discoverRegistries(): Iterable<GhostRegistry> = RememberedRegistries(
+    discovery = Iterable { discoverOnClasspath() }
+)
 
-        override fun hasNext(): Boolean {
-            if (!fastChecked) {
-                fastChecked = true
-                val names = listOf(
-                    Ghost.DEFAULT_REGISTRY_NAME,
-                    Ghost.TEST_REGISTRY_NAME
-                )
-                val registries = names.mapNotNull { name ->
-                    runCatching {
-                        Class.forName(name)
-                            .getField(Ghost.INSTANCE_FIELD)
-                            .get(null) as GhostRegistry
-                    }.getOrNull()
-                }.toMutableList()
-                fastRegistries = registries
-                fastIterator = registries.iterator()
-            }
+private fun discoverOnClasspath(): Iterator<GhostRegistry> = object : Iterator<GhostRegistry> {
+    private var fastRegistries: MutableList<GhostRegistry>? = null
+    private var fastIterator: Iterator<GhostRegistry>? = null
+    private var fastChecked = false
+    private var slow: Iterator<GhostRegistry>? = null
 
-            if (fastIterator?.hasNext() == true) return true
+    override fun hasNext(): Boolean {
+        if (!fastChecked) {
+            fastChecked = true
+            val names = listOf(
+                Ghost.DEFAULT_REGISTRY_NAME,
+                Ghost.TEST_REGISTRY_NAME
+            )
+            val registries = names.mapNotNull { name ->
+                runCatching {
+                    Class.forName(name)
+                        .getField(Ghost.INSTANCE_FIELD)
+                        .get(null) as GhostRegistry
+                }.getOrNull()
+            }.toMutableList()
+            fastRegistries = registries
+            fastIterator = registries.iterator()
+        }
 
-            val slowIterator = slow ?: runCatching {
-                ServiceLoader
-                    .load(GhostRegistry::class.java)
+        if (fastIterator?.hasNext() == true) return true
+
+        val slowIterator = slow ?: runCatching {
+            ServiceLoader
+                .load(GhostRegistry::class.java)
+                .iterator()
+        }
+            .getOrDefault(
+                defaultValue = emptyList<GhostRegistry>()
                     .iterator()
-            }
-                .getOrDefault(
-                    defaultValue = emptyList<GhostRegistry>()
-                        .iterator()
-                ).also { slow = it }
-            return slowIterator.hasNext()
-        }
+            ).also { slow = it }
+        return slowIterator.hasNext()
+    }
 
-        override fun next(): GhostRegistry {
-            if (!hasNext()) throw NoSuchElementException()
-            val fast = fastIterator
-            if (fast != null && fast.hasNext()) return fast.next()
-            return checkNotNull(value = slow).next()
-        }
+    override fun next(): GhostRegistry {
+        if (!hasNext()) throw NoSuchElementException()
+        val fast = fastIterator
+        if (fast != null && fast.hasNext()) return fast.next()
+        return checkNotNull(value = slow).next()
     }
 }
