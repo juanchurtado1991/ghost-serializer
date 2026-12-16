@@ -22,6 +22,11 @@ import com.ghost.serialization.yaml.GhostYamlScanConstants as SC
  * @property indentHasTab Whether a tab appears in the current line's leading whitespace after
  *   [currentIndent] spaces. Tabs have no fixed column width, so YAML forbids them in indentation
  *   that opens/extends a block mapping/sequence, but they're harmless once content has started.
+ * @property indentLineStart Start of the line that [indentLineSpaces] and [indentHasTab] describe, or
+ *   [INDENT_LINE_UNKNOWN]. Bytes from here to [indentScanPosition] hold no line break, so a later
+ *   position on the same line does not walk back over them: a flow collection computes its
+ *   indentation at every element, which was quadratic on a long line.
+ * @property indentLineSpaces Leading spaces of that line ([currentIndent] is cleared at line breaks).
  * @property depth Guards against stack overflow on extreme nesting.
  * @property anchorTable Anchors defined in the current document.
  * @property tagDirectives Tag directives defined in the current document.
@@ -38,12 +43,23 @@ import com.ghost.serialization.yaml.GhostYamlScanConstants as SC
  * `GhostYaml*.kt` files of this package.
  */
 @OptIn(InternalGhostApi::class)
-open class GhostYamlFlatReader(var rawData: ByteArray) {
+open class GhostYamlFlatReader(
+    rawData: ByteArray
+) {
+
+    var rawData: ByteArray = rawData
+        set(value) {
+            field = value
+            indentLineStart = INDENT_LINE_UNKNOWN
+        }
 
     var position: Int = 0
     var limit: Int = rawData.size
     internal var currentIndent: Int = 0
     internal var indentHasTab: Boolean = false
+    internal var indentLineSpaces: Int = 0
+    internal var indentLineStart: Int = INDENT_LINE_UNKNOWN
+    internal var indentScanPosition: Int = 0
     internal var depth: Int = 0
     internal val anchorTable = HashMap<String, Any?>()
     internal val tagDirectives = HashMap<String, String>()
@@ -199,4 +215,8 @@ open class GhostYamlFlatReader(var rawData: ByteArray) {
         val list: List<Any?>?,
         val listIterator: Iterator<Any?>?
     )
+
+    internal companion object {
+        const val INDENT_LINE_UNKNOWN = -1
+    }
 }
