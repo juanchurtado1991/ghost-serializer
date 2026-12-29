@@ -15,7 +15,7 @@ Start with the shared-module setup in the [Quick Start](quick-start.md), then ad
 plugins {
     kotlin("multiplatform")
     id("com.google.devtools.ksp") version "2.3.12"
-    id("com.ghostserializer.ghost") version "1.3.5"
+    id("com.ghostserializer.ghost") version "1.3.6"
 }
 
 kotlin {
@@ -24,21 +24,21 @@ kotlin {
         binaries.framework {
             baseName = "SharedUtils"
             xcf.add(this)
-            export("com.ghostserializer:ghost-serialization:1.3.5")
+            export("com.ghostserializer:ghost-serialization:1.3.6")
         }
     }
     iosSimulatorArm64 {
         binaries.framework {
             baseName = "SharedUtils"
             xcf.add(this)
-            export("com.ghostserializer:ghost-serialization:1.3.5")
+            export("com.ghostserializer:ghost-serialization:1.3.6")
         }
     }
 
     sourceSets {
         commonMain.dependencies {
-            api("com.ghostserializer:ghost-api:1.3.5")
-            api("com.ghostserializer:ghost-serialization:1.3.5")
+            api("com.ghostserializer:ghost-api:1.3.6")
+            api("com.ghostserializer:ghost-serialization:1.3.6")
         }
     }
 }

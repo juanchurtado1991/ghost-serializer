@@ -1,8 +1,8 @@
-# Ghost Serialization 1.3.5
+# Ghost Serialization 1.3.6
 
 ### Complete technical manual — study and reference (A5 / mobile)
 
-> Monorepo ghost-serializer · version 1.3.5 · Maven `com.ghostserializer` · compile-time KSP + low-allocation runtime.
+> Monorepo ghost-serializer · version 1.3.6 · Maven `com.ghostserializer` · compile-time KSP + low-allocation runtime.
 
 ### How to read this manual
 
@@ -368,7 +368,7 @@ KSP (Kotlin Symbol Processing) runs **during compilation**, in rounds. Ghost reg
 
 ```kotlin
 plugins {
-    id("com.ghostserializer.ghost") version "1.3.5"
+    id("com.ghostserializer.ghost") version "1.3.6"
 }
 
 // Optional but recommended with several modules containing models:
@@ -921,14 +921,14 @@ The compiler generates up to 2^N branches `if ((mask and X) == X) return BenchUs
 
 ```kotlin
 ghost {
-    version.set("1.3.5")
+    version.set("1.3.6")
     autoInjectKtor.set(true)
     autoInjectRetrofit.set(true)
     autoRegistration.set(true)
 }
 ```
 
-Plugin id: `com.ghostserializer.ghost`. DEFAULT_VERSION in plugin = 1.3.5.
+Plugin id: `com.ghostserializer.ghost`. DEFAULT_VERSION in plugin = 1.3.6.
 
 ---
 
@@ -938,7 +938,7 @@ Plugin id: `com.ghostserializer.ghost`. DEFAULT_VERSION in plugin = 1.3.5.
 
 ```kotlin
 dependencies {
-    implementation("com.ghostserializer:ghost-retrofit:1.3.5")
+    implementation("com.ghostserializer:ghost-retrofit:1.3.6")
 }
 
 interface ApiService {
@@ -994,10 +994,10 @@ Same pool + flat reader/writer pattern. Ktor 3 in consumer apps may need a custo
 
 ```kotlin
 plugins {
-    id("com.ghostserializer.ghost") version "1.3.5"
+    id("com.ghostserializer.ghost") version "1.3.6"
 }
 dependencies {
-    implementation("com.ghostserializer:ghost-spring-boot-starter:1.3.5")
+    implementation("com.ghostserializer:ghost-spring-boot-starter:1.3.6")
 }
 ```
 
@@ -1082,7 +1082,7 @@ Publishable (publish.gradle.kts): ghost-* except benchmark, integration-test, pl
 
 Uploads a deployment bundle to Central Portal in `USER_MANAGED` mode (staged, not released). Review and publish it manually at [central.sonatype.com](https://central.sonatype.com/publishing/deployments). To publish and release automatically instead, run `./gradlew publishAndReleaseToMavenCentral`.
 
-Coordinates: `com.ghostserializer:*:1.3.5`
+Coordinates: `com.ghostserializer:*:1.3.6`
 
 From Linux: iOS variants may be missing on Central.
 
@@ -1145,7 +1145,7 @@ Toolchain: JDK 17, Kotlin/KSP per `gradle/libs.versions.toml`.
 | ghost-spring-boot-test-app | Jackson vs Ghost WebFlux, benchmark.py |
 | ghost-ios-test-app | XCFramework + GhostBridge + Codable |
 
-All use **1.3.5 Maven Central** (no mavenLocal in final config).
+All use **1.3.6 Maven Central** (no mavenLocal in final config).
 
 ---
 
@@ -1154,7 +1154,7 @@ All use **1.3.5 Maven Central** (no mavenLocal in final config).
 ### Step by step (from scratch)
 
 1. **settings.gradle.kts** — `pluginManagement { gradlePluginPortal() }`
-2. **app/build.gradle.kts** — `id("com.ghostserializer.ghost") version "1.3.5"`
+2. **app/build.gradle.kts** — `id("com.ghostserializer.ghost") version "1.3.6"`
 3. Create `data class` with `@GhostSerialization` in the network package
 4. **Build → Make Project** — verify `UserSerializer.kt` exists in `app/build/generated/ksp/`
 5. **Application.onCreate:** `Ghost.prewarm()` (optional but recommended for high-traffic apps)
@@ -1251,7 +1251,7 @@ List or map in JSON exceeded platform limit (50k on Android). May be legitimate 
 
 ### Plugin com.ghostserializer.ghost not found
 
-Gradle does not resolve the plugin. Check `pluginManagement` in `settings.gradle.kts` with `gradlePluginPortal()`, version 1.3.5 on Maven Central, and sync again.
+Gradle does not resolve the plugin. Check `pluginManagement` in `settings.gradle.kts` with `gradlePluginPortal()`, version 1.3.6 on Maven Central, and sync again.
 
 ### Compiler plugin warning: generated serializer not found
 
@@ -1305,7 +1305,19 @@ Ghost.getSerializer(MyClass::class)
 
 ---
 
-## 31. Version 1.3.5 — relevant changes
+## 31. Version 1.3.6 — relevant changes
+
+1.3.6 fixes wrong data in `RawJson` and in serializers that call Ghost themselves, removes several cases of quadratic time, and lowers the memory used by text, `Double` values and Spring MVC bodies (see `CHANGELOG.md` for the full list). Code compiled against 1.3.5 keeps working.
+
+To check when upgrading:
+
+- **Update the Gradle plugin and the runtime together**, and compile the models again: the linear-time `List` field writing is in the generated code, and custom serializers compiled against an earlier version keep working but stop reusing the writer until they are recompiled.
+- **`Map` fields keep the document order.** On the JVM this costs 8 to 24 bytes per entry and up to 5% more time to decode the maps.
+- **Some `Double` values may be written with a different text** on JDKs older than 19, Android, iOS, watchOS and Wasm (fewer digits or another notation). They read back to the same number.
+
+Notable fixes: a `RawJson` field no longer changes when the next body is decoded (Ktor, Retrofit, `BufferedSource`), a serializer can call Ghost without corrupting the outer call, `RawJson` string accessors decode UTF-8 beside an escape, pooled readers release the last payload, and WebFlux NDJSON releases its buffers on failure.
+
+### 1.3.5 highlights
 
 1.3.5 makes decoding match kotlinx.serialization in the places where Ghost was more lenient, and fixes bugs found by differential fuzzing, the JSONTestSuite and hardening tests (see `CHANGELOG.md` for the full list).
 
@@ -1719,7 +1731,7 @@ inline fun <T> ghostInternalUseFlatReader(
 
 ```kotlin
 ghost {
-    version.set("1.3.5") // or omit if plugin brings DEFAULT_VERSION
+    version.set("1.3.6") // or omit if plugin brings DEFAULT_VERSION
 }
 ```
 
@@ -1764,7 +1776,7 @@ Without this (or with KSP disabled on a module): `NOT_FOUND` in release even if 
 .venv-pdf/bin/python scripts/build_ghost_manual_pdf.py
 ```
 
-PDF output: `docs/Ghost-Serialization-Manual-1.3.5.pdf` (A5 format).
+PDF output: `docs/Ghost-Serialization-Manual-1.3.6.pdf` (A5 format).
 
 ---
 
@@ -2199,7 +2211,7 @@ ls ghost-integration-test/build/generated/ksp/main/kotlin/com/ghost/serializatio
 
 ---
 
-## 51. Maven artifacts table 1.3.5
+## 51. Maven artifacts table 1.3.6
 
 ```
 com.ghostserializer:ghost-api
@@ -2216,7 +2228,7 @@ Plugin id: `com.ghostserializer.ghost` version aligned with libraries.
 
 ---
 
-## Factual verification (aligned with code 1.3.5)
+## Factual verification (aligned with code 1.3.6)
 
 This manual was cross-checked against the `ghost-serializer` repository on the local working branch:
 
@@ -2246,7 +2258,7 @@ If you upgrade the Ghost version, cross-check these files again before trusting 
 # Appendix: API Reference
 
 This section documents the public API of Ghost Serialization, derived from the
-KDoc comments in the source code (version 1.3.5).
+KDoc comments in the source code (version 1.3.6).
 
 ---
 
