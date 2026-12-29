@@ -2,6 +2,7 @@ package com.ghost.serialization.compiler.model
 
 import com.google.devtools.ksp.symbol.ClassKind
 import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSTypeAlias
 import com.google.devtools.ksp.symbol.Modifier
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.toClassName
@@ -206,7 +207,9 @@ internal class GhostSerializerContext private constructor(
                 return parentDecl
             }
             for (superType in classDeclaration.superTypes) {
-                val resolved = superType.resolve().declaration as? KSClassDeclaration
+                var declaration = superType.resolve().declaration
+                while (declaration is KSTypeAlias) declaration = declaration.type.resolve().declaration
+                val resolved = declaration as? KSClassDeclaration
                 if (resolved != null && resolved.modifiers.contains(Modifier.SEALED)) {
                     return resolved
                 }

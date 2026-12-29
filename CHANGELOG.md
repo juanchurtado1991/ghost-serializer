@@ -9,7 +9,8 @@
 - **`GhostYamlException` says the line and column of YAML that cannot be parsed.** The new `line` and `column` count from 1, as editors do, with the column in characters, and the new `position` is the byte offset, which was only in the text. A value that does not match its `!!int`, `!!float` or `!!bool` tag is told at the value, and a quote never closed at the quote. The message ends with `(line 3, column 6)` instead of `(position=30) [path $]`, and no longer says the position twice in "Expected ':' after key". Errors found after parsing (a wrong type for the property, a missing field) keep their `path` and message, and have `-1` in the three. The line is searched only when it is read, so valid YAML does no extra work; the exception keeps a reference to the input for it. Exact matches on the full message may need updating.
 
 ### Fixed
-- **A subclass declared before its sealed parent keeps its own serializer.** The parent took its place in the generated registry, so `Ghost.deserialize<Car>` could return another subclass of `Vehicle` (`ClassCastException`), depending on the order of the declarations.
+- **A subclass declared before its sealed parent keeps its own serializer.** The parent took its place in the generated registry, so `Ghost.deserialize<Car>` could return another subclass of `Vehicle` (`ClassCastException`), or refuse JSON without the discriminator and any YAML, depending on the order of the declarations.
+- **A subclass that names its sealed parent through a `typealias` writes its discriminator.** It was left out, so Ghost could not read that JSON back as the parent.
 
 ## [1.3.6] - 2026-12-29
 

@@ -176,9 +176,18 @@ class GhostJsonSchemaTest {
         )
         assertEquals(
             expected = Car(doors = 4),
-            actual = Ghost.deserialize<Car>(json = """{"type":"Car","doors":4}""")
+            actual = Ghost.deserialize<Car>(json = """{"doors":4}""")
         )
         assertHonest<Vehicle>(value = Truck(load = 2))
+    }
+
+    @Test
+    fun subclassOfASealedParentNamedByATypealiasHasItsDiscriminator() {
+        assertEquals(
+            expected = """{"type":"Bike","gears":3}""",
+            actual = Ghost.encodeToString<Vehicle>(value = Bike(gears = 3))
+        )
+        assertHonest<Vehicle>(value = Bike(gears = 3))
     }
 
     private inline fun <reified T : Any> assertHonest(

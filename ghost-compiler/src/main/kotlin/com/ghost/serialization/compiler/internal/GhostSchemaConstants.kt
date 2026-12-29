@@ -51,6 +51,6 @@ internal object GhostSchemaConstants {
     const val REASON_SEALED_SUBCLASS =
         "'%s' is a sealed, value or enum subclass, and Ghost writes no discriminator for those."
     const val REASON_STRUCTURAL = "@GhostFlatten/@GhostWrap/@GhostWrappedKeys are not described."
-    const val REASON_TYPEALIAS = "'%s' is a typealias. Use the type it names."
+    const val REASON_TYPEALIAS = "'%s' is a typealias, which the schema does not follow. Use the type it names, or List, Set or Map."
     const val REASON_UNKNOWN_TYPE = "Ghost generates no serializer for the type '%s', so its JSON is unknown."
 }
