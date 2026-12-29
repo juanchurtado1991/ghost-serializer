@@ -119,7 +119,7 @@ class GhostJsonSchemaTest {
                 float = 1.5f,
                 boolean = true,
                 unsignedInt = UInt.MAX_VALUE,
-                unsignedLong = 5uL,
+                unsignedLong = 5uL, // The validator, not Ghost, fails on a number above Long.MAX_VALUE.
                 unsignedShort = UShort.MAX_VALUE,
                 unsignedByte = UByte.MAX_VALUE,
                 maybeInt = null,
@@ -168,6 +168,16 @@ class GhostJsonSchemaTest {
         assertHonest<Shape>(value = Shape.Unknown)
     }
 
+    @Test
+    fun subclassDeclaredBeforeItsSealedParentHasItsOwnSchema() {
+        assertEquals(
+            expected = CAR_SCHEMA,
+            actual = Ghost.schema<Car>()
+        )
+        assertHonest(value = Car(doors = 4))
+        assertHonest<Vehicle>(value = Truck(load = 2))
+    }
+
     private inline fun <reified T : Any> assertHonest(
         value: T
     ) {
@@ -207,6 +217,14 @@ class GhostJsonSchemaTest {
     }
 
     companion object {
+        private val CAR_SCHEMA = """
+            {
+                "type":"object",
+                "properties":{"type":{"type":"string","enum":["Car"]},"doors":{"type":"integer"}},
+                "required":["type","doors"],
+                "additionalProperties":false
+            }
+        """.compact()
         private val COLLECTIONS_SCHEMA = $$"""
             {
                 "type":"object",

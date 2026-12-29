@@ -222,7 +222,7 @@ class GhostSerializationProcessor(
         }
     }
 
-    /** Registers the serializer for [classDeclaration] and its sealed subclasses, if any. */
+    /** Registers the serializer for [classDeclaration], and for its sealed subclasses that have none of their own. */
     private fun registerSerializer(
         classDeclaration: KSClassDeclaration,
         serializerClassName: ClassName
@@ -231,7 +231,7 @@ class GhostSerializationProcessor(
 
         if (classDeclaration.modifiers.contains(Modifier.SEALED)) {
             classDeclaration.getSealedSubclasses().forEach { subclass ->
-                classToSerializer[subclass.toClassName()] = serializerClassName
+                classToSerializer.getOrPut(subclass.toClassName()) { serializerClassName }
             }
         }
         classDeclaration.containingFile?.let { originatingFiles.add(it) }
