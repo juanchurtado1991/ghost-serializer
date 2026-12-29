@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [1.3.6] - 2026-12-29
+
+Fixes for wrong data in `RawJson` and in serializers that call Ghost themselves, several quadratic-time cases made linear, and less memory for text, `Double` values and Spring MVC bodies. Update the Gradle plugin and the runtime together and compile the models again.
 
 ### Fixed
 - **A serializer can call Ghost itself.** Readers and writers are reused per thread, and a call made from inside a custom serializer (for example, to write a field as JSON inside a string) got the instance the outer call was still using: `["a[1,2]","b[1,2]"]` came out as `,"b[1,2]"]`, without an error. Each reader and writer now leaves its pool while in use, for JSON, YAML and proto3 on every platform. Code compiled against an earlier version keeps working but stops reusing the writer until it is recompiled.

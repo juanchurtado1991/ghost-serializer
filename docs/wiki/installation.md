@@ -41,7 +41,7 @@ dependencyResolutionManagement {
 
 ```toml
 [versions]
-ghost = "1.3.5"
+ghost = "1.3.6"
 ksp = "2.3.12"
 
 [libraries]
