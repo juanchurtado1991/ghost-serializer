@@ -34,8 +34,9 @@ import com.ghost.serialization.compiler.internal.GhostSchemaConstants as SC
  * Builds the JSON Schema of [root] from the same analysis its serializer is generated from.
  *
  * The schema accepts what Ghost writes, and Ghost reads what the schema accepts, except integers outside the
- * range of the Kotlin type or written with a decimal point (`1.0`). It is stricter than the reader on unknown keys, which Ghost skips
- * (`additionalProperties` is `false`, as the model providers require).
+ * range of the Kotlin type or written with a decimal point (`1.0`). It is stricter than the reader on a missing
+ * discriminator and on unknown keys, which Ghost skips (`additionalProperties` is `false`, as the model
+ * providers require).
  *
  * Nested classes go to `$defs`, also the root when it is recursive, because llama.cpp does not resolve `"#"`.
  * A described `$ref` is wrapped in `anyOf`, since not every consumer accepts keywords next to `$ref`.

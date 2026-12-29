@@ -684,6 +684,7 @@ What Ghost cannot describe truthfully stops the build with the name of the prope
 
 - **Providers accept different subsets.** Some require every property in `required` (declare them without a default and not nullable), reject a sealed class at the root (put it in a property), or reject `Map` or recursive classes. Check the rules of yours.
 - **Unknown keys**: the schema forbids them, as providers ask; Ghost still skips them when reading.
+- **The discriminator** is always required by the schema; Ghost also reads a subclass asked for directly, or one with `@GhostFallback`, without it.
 - **Integers** out of range (`300` in a `Byte`) or written with a decimal point (`1.0`) satisfy the schema, and Ghost rejects them.
 - The schema describes JSON. On a class that also has `@GhostYamlSerialization`, it does not cover the YAML form.
 

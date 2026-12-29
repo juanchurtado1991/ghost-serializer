@@ -174,7 +174,10 @@ class GhostJsonSchemaTest {
             expected = CAR_SCHEMA,
             actual = Ghost.schema<Car>()
         )
-        assertHonest(value = Car(doors = 4))
+        assertEquals(
+            expected = Car(doors = 4),
+            actual = Ghost.deserialize<Car>(json = """{"type":"Car","doors":4}""")
+        )
         assertHonest<Vehicle>(value = Truck(load = 2))
     }
 
