@@ -22,6 +22,7 @@ import com.squareup.kotlinpoet.TypeName
  * @property isDefaultDependencySource True if another constructor parameter's default expression
  *   reads this parameter (`val doubled: Int = base * 2` makes `base` a source), so a decoded value
  *   must reach the constructor for the dependent default to be computed from it.
+ * @property description Text of `@GhostDescription`, used only in a generated JSON Schema.
  */
 internal data class GhostPropertyModel(
     val kotlinName: String,
@@ -59,5 +60,6 @@ internal data class GhostPropertyModel(
     val isInferredSignature: Boolean = false,
     val inferredSubclasses: List<InferredSubclassModel> = emptyList(),
     val isProto: Boolean = false,
-    val isDefaultDependencySource: Boolean = false
+    val isDefaultDependencySource: Boolean = false,
+    val description: String? = null
 )

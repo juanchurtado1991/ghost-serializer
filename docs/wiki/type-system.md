@@ -70,6 +70,7 @@ At compile time, Ghost emits calls to the registered serializer. If no serialize
 | Duplicate JSON names on one class | KSP | **Compile error** |
 | `Map` with non-`String` key | KSP | **Compile error** |
 | Private property in `@GhostSerialization` class | KSP | **Compile error** |
+| Type without a JSON Schema in a `@GhostJsonSchema` class ([which ones](advanced-features.md#11-json-schema-for-ai-models-ghostjsonschema)) | KSP | **Compile error** |
 | Field type with no serializer and no `@GhostEncoder` | KSP may still generate code using contextual lookup | **Runtime `NOT_FOUND`** on first use |
 | Unknown enum wire value (no `@GhostFallback` / `UNKNOWN`) | Deserialize | **`GhostJsonException`** (unless resilient/fallback configured) |
 | JSON shape mismatch on non-resilient field | Deserialize | **`GhostJsonException`** |

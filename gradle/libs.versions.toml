@@ -44,6 +44,7 @@ spring-boot                     = "3.4.5"
 reactor                         = "3.7.5"
 protobuf-java                   = "3.25.3"
 jazzer                          = "0.30.0"
+json-schema-validator           = "0.5.2"
 
 [libraries]
 
@@ -110,6 +111,7 @@ protobuf-java-util              = { group = "com.google.protobuf", name = "proto
 # Coverage-guided fuzzing for JUnit5 (@FuzzTest) — test-only, robustness-focused (crash-safety
 # on adversarial byte input), separate concern from the correctness-oracle tests above.
 jazzer-junit                    = { group = "com.code-intelligence", name = "jazzer-junit", version.ref = "jazzer" }
+json-schema-validator           = { group = "io.github.optimumcode", name = "json-schema-validator", version.ref = "json-schema-validator" }
 
 [bundles]
 serialization-engines           = ["moshi", "moshi-kotlin", "kotlinx-serialization-json"]

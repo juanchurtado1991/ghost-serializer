@@ -3,9 +3,11 @@ package com.ghost.serialization.compiler.ksp
 import com.ghost.serialization.compiler.analysis.EnvelopeAnalyzer
 import com.ghost.serialization.compiler.analysis.GhostAnalyzer
 import com.ghost.serialization.compiler.analysis.TextChannelPlanner
+import com.ghost.serialization.compiler.analysis.hasAnnotation
 import com.ghost.serialization.compiler.codegen.GhostCodeGenerator
 import com.ghost.serialization.compiler.codegen.GeneratedSourceTrimmer
 import com.ghost.serialization.compiler.model.GhostPropertyModel
+import com.ghost.serialization.compiler.schema.JsonSchemaBuilder
 import com.google.devtools.ksp.processing.CodeGenerator
 import com.google.devtools.ksp.processing.Dependencies
 import com.google.devtools.ksp.processing.KSPLogger
@@ -19,6 +21,7 @@ import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ksp.toClassName
 import com.ghost.serialization.compiler.internal.GhostCommonConstants as CC
 import com.ghost.serialization.compiler.internal.GhostProcessorConstants as PC
+import com.ghost.serialization.compiler.internal.GhostSchemaConstants as SC
 
 
 /**
@@ -107,6 +110,7 @@ class GhostSerializationProcessor(
         }
 
         yamlEligibility.reportOrphanGhostYamlSerialization(resolver = resolver)
+        reportOrphanJsonSchemas(resolver = resolver)
 
         if (validClasses.isNotEmpty()) {
             GhostModuleRegistryGenerator(
@@ -140,12 +144,22 @@ class GhostSerializationProcessor(
             propertiesModel = propertiesModel,
             envelopeModel = envelopeModel,
         )
+        val schemaBuilder = if (classDeclaration.hasAnnotation(name = SC.ANNOTATION_JSON_SCHEMA)) {
+            JsonSchemaBuilder(
+                root = classDeclaration,
+                analyzer = analyzer,
+                logger = logger
+            )
+        } else {
+            null
+        }
         val fileGenerator = GhostCodeGenerator(
             classDeclaration = classDeclaration,
             properties = propertiesModel,
             textChannel = textChannel,
             envelopeModel = envelopeModel,
             hasYaml = hasYaml,
+            jsonSchema = schemaBuilder?.build(),
         )
 
         val fileSpec = fileGenerator.createSpec()
@@ -162,7 +176,7 @@ class GhostSerializationProcessor(
             codeGenerator = codeGenerator,
             dependencies = Dependencies(
                 aggregating = false,
-                classDeclaration.containingFile!!
+                *(schemaBuilder?.sourceFiles.orEmpty() + classDeclaration.containingFile!!).toTypedArray()
             )
         )
 
@@ -221,5 +235,13 @@ class GhostSerializationProcessor(
             }
         }
         classDeclaration.containingFile?.let { originatingFiles.add(it) }
+    }
+
+    private fun reportOrphanJsonSchemas(
+        resolver: Resolver
+    ) {
+        resolver.getSymbolsWithAnnotation(SC.ANNOTATION_JSON_SCHEMA_QUALIFIED)
+            .filterNot { it.hasAnnotation(name = CC.ANNOTATION_GHOST_SERIALIZATION) }
+            .forEach { logger.error(SC.ERR_ORPHAN, it) }
     }
 }

@@ -86,6 +86,8 @@ Cross-format wire annotations:
 
 YAML is **opt-in**: add `@GhostYamlSerialization` beside `@GhostSerialization` or `@GhostProtoSerialization`. JSON-only features (`@GhostResilient`, `@GhostFlatten`, envelopes, sealed/inferred polymorphism, custom codecs, `RawJson`, etc.) cannot be combined with `@GhostYamlSerialization` — KSP fails at compile time.
 
+For AI models, `@GhostJsonSchema` generates the JSON Schema of a class and `@GhostDescription` adds text to it: [Advanced Features §11](advanced-features.md#11-json-schema-for-ai-models-ghostjsonschema).
+
 See [Advanced Features — Format compatibility](advanced-features.md#format-compatibility).
 
 ---
