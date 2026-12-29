@@ -11,9 +11,16 @@ import com.ghost.serialization.yaml.GhostYamlTokens as TOK
  * never calls back into it. Quoted-string unescaping and number parsing live alongside this in
  * `GhostYamlQuotedScalarDecoding.kt`/`GhostYamlNumberDecoding.kt`, since [interpretScalar] is
  * their only caller outside those files. A scalar that does not match its explicit `!!int`,
- * `!!float` or `!!bool` tag is an error, not a silent `0`/`false`.
+ * `!!float` or `!!bool` tag is an error, not a silent `0`/`false`, told at `errorPosition`: the
+ * scalar's own start, since the reader has already looked for its continuation lines.
  */
-internal fun GhostYamlFlatReader.interpretScalar(data: ByteArray, start: Int, end: Int, expectedTag: Int): Any? {
+internal fun GhostYamlFlatReader.interpretScalar(
+    data: ByteArray,
+    start: Int,
+    end: Int,
+    expectedTag: Int,
+    errorPosition: Int
+): Any? {
     val length = end - start
     // A tag forcing string type still resolves to "" on empty content (e.g. "!!str,") — same
     // as at EOF in readValue — so this runs before the untagged "empty means null" default below.
@@ -30,18 +37,27 @@ internal fun GhostYamlFlatReader.interpretScalar(data: ByteArray, start: Int, en
     if (expectedTag == GhostYamlTags.TAG_BOOL) {
         if (isTrueLiteral(data = data, start = start, length = length)) return true
         if (isFalseLiteral(data = data, start = start, length = length)) return false
-        yamlError("${EM.ERR_EXPECTED_BOOLEAN_PREFIX}${data.decodeToString(start, end)}")
+        yamlError(
+            message = "${EM.ERR_EXPECTED_BOOLEAN_PREFIX}${data.decodeToString(start, end)}",
+            errorPosition = errorPosition
+        )
     }
     if (expectedTag == GhostYamlTags.TAG_INT) {
         val number = tryParseNumber(data = data, start = start, end = end) ?: data.decodeToString(start, end)
         return wholeNumberOrNull(value = number)
-            ?: yamlError("${EM.ERR_EXPECTED_INT_PREFIX}${data.decodeToString(start, end)}")
+            ?: yamlError(
+                message = "${EM.ERR_EXPECTED_INT_PREFIX}${data.decodeToString(start, end)}",
+                errorPosition = errorPosition
+            )
     }
     if (expectedTag == GhostYamlTags.TAG_FLOAT) {
         val number = tryParseNumber(data = data, start = start, end = end)
         return (number as? Number)?.toDouble()
             ?: data.decodeToString(start, end).toDoubleOrNull()
-            ?: yamlError("${EM.ERR_EXPECTED_DOUBLE_PREFIX}${data.decodeToString(start, end)}")
+            ?: yamlError(
+                message = "${EM.ERR_EXPECTED_DOUBLE_PREFIX}${data.decodeToString(start, end)}",
+                errorPosition = errorPosition
+            )
     }
 
     // null: ~, null, Null, NULL

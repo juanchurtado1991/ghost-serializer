@@ -3,6 +3,7 @@ package com.ghost.serialization.yaml.exception
 import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.exception.hintForJsonError
 import com.ghost.serialization.yaml.GhostYamlErrorMessages as EM
+import com.ghost.serialization.yaml.GhostYamlScanConstants as SC
 import com.ghost.serialization.yaml.GhostYamlTokens as TOK
 import com.ghost.serialization.yaml.exception.GhostYamlHintMessages.HINT_ANCHOR_NOT_FOUND
 import com.ghost.serialization.yaml.exception.GhostYamlHintMessages.HINT_COERCE_BOOLEANS
@@ -20,12 +21,13 @@ import com.ghost.serialization.yaml.exception.GhostYamlHintMessages.HINT_MAX_NES
  * and [column] instead, which are `-1` for every other error.
  *
  * [line]/[column] are computed lazily: the parser raises and discards this exception while probing
- * an anchor, so the O(N) source scan only runs if a caller actually reads them.
+ * an anchor, so the O(N) source scan only runs if a caller actually reads them. The exception keeps
+ * a reference to the input: bytes the caller overwrites before reading [line] give another line.
  * @param path JSONPath-style location for cursor-phase failures; `"$"` for parse-phase/unknown.
  * @param hint Optional developer-facing fix suggestion.
- * @property position Byte offset where the parser stopped, from 0.
+ * @property position Byte offset of what cannot be parsed, from 0.
  * @property line Line of [position], from 1 as editors count.
- * @property column Column of [position] in characters, from 1.
+ * @property column Column of [position] in characters (Unicode code points), from 1.
  */
 class GhostYamlException private constructor(
     private val baseMessage: String,
@@ -102,14 +104,13 @@ class GhostYamlException private constructor(
 
     private fun startsCharacter(
         byte: Byte
-    ): Boolean = (byte.toInt() and UTF8_LEAD_MASK) != UTF8_CONTINUATION
+    ): Boolean = (byte.toInt() and UTF8_LEAD_MASK) != SC.UTF8_CONT_PREFIX
 
     companion object {
         private const val FIRST_LINE_COLUMN = 1
         private const val HINT_PREFIX = "\nHint: "
         private const val ROOT_PATH = "$"
         private const val UNKNOWN_LOCATION = -1
-        private const val UTF8_CONTINUATION = 0x80
         private const val UTF8_LEAD_MASK = 0xC0
     }
 }

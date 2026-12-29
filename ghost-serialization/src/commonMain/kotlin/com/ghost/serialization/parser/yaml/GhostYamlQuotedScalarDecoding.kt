@@ -16,6 +16,7 @@ import com.ghost.serialization.yaml.GhostYamlTokens as TOK
  */
 
 internal fun GhostYamlFlatReader.readDoubleQuotedString(): String {
+    val openingQuote = position
     position++ // consume opening '"'
     val startPosition = position
     val localLimit = limit
@@ -172,10 +173,14 @@ internal fun GhostYamlFlatReader.readDoubleQuotedString(): String {
     } finally {
         releaseScratchBuffer(buffer = outBuffer)
     }
-    yamlError(message = EM.ERR_UNTERMINATED_DOUBLE_QUOTED)
+    yamlError(
+        message = EM.ERR_UNTERMINATED_DOUBLE_QUOTED,
+        errorPosition = openingQuote
+    )
 }
 
 internal fun GhostYamlFlatReader.readSingleQuotedString(): String {
+    val openingQuote = position
     position++ // consume opening '\''
     val startPosition = position
     val localLimit = limit
@@ -275,7 +280,10 @@ internal fun GhostYamlFlatReader.readSingleQuotedString(): String {
     } finally {
         releaseScratchBuffer(buffer = outBuffer)
     }
-    yamlError(message = EM.ERR_UNTERMINATED_SINGLE_QUOTED)
+    yamlError(
+        message = EM.ERR_UNTERMINATED_SINGLE_QUOTED,
+        errorPosition = openingQuote
+    )
 }
 
 /**

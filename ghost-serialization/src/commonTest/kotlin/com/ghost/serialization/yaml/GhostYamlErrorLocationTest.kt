@@ -15,6 +15,35 @@ import kotlin.test.assertFailsWith
 class GhostYamlErrorLocationTest {
 
     @Test
+    fun aQuoteNeverClosedIsToldWhereItOpens() {
+        listOf('"', '\'').forEach { quote ->
+            assertLocation(
+                yaml = "a: 1\nb: ${quote}open\nc: 3\n",
+                line = 2,
+                column = 4
+            )
+        }
+    }
+
+    @Test
+    fun aValueThatIsNotItsTagIsToldWhereItStarts() {
+        listOf("!!int", "!!bool").forEach { tag ->
+            listOf("maybe\n", "maybe\n\n\n", "maybe\n  not\n\n\nc: 1", "maybe").forEach { value ->
+                assertLocation(
+                    yaml = "a: 1\nb: $tag $value",
+                    line = 2,
+                    column = tag.length + 5
+                )
+            }
+        }
+        assertLocation(
+            yaml = "b: !!float maybe\n",
+            line = 1,
+            column = 12
+        )
+    }
+
+    @Test
     fun columnCountsCharactersNotBytes() {
         assertLocation(
             yaml = "a: 1\nñandú 😀",

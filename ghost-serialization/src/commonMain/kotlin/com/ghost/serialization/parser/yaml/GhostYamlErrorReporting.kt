@@ -5,11 +5,14 @@ import com.ghost.serialization.yaml.exception.GhostYamlException
 import com.ghost.serialization.yaml.exception.hintForYamlError
 
 @OptIn(InternalGhostApi::class)
-internal fun GhostYamlFlatReader.yamlError(message: String): Nothing {
+internal fun GhostYamlFlatReader.yamlError(
+    message: String,
+    errorPosition: Int = position
+): Nothing {
     throw GhostYamlException(
         baseMessage = message,
         hint = message.hintForYamlError(),
-        position = position.coerceAtMost(maximumValue = limit),
+        position = errorPosition.coerceAtMost(maximumValue = limit),
         source = rawData,
     )
 }
