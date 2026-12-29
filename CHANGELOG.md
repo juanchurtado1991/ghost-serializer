@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- **`GhostYamlException` says the line and column of YAML that cannot be parsed.** The new `line` and `column` count from 1, as editors do, with the column in characters, and the new `position` is the byte offset, which was only in the text. The message ends with `(line 3, column 6)` instead of `(position=30) [path $]`, and no longer says the position twice in "Expected ':' after key". Errors found after parsing (a wrong type, a missing field) keep their `path` and message, and have `-1` in the three. The line is searched only when it is read, so valid YAML does no extra work; until then the exception keeps the input. Exact matches on the full message may need updating.
+
 ## [1.3.6] - 2026-12-29
 
 Fixes for wrong data in `RawJson` and in serializers that call Ghost themselves, several quadratic-time cases made linear, and less memory for text, `Double` values and Spring MVC bodies. Update the Gradle plugin and the runtime together and compile the models again.

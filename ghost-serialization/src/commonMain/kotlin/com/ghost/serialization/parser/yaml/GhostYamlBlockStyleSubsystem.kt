@@ -37,7 +37,7 @@ internal fun GhostYamlFlatReader.readBlockMapping(blockIndent: Int): Map<String,
             skipInlineWhitespace()
 
             if (position >= localLimit || localRawData[position] != TOK.COLON_BYTE) {
-                yamlError(message = "${EM.ERR_EXPECTED_COLON_AFTER_KEY_PREFIX}$key${EM.ERR_EXPECTED_COLON_AFTER_KEY_MID}$position")
+                yamlError(message = "${EM.ERR_EXPECTED_COLON_AFTER_KEY_PREFIX}$key'")
             }
             position++ // consume ':'
             // An implicit pair's value can't redirect into a nested mapping while still inline

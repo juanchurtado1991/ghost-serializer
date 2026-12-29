@@ -22,12 +22,7 @@ internal object GhostYamlErrorMessages {
     const val ERR_MAX_NESTING_DEPTH_SUFFIX = ") exceeded"
     const val ERR_TAB_IN_BLOCK_MAPPING_INDENT =
         "Tab character not allowed in block mapping indentation"
-
-    /** YAML [GhostYamlException] position suffix: `"$message$ERR_AT_POSITION_PAREN_PREFIX$pos$ERR_AT_POSITION_PAREN_SUFFIX"`. */
-    const val ERR_AT_POSITION_PAREN_PREFIX = " (position="
-    const val ERR_AT_POSITION_PAREN_SUFFIX = ")"
     const val ERR_EXPECTED_COLON_AFTER_KEY_PREFIX = "Expected ':' after key '"
-    const val ERR_EXPECTED_COLON_AFTER_KEY_MID = "' at position "
     const val ERR_TAB_IN_BLOCK_SEQUENCE_INDENT =
         "Tab character not allowed in block sequence indentation"
     const val ERR_UNEXPECTED_INLINE_NESTED_MAPPING_COLON =
@@ -41,8 +36,7 @@ internal object GhostYamlErrorMessages {
     const val ERR_ANCHOR_TAG_PREFIX_NEEDS_KEY =
         "Anchor/tag prefix on a key must be followed by the key itself"
     const val ERR_IMPLICIT_KEY_MULTILINE = "Implicit keys cannot span multiple lines"
-    const val ERR_PARSER_NO_PROGRESS_PREFIX = "Parser made no progress at position "
-    const val ERR_PARSER_NO_PROGRESS_SUFFIX = " — malformed content"
+    const val ERR_PARSER_NO_PROGRESS = "Parser made no progress — malformed content"
     const val ERR_UNEXPECTED_AFTER_DOCUMENT_VALUE = "Unexpected content after document value"
     const val ERR_DIRECTIVES_NEED_DOC_END =
         "Directives must be preceded by an explicit document end marker (...)"
