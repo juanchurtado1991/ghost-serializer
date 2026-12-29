@@ -652,7 +652,7 @@ Only the class you ask for needs `@GhostJsonSchema`; the classes inside it need 
 | Annotation | Target | Purpose |
 |:---|:---|:---|
 | `@GhostJsonSchema` | class with `@GhostSerialization` | Generates the schema |
-| `@GhostDescription("...")` | class, property | Text the model reads next to that class or field; a property's text replaces its class's |
+| `@GhostDescription("...")` | class, property | Text the model reads next to that class or field; a property's text replaces its class's. Not used on enum constants or on the property inside a `value class` |
 
 ### How each type is described
 
@@ -662,7 +662,7 @@ Only the class you ask for needs `@GhostJsonSchema`; the classes inside it need 
 | Every integer type, signed or unsigned | `integer`, without its range |
 | `Double`, `Float` | `number` |
 | Enum | `string` with an `enum` of the wire names |
-| `List<T>`, `Set<T>`, primitive arrays | `array` with `items` |
+| `List<T>`, `Set<T>`, `IntArray`, `LongArray`, `FloatArray`, `DoubleArray`, `BooleanArray` | `array` with `items` |
 | `Map<String, T>` | `object` whose `additionalProperties` describe `T` |
 | `value class` | The type it wraps |
 | Nested or recursive class | `$ref` to `$defs`; its properties in the order of the class |
@@ -676,15 +676,15 @@ What Ghost cannot describe truthfully stops the build with the name of the prope
 
 - `@GhostDecoder` / `@GhostEncoder`, `@GhostFlatten`, `@GhostWrap` and `@GhostWrappedKeys`
 - `RawJson`, `ByteArray`, `Char`, and `Map` keys other than `String`
-- a type Ghost generates no serializer for, such as `UUID`, and a class from another Gradle module
+- a type Ghost generates no serializer for, such as `UUID`, a `typealias`, and a class from another Gradle module
 - a property in the class body, or one named like the discriminator
-- `inferred = true`, a sealed, value or enum class as a sealed subclass, and `@GhostProtoSerialization`
+- `inferred = true`, a sealed, value or enum class as a sealed subclass, a subclass of two sealed parents with different discriminators, and `@GhostProtoSerialization`
 
 ### Limits
 
 - **Providers accept different subsets.** Some require every property in `required` (declare them without a default and not nullable), reject a sealed class at the root (put it in a property), or reject `Map` or recursive classes. Check the rules of yours.
 - **Unknown keys**: the schema forbids them, as providers ask; Ghost still skips them when reading.
-- **Numbers out of range** (`300` in a `Byte`) satisfy the schema, and Ghost rejects them.
+- **Integers** out of range (`300` in a `Byte`) or written with a decimal point (`1.0`) satisfy the schema, and Ghost rejects them.
 - The schema describes JSON. On a class that also has `@GhostYamlSerialization`, it does not cover the YAML form.
 
 ---

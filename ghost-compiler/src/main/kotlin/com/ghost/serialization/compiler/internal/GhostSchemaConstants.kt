@@ -40,6 +40,8 @@ internal object GhostSchemaConstants {
     const val REASON_CUSTOM_CODER = "@GhostDecoder/@GhostEncoder decide its JSON in code Ghost cannot describe."
     const val REASON_DISCRIMINATOR_PROPERTY =
         "it has the same name as the discriminator of its sealed class. Remove it: Ghost writes the discriminator."
+    const val REASON_DISCRIMINATORS =
+        "'%s' has another sealed parent, whose discriminator is the one Ghost writes. Use the same one in both."
     const val REASON_INFERRED = "'%s' uses inferred = true, which has no discriminator to describe."
     const val REASON_MAP_KEY = "a Map key must be a String."
     const val REASON_OTHER_MODULE =
@@ -49,5 +51,6 @@ internal object GhostSchemaConstants {
     const val REASON_SEALED_SUBCLASS =
         "'%s' is a sealed, value or enum subclass, and Ghost writes no discriminator for those."
     const val REASON_STRUCTURAL = "@GhostFlatten/@GhostWrap/@GhostWrappedKeys are not described."
+    const val REASON_TYPEALIAS = "'%s' is a typealias. Use the type it names."
     const val REASON_UNKNOWN_TYPE = "Ghost generates no serializer for the type '%s', so its JSON is unknown."
 }

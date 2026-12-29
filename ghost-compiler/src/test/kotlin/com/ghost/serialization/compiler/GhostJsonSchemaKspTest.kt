@@ -154,6 +154,22 @@ class GhostJsonSchemaKspTest {
     )
 
     @Test
+    fun rejectsSubclassOfParentsWithDifferentDiscriminators() = assertRejected(
+        source = """
+            @GhostSerialization sealed interface ByType
+            @GhostSerialization(discriminator = "kind") @GhostJsonSchema sealed interface ByKind
+            @GhostSerialization data class Both(val x: Int) : ByType, ByKind
+        """,
+        error = "'ByKind' has no JSON Schema: 'Both' has another sealed parent"
+    )
+
+    @Test
+    fun rejectsTypealias() = assertRejected(
+        source = "typealias Name = String\n" + card(property = "val name: Name"),
+        error = "'Card.name' has no JSON Schema: 'Name' is a typealias"
+    )
+
+    @Test
     fun rejectsTypeWithoutGeneratedSerializer() = assertRejected(
         source = card(property = "val id: java.util.UUID"),
         error = "'Card.id' has no JSON Schema: Ghost generates no serializer for the type 'UUID'"
