@@ -59,6 +59,8 @@ Ghost.deserialize<User>(responseBytes)
 
 Drop-in for **Ktor**, **Retrofit** and **Spring**, with the same stack you have today. It also keeps parsing when the backend ships messy JSON (`@GhostResilient`, `@GhostFallback`, `RawJson`) and its errors include the JSONPath of the failure.
 
+The same class can also give an AI model its JSON Schema: `Ghost.schema<User>()` with [`@GhostJsonSchema`](docs/wiki/advanced-features.md#11-json-schema-for-ai-models-ghostjsonschema).
+
 **Also:** Android · iOS · JVM · Wasm (iOS/Wasm with no registration code, via the Gradle plugin) · YAML · Proto3 JSON · Kotlin **2.2.21+** / KSP **2.3.x** / Ktor **3.3.x+** → [Modules](docs/wiki/modules.md)
 
 ---

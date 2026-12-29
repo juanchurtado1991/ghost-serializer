@@ -11,6 +11,7 @@ import com.ghost.serialization.Ghost.encodeToString
 import com.ghost.serialization.Ghost.prewarm
 import com.ghost.serialization.Ghost.serialize
 import com.ghost.serialization.Ghost.serializerCache
+import com.ghost.serialization.contract.GhostJsonSchemaProvider
 import com.ghost.serialization.contract.GhostRegistry
 import com.ghost.serialization.contract.GhostSerializer
 import com.ghost.serialization.parser.bytes.GhostJsonFlatReader
@@ -424,6 +425,16 @@ object Ghost : GhostRegistry {
     /** Alias for [encodeToString], for compatibility with standard APIs. */
     inline fun <reified T : Any> serialize(value: T): String = encodeToString(value = value)
 
+    // ── Public schema API ────────────
+
+    /** The JSON Schema (draft 2020-12) of [T], which must be annotated with `@GhostJsonSchema`. */
+    inline fun <reified T : Any> schema(): String = schema(serializer = resolveSerializer<T>())
+
+    fun schema(
+        serializer: GhostSerializer<*>
+    ): String = (serializer as? GhostJsonSchemaProvider)?.jsonSchema
+        ?: throwError(message = "$SCHEMA_NOT_FOUND ${serializer.typeName}. $MISSING_SCHEMA_ANN")
+
     // ── Public deserialize API ────────────
 
     /**
@@ -673,7 +684,11 @@ object Ghost : GhostRegistry {
 
     const val MISSING_ANN = "Did you annotate it with @GhostSerialization?"
 
+    private const val MISSING_SCHEMA_ANN = "Add @GhostJsonSchema next to @GhostSerialization on that class."
+
     const val NOT_FOUND = "No Ghost serializer found for"
+
+    private const val SCHEMA_NOT_FOUND = "No JSON Schema generated for"
 
     /** Test-only: clears registries and serializer caches to prevent cross-test pollution. */
     @InternalGhostApi

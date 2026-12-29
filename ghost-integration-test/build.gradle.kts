@@ -34,6 +34,8 @@ dependencies {
     // Coverage-guided fuzzing (GhostComplexObjectFuzzTest) — requires the JUnit5 platform.
     testImplementation(libs.kotlin.test.junit5)
     testImplementation(libs.jazzer.junit)
+    // Validates the generated schemas independently (GhostJsonSchemaTest).
+    testImplementation(libs.json.schema.validator)
     testRuntimeOnly(libs.junit.engine)
 }
 

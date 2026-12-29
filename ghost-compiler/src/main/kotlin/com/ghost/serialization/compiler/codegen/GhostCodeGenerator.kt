@@ -16,6 +16,7 @@ import com.squareup.kotlinpoet.PropertySpec
 import com.squareup.kotlinpoet.TypeSpec
 import com.ghost.serialization.compiler.internal.GhostCommonConstants as CC
 import com.ghost.serialization.compiler.internal.GhostProcessorConstants as PC
+import com.ghost.serialization.compiler.internal.GhostSchemaConstants as SC
 import com.ghost.serialization.compiler.internal.GhostCodegenConstants as CG
 
 
@@ -31,6 +32,7 @@ internal class GhostCodeGenerator(
     textChannel: Boolean = false,
     envelopeModel: GhostEnvelopeModel? = null,
     hasYaml: Boolean = false,
+    private val jsonSchema: String? = null,
 ) {
     private val context = GhostSerializerContext.from(
         properties = properties,
@@ -67,6 +69,19 @@ internal class GhostCodeGenerator(
             .build()
     }
 
+    private fun addJsonSchema(
+        typeSpecBuilder: TypeSpec.Builder,
+        schema: String
+    ) {
+        typeSpecBuilder.addSuperinterface(ClassName(CC.PKG_CONTRACT, SC.PROVIDER_INTERFACE))
+        typeSpecBuilder.addProperty(
+            PropertySpec.builder(SC.PROVIDER_PROPERTY, String::class)
+                .addModifiers(KModifier.OVERRIDE)
+                .initializer(PC.STR_FORMAT_S, schema)
+                .build()
+        )
+    }
+
     private fun buildSerializerObject(): TypeSpec {
         val serializeEmitter = SerializeCodeEmitter(
             properties = context.properties,
@@ -95,6 +110,13 @@ internal class GhostCodeGenerator(
         if (context.hasYaml) {
             typeSpecBuilder.addSuperinterface(
                 context.yamlSerializerInterface.parameterizedBy(context.originalClassName)
+            )
+        }
+
+        jsonSchema?.let { schema ->
+            addJsonSchema(
+                typeSpecBuilder = typeSpecBuilder,
+                schema = schema
             )
         }
 

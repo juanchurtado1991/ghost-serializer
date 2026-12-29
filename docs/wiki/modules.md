@@ -19,7 +19,7 @@ ghost = "1.3.6"
 ## Core Modules
 
 ### `ghost-api` — Annotations & Contracts
-The entry point for every Ghost project. Contains all annotations (`@GhostSerialization`, `@GhostName`, `@GhostFlatten`, `@GhostWrap`, `@GhostProtoSerialization`, etc.) and shared contracts. The runtime `Ghost` object (deserialize / encodeToBytes / encodeToString) lives in `ghost-serialization`.
+The entry point for every Ghost project. Contains all annotations (`@GhostSerialization`, `@GhostName`, `@GhostFlatten`, `@GhostWrap`, `@GhostProtoSerialization`, `@GhostJsonSchema`, etc.) and shared contracts. The runtime `Ghost` object (deserialize / encodeToBytes / encodeToString / schema) lives in `ghost-serialization`.
 
 **Targets:** Android · iOS arm64 · iOS Simulator · JVM · wasmJs · KMP metadata
 

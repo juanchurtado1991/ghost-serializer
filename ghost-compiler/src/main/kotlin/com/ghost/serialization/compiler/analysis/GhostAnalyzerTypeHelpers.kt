@@ -16,6 +16,15 @@ import com.ghost.serialization.compiler.internal.GhostAnalyzerConstants as AC
  * they live as plain top-level functions instead of being duplicated across those 3 classes.
  */
 
+/** The text of the declaration's `@GhostDescription`, or `null` without one. */
+internal fun getDescription(
+    declaration: KSAnnotated
+): String? = declaration.annotations
+    .find { it.shortName.asString() == AC.GHOST_DESCRIPTION }
+    ?.arguments
+    ?.firstOrNull()
+    ?.value as? String
+
 internal fun getJsonName(prop: KSPropertyDeclaration): String = getSerialName(declaration = prop)
 
 /** Resolves the serialized name, preferring `@GhostName` then kotlinx `@SerialName`. */
@@ -50,7 +59,7 @@ internal fun getSerialName(declaration: KSAnnotated): String {
         ?: CC.STR_EMPTY
 }
 
-internal fun KSPropertyDeclaration.hasAnnotation(name: String): Boolean {
+internal fun KSAnnotated.hasAnnotation(name: String): Boolean {
     return annotations.any { it.shortName.asString() == name }
 }
 

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **JSON Schema of a class, for AI models.** `@GhostJsonSchema` next to `@GhostSerialization` generates the schema at compile time and `Ghost.schema<T>()` returns it as JSON, so the class that reads a model's reply is also the one that tells it what to answer (structured output, tool parameters). `@GhostDescription` adds text to a class or a property. A type or annotation the schema cannot describe truthfully is a compile error that names the property. Models without the annotation generate the same code as before. See [Advanced Features §11](docs/wiki/advanced-features.md#11-json-schema-for-ai-models-ghostjsonschema).
+
 ### Changed
 - **`GhostYamlException` says the line and column of YAML that cannot be parsed.** The new `line` and `column` count from 1, as editors do, with the column in characters, and the new `position` is the byte offset, which was only in the text. A value that does not match its `!!int`, `!!float` or `!!bool` tag is told at the value, and a quote never closed at the quote. The message ends with `(line 3, column 6)` instead of `(position=30) [path $]`, and no longer says the position twice in "Expected ':' after key". Errors found after parsing (a wrong type for the property, a missing field) keep their `path` and message, and have `-1` in the three. The line is searched only when it is read, so valid YAML does no extra work; the exception keeps a reference to the input for it. Exact matches on the full message may need updating.
 
