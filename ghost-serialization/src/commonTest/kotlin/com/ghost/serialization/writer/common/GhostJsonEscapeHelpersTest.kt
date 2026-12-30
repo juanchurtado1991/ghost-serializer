@@ -26,4 +26,15 @@ class GhostJsonEscapeHelpersTest {
             )
         }
     }
+
+    @Test
+    fun isSafeUnescapedChar_rejectsOnlyControlsQuoteAndBackslash() {
+        for (code in 0..Char.MAX_VALUE.code) {
+            assertEquals(
+                expected = code >= 128 || referenceIsSafe(code = code),
+                actual = GhostJsonEscapeHelpers.isSafeUnescapedChar(code = code),
+                message = "mismatch for code $code"
+            )
+        }
+    }
 }
