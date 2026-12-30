@@ -216,7 +216,8 @@ internal class GhostAnalyzer(private val logger: KSPLogger) {
                 )
             },
             isInferredSignature = prop.hasAnnotation(name = AC.GHOST_SIGNATURE),
-            isProto = hasProto
+            isProto = hasProto,
+            description = getDescription(declaration = prop)
         )
     }
 

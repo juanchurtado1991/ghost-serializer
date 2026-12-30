@@ -180,7 +180,7 @@ You do not ship the compiler in your final app as “business logic”; it only 
 
 ## 3. ghost-api — Annotations
 
-Package: `com.ghost.serialization.annotations`. No external dependencies. Ten public annotations:
+Package: `com.ghost.serialization.annotations`. No external dependencies. The main public annotations:
 
 | Annotation | Target | Role |
 |:---|:---|:---|
@@ -194,6 +194,8 @@ Package: `com.ghost.serialization.annotations`. No external dependencies. Ten pu
 | `@GhostResilient` | class/property | Tolerance for invalid types |
 | `@GhostFallback` | sealed subclass | Default branch |
 | `@GhostSignature` | sealed subclass | Signature for inferred polymorphism |
+| `@GhostJsonSchema` | class | Generates its JSON Schema, for AI models |
+| `@GhostDescription` | class/property | Text added to that schema |
 
 ### @GhostSerialization (required on models)
 
@@ -337,6 +339,10 @@ If the discriminator does not match any known subclass, it deserializes to `Unkn
 ### @GhostSignature — inferred on sealed subclasses
 
 Marks which fields uniquely identify a subclass in inferred polymorphism. The compiler builds a decision tree; without this, inferred on complex sealed types may fail analysis.
+
+### @GhostJsonSchema / @GhostDescription — one class for the schema and the reply
+
+With `@GhostJsonSchema` next to `@GhostSerialization`, the generated serializer also carries the JSON Schema of the class, and `Ghost.schema<T>()` returns it. Example, type table, compile errors and limits: `docs/wiki/advanced-features.md` §11.
 
 ---
 
@@ -577,6 +583,7 @@ Central file: `ghost-serialization/src/commonMain/kotlin/com/ghost/serialization
 | `encodeToString<T>(value)` | String writer → String |
 | `encodeToBytes<T>(value)` | Flat writer → ByteArray |
 | `encodeAndDiscard<T>(value)` | Warm-up without result alloc |
+| `schema<T>()` / `schema(serializer)` | JSON Schema of a class with `@GhostJsonSchema` |
 | `serialize(sink, value)` | Bulk drain to Okio |
 | `decodeFromBytes(bytes, KClass)` | Spring / Retrofit |
 | `decodeFromSource(source, KClass)` | Streaming + KClass |
@@ -1279,6 +1286,7 @@ Ghost.deserialize<T>(bytes: ByteArray)
 Ghost.encodeToString(value)
 Ghost.encodeToBytes(value)
 Ghost.serialize(sink, value) // Okio bulk write
+Ghost.schema<T>()            // JSON Schema; needs @GhostJsonSchema
 Ghost.addRegistry(registry)  // optional; iOS/Wasm link automatically via the Gradle plugin
 Ghost.prewarm()
 Ghost.getSerializer(MyClass::class)
@@ -2293,6 +2301,13 @@ and serialization/deserialization across all platforms.
 | `deserialize<T>(bytes, options)` | Advanced: Deserializes a `ByteArray` with custom parser settings. |
 | `decodeFromBytes(bytes, clazz, limit)` | Non-inline variant for reflection/framework contexts (Spring, Retrofit). |
 | `decodeFromSource(source, clazz)` | Non-inline variant of `deserialize` for `BufferedSource`. |
+
+### JSON Schema
+
+| Method | Description |
+|:---|:---|
+| `schema<T>()` | Returns the JSON Schema of `T` as a JSON `String`. Throws `IllegalArgumentException` when the class has no `@GhostJsonSchema`. |
+| `schema(serializer)` | The same for an already resolved `GhostSerializer`. |
 
 ### Registry management
 

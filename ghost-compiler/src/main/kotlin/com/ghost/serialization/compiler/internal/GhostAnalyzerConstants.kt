@@ -73,6 +73,7 @@ internal object GhostAnalyzerConstants {
     const val STR_TYPE_DOUBLE_ARRAY = "kotlin.DoubleArray"
     const val STR_TYPE_BOOLEAN_ARRAY = "kotlin.BooleanArray"
     const val GHOST_IGNORE = "GhostIgnore"
+    const val GHOST_DESCRIPTION = "GhostDescription"
     const val GHOST_NAME = "GhostName"
     const val SERIAL_NAME = "SerialName"
     const val LIST_QUALIFIED = "kotlin.collections.List"

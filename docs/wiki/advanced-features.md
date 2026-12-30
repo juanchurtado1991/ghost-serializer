@@ -34,6 +34,8 @@ Ghost generates separate code paths for **JSON** (default via `@GhostSerializati
 | Non-proto `ByteArray` | Opaque JSON bytes (proto uses Base64 via `@GhostProtoSerialization`) |
 | Nested `@GhostSerialization` types in YAML graphs | YAML codegen supports flat DTOs only; enum properties (direct, `List`, `Map` values) are supported when the enum is also annotated with `@GhostYamlSerialization` |
 
+`@GhostJsonSchema` ([§11](#11-json-schema-for-ai-models-ghostjsonschema)) describes the JSON form only. It can share a class with `@GhostYamlSerialization`, but not with `@GhostProtoSerialization`.
+
 ### Proto3 JSON (`@GhostProtoSerialization`)
 
 Use **`@GhostProtoSerialization`** on the message class — not plain `@GhostSerialization` — so KSP emits proto3 JSON mapping (`GhostProtoJsonFlatReader`, quoted `int64`, Base64 `bytes`, default omission, `isProto = true`).
@@ -554,6 +556,137 @@ On iOS/Wasm, serializers otherwise resolve lazily through the compiler-plugin li
 Ghost.addRegistry(GhostModuleRegistry_shared_utils())
 Ghost.prewarm()
 ```
+
+---
+
+## 11. JSON Schema for AI models (`@GhostJsonSchema`)
+
+AI models can be made to answer in a given shape (structured output, tool parameters) when the request carries a JSON Schema. Written by hand, that schema is a second copy of your DTO, and the two drift apart. `@GhostJsonSchema` generates it from the class that reads the reply:
+
+```kotlin
+import com.ghost.serialization.annotations.GhostDescription
+import com.ghost.serialization.annotations.GhostJsonSchema
+import com.ghost.serialization.annotations.GhostName
+import com.ghost.serialization.annotations.GhostSerialization
+
+@GhostJsonSchema
+@GhostSerialization
+@GhostDescription("A support ticket read from an email")
+data class Ticket(
+    @GhostDescription("One sentence, in the language of the email")
+    val summary: String,
+    val priority: Priority,
+    @GhostName("order_id")
+    val orderId: String?,
+    val actions: List<TicketAction>,
+)
+
+@GhostSerialization
+enum class Priority {
+    @GhostName("low")
+    LOW,
+
+    @GhostName("urgent")
+    URGENT
+}
+
+@GhostSerialization
+sealed class TicketAction {
+    @GhostSerialization
+    data class Refund(val amount: Double) : TicketAction()
+
+    @GhostSerialization
+    data class Reply(val text: String) : TicketAction()
+}
+```
+
+Put the schema where your provider expects it, and read the reply with the same class:
+
+```kotlin
+val format = """{"type":"json_schema","schema":${Ghost.schema<Ticket>()}}"""
+
+// The model's answer to a request that carries `format`:
+val reply = """{"summary":"Broken cup","priority":"urgent","actions":[{"type":"Refund","amount":12.5}]}"""
+
+val ticket = Ghost.deserialize<Ticket>(json = reply)
+```
+
+`Ghost.schema<Ticket>()` returns this text without the line breaks. It is a constant written at compile time, so the call works on every target and uses no reflection:
+
+```json
+{
+  "description": "A support ticket read from an email",
+  "type": "object",
+  "properties": {
+    "summary": {"description": "One sentence, in the language of the email", "type": "string"},
+    "priority": {"type": "string", "enum": ["low", "urgent"]},
+    "order_id": {"type": ["string", "null"]},
+    "actions": {"type": "array", "items": {"$ref": "#/$defs/TicketAction"}}
+  },
+  "required": ["summary", "priority", "actions"],
+  "additionalProperties": false,
+  "$defs": {
+    "TicketAction": {
+      "anyOf": [{"$ref": "#/$defs/TicketAction_Refund"}, {"$ref": "#/$defs/TicketAction_Reply"}]
+    },
+    "TicketAction_Refund": {
+      "type": "object",
+      "properties": {"type": {"type": "string", "enum": ["Refund"]}, "amount": {"type": "number"}},
+      "required": ["type", "amount"],
+      "additionalProperties": false
+    },
+    "TicketAction_Reply": {
+      "type": "object",
+      "properties": {"type": {"type": "string", "enum": ["Reply"]}, "text": {"type": "string"}},
+      "required": ["type", "text"],
+      "additionalProperties": false
+    }
+  }
+}
+```
+
+Only the class you ask for needs `@GhostJsonSchema`; the classes inside it need nothing new. A class without it gets no extra generated code, and `Ghost.schema` on it throws an `IllegalArgumentException` that says what to add.
+
+### Annotations
+
+| Annotation | Target | Purpose |
+|:---|:---|:---|
+| `@GhostJsonSchema` | class with `@GhostSerialization` | Generates the schema |
+| `@GhostDescription("...")` | class, property | Text the model reads next to that class or field; a property's text replaces its class's. Not used on enum constants or on the property inside a `value class` |
+
+### How each type is described
+
+| Kotlin | JSON Schema |
+|:---|:---|
+| `String`, `Boolean` | `string`, `boolean` |
+| Every integer type, signed or unsigned | `integer`, without its range |
+| `Double`, `Float` | `number` |
+| Enum | `string` with an `enum` of the wire names |
+| `List<T>`, `Set<T>`, `IntArray`, `LongArray`, `FloatArray`, `DoubleArray`, `BooleanArray` | `array` with `items` |
+| `Map<String, T>` | `object` whose `additionalProperties` describe `T` |
+| `value class` | The type it wraps |
+| Nested or recursive class | `$ref` to `$defs`; its properties in the order of the class |
+| Sealed class | `anyOf` its subclasses, each with its discriminator required |
+| Nullable | `null` is also accepted |
+| Not nullable, without a default | Listed in `required` |
+
+### Compile errors
+
+What Ghost cannot describe truthfully stops the build with the name of the property and the reason. This applies to the annotated class and everything it reaches:
+
+- `@GhostDecoder` / `@GhostEncoder`, `@GhostFlatten`, `@GhostWrap` and `@GhostWrappedKeys`
+- `RawJson`, `ByteArray`, `Char`, and `Map` keys other than `String`
+- a type Ghost generates no serializer for, such as `UUID`, a `typealias`, and a class from another Gradle module
+- a property in the class body, or one named like the discriminator
+- `inferred = true`, a sealed, value or enum class as a sealed subclass, a subclass of two sealed parents with different discriminators, and `@GhostProtoSerialization`
+
+### Limits
+
+- **Providers accept different subsets.** Some require every property in `required` (declare them without a default and not nullable), reject a sealed class at the root (put it in a property), or reject `Map` or recursive classes. Check the rules of yours.
+- **Unknown keys**: the schema forbids them, as providers ask; Ghost still skips them when reading.
+- **The discriminator** is always required by the schema; Ghost also reads a subclass asked for directly, or one with `@GhostFallback`, without it.
+- **Integers** out of range (`300` in a `Byte`) or written with a decimal point (`1.0`) satisfy the schema, and Ghost rejects them.
+- The schema describes JSON. On a class that also has `@GhostYamlSerialization`, it does not cover the YAML form.
 
 ---
 
