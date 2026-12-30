@@ -1,0 +1,199 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, wasmJs, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.ghostserializer:ghost-api>
+open annotation class com.ghost.serialization.annotations/GhostCoerce : kotlin/Annotation { // com.ghost.serialization.annotations/GhostCoerce|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostCoerce.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostDecoder : kotlin/Annotation { // com.ghost.serialization.annotations/GhostDecoder|null[0]
+    constructor <init>(kotlin.reflect/KClass<*>, kotlin/String) // com.ghost.serialization.annotations/GhostDecoder.<init>|<init>(kotlin.reflect.KClass<*>;kotlin.String){}[0]
+
+    final val functionName // com.ghost.serialization.annotations/GhostDecoder.functionName|{}functionName[0]
+        final fun <get-functionName>(): kotlin/String // com.ghost.serialization.annotations/GhostDecoder.functionName.<get-functionName>|<get-functionName>(){}[0]
+    final val provider // com.ghost.serialization.annotations/GhostDecoder.provider|{}provider[0]
+        final fun <get-provider>(): kotlin.reflect/KClass<*> // com.ghost.serialization.annotations/GhostDecoder.provider.<get-provider>|<get-provider>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostDescription : kotlin/Annotation { // com.ghost.serialization.annotations/GhostDescription|null[0]
+    constructor <init>(kotlin/String) // com.ghost.serialization.annotations/GhostDescription.<init>|<init>(kotlin.String){}[0]
+
+    final val text // com.ghost.serialization.annotations/GhostDescription.text|{}text[0]
+        final fun <get-text>(): kotlin/String // com.ghost.serialization.annotations/GhostDescription.text.<get-text>|<get-text>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostEncoder : kotlin/Annotation { // com.ghost.serialization.annotations/GhostEncoder|null[0]
+    constructor <init>(kotlin.reflect/KClass<*>, kotlin/String) // com.ghost.serialization.annotations/GhostEncoder.<init>|<init>(kotlin.reflect.KClass<*>;kotlin.String){}[0]
+
+    final val functionName // com.ghost.serialization.annotations/GhostEncoder.functionName|{}functionName[0]
+        final fun <get-functionName>(): kotlin/String // com.ghost.serialization.annotations/GhostEncoder.functionName.<get-functionName>|<get-functionName>(){}[0]
+    final val provider // com.ghost.serialization.annotations/GhostEncoder.provider|{}provider[0]
+        final fun <get-provider>(): kotlin.reflect/KClass<*> // com.ghost.serialization.annotations/GhostEncoder.provider.<get-provider>|<get-provider>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostEnvelopeFallback : kotlin/Annotation { // com.ghost.serialization.annotations/GhostEnvelopeFallback|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostEnvelopeFallback.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostEnvelopePayload : kotlin/Annotation { // com.ghost.serialization.annotations/GhostEnvelopePayload|null[0]
+    constructor <init>(kotlin/String, kotlin.reflect/KClass<*> = ...) // com.ghost.serialization.annotations/GhostEnvelopePayload.<init>|<init>(kotlin.String;kotlin.reflect.KClass<*>){}[0]
+
+    final val target // com.ghost.serialization.annotations/GhostEnvelopePayload.target|{}target[0]
+        final fun <get-target>(): kotlin.reflect/KClass<*> // com.ghost.serialization.annotations/GhostEnvelopePayload.target.<get-target>|<get-target>(){}[0]
+    final val value // com.ghost.serialization.annotations/GhostEnvelopePayload.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.ghost.serialization.annotations/GhostEnvelopePayload.value.<get-value>|<get-value>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostFallback : kotlin/Annotation { // com.ghost.serialization.annotations/GhostFallback|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostFallback.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostFlatten : kotlin/Annotation { // com.ghost.serialization.annotations/GhostFlatten|null[0]
+    constructor <init>(kotlin/String) // com.ghost.serialization.annotations/GhostFlatten.<init>|<init>(kotlin.String){}[0]
+
+    final val path // com.ghost.serialization.annotations/GhostFlatten.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.ghost.serialization.annotations/GhostFlatten.path.<get-path>|<get-path>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostIgnore : kotlin/Annotation { // com.ghost.serialization.annotations/GhostIgnore|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostIgnore.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostJsonEnvelope : kotlin/Annotation { // com.ghost.serialization.annotations/GhostJsonEnvelope|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...) // com.ghost.serialization.annotations/GhostJsonEnvelope.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val dataField // com.ghost.serialization.annotations/GhostJsonEnvelope.dataField|{}dataField[0]
+        final fun <get-dataField>(): kotlin/String // com.ghost.serialization.annotations/GhostJsonEnvelope.dataField.<get-dataField>|<get-dataField>(){}[0]
+    final val discriminator // com.ghost.serialization.annotations/GhostJsonEnvelope.discriminator|{}discriminator[0]
+        final fun <get-discriminator>(): kotlin/String // com.ghost.serialization.annotations/GhostJsonEnvelope.discriminator.<get-discriminator>|<get-discriminator>(){}[0]
+    final val timeField // com.ghost.serialization.annotations/GhostJsonEnvelope.timeField|{}timeField[0]
+        final fun <get-timeField>(): kotlin/String // com.ghost.serialization.annotations/GhostJsonEnvelope.timeField.<get-timeField>|<get-timeField>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostJsonSchema : kotlin/Annotation { // com.ghost.serialization.annotations/GhostJsonSchema|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostJsonSchema.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostName : kotlin/Annotation { // com.ghost.serialization.annotations/GhostName|null[0]
+    constructor <init>(kotlin/String) // com.ghost.serialization.annotations/GhostName.<init>|<init>(kotlin.String){}[0]
+
+    final val name // com.ghost.serialization.annotations/GhostName.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.ghost.serialization.annotations/GhostName.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostProtoSerialization : kotlin/Annotation { // com.ghost.serialization.annotations/GhostProtoSerialization|null[0]
+    constructor <init>(kotlin/String = ...) // com.ghost.serialization.annotations/GhostProtoSerialization.<init>|<init>(kotlin.String){}[0]
+
+    final val name // com.ghost.serialization.annotations/GhostProtoSerialization.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.ghost.serialization.annotations/GhostProtoSerialization.name.<get-name>|<get-name>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostResilient : kotlin/Annotation { // com.ghost.serialization.annotations/GhostResilient|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostResilient.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostSerialization : kotlin/Annotation { // com.ghost.serialization.annotations/GhostSerialization|null[0]
+    constructor <init>(kotlin/String = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin/Boolean = ...) // com.ghost.serialization.annotations/GhostSerialization.<init>|<init>(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val discriminator // com.ghost.serialization.annotations/GhostSerialization.discriminator|{}discriminator[0]
+        final fun <get-discriminator>(): kotlin/String // com.ghost.serialization.annotations/GhostSerialization.discriminator.<get-discriminator>|<get-discriminator>(){}[0]
+    final val inferred // com.ghost.serialization.annotations/GhostSerialization.inferred|{}inferred[0]
+        final fun <get-inferred>(): kotlin/Boolean // com.ghost.serialization.annotations/GhostSerialization.inferred.<get-inferred>|<get-inferred>(){}[0]
+    final val name // com.ghost.serialization.annotations/GhostSerialization.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.ghost.serialization.annotations/GhostSerialization.name.<get-name>|<get-name>(){}[0]
+    final val textChannel // com.ghost.serialization.annotations/GhostSerialization.textChannel|{}textChannel[0]
+        final fun <get-textChannel>(): kotlin/Boolean // com.ghost.serialization.annotations/GhostSerialization.textChannel.<get-textChannel>|<get-textChannel>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostSignature : kotlin/Annotation { // com.ghost.serialization.annotations/GhostSignature|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostSignature.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostStrict : kotlin/Annotation { // com.ghost.serialization.annotations/GhostStrict|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostStrict.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostWrap : kotlin/Annotation { // com.ghost.serialization.annotations/GhostWrap|null[0]
+    constructor <init>(kotlin/String) // com.ghost.serialization.annotations/GhostWrap.<init>|<init>(kotlin.String){}[0]
+
+    final val path // com.ghost.serialization.annotations/GhostWrap.path|{}path[0]
+        final fun <get-path>(): kotlin/String // com.ghost.serialization.annotations/GhostWrap.path.<get-path>|<get-path>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostWrappedKeys : kotlin/Annotation { // com.ghost.serialization.annotations/GhostWrappedKeys|null[0]
+    constructor <init>(kotlin/Array<kotlin/String>, kotlin/Boolean = ..., kotlin/Array<kotlin/String> = ...) // com.ghost.serialization.annotations/GhostWrappedKeys.<init>|<init>(kotlin.Array<kotlin.String>;kotlin.Boolean;kotlin.Array<kotlin.String>){}[0]
+
+    final val keys // com.ghost.serialization.annotations/GhostWrappedKeys.keys|{}keys[0]
+        final fun <get-keys>(): kotlin/Array<kotlin/String> // com.ghost.serialization.annotations/GhostWrappedKeys.keys.<get-keys>|<get-keys>(){}[0]
+    final val omitIfAbsent // com.ghost.serialization.annotations/GhostWrappedKeys.omitIfAbsent|{}omitIfAbsent[0]
+        final fun <get-omitIfAbsent>(): kotlin/Array<kotlin/String> // com.ghost.serialization.annotations/GhostWrappedKeys.omitIfAbsent.<get-omitIfAbsent>|<get-omitIfAbsent>(){}[0]
+    final val omitIfEmpty // com.ghost.serialization.annotations/GhostWrappedKeys.omitIfEmpty|{}omitIfEmpty[0]
+        final fun <get-omitIfEmpty>(): kotlin/Boolean // com.ghost.serialization.annotations/GhostWrappedKeys.omitIfEmpty.<get-omitIfEmpty>|<get-omitIfEmpty>(){}[0]
+}
+
+open annotation class com.ghost.serialization.annotations/GhostYamlSerialization : kotlin/Annotation { // com.ghost.serialization.annotations/GhostYamlSerialization|null[0]
+    constructor <init>() // com.ghost.serialization.annotations/GhostYamlSerialization.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization/ExperimentalGhostRawJsonApi : kotlin/Annotation { // com.ghost.serialization/ExperimentalGhostRawJsonApi|null[0]
+    constructor <init>() // com.ghost.serialization/ExperimentalGhostRawJsonApi.<init>|<init>(){}[0]
+}
+
+open annotation class com.ghost.serialization/InternalGhostApi : kotlin/Annotation { // com.ghost.serialization/InternalGhostApi|null[0]
+    constructor <init>() // com.ghost.serialization/InternalGhostApi.<init>|<init>(){}[0]
+}
+
+final enum class com.ghost.serialization.types/RawJsonKind : kotlin/Enum<com.ghost.serialization.types/RawJsonKind> { // com.ghost.serialization.types/RawJsonKind|null[0]
+    enum entry ARRAY // com.ghost.serialization.types/RawJsonKind.ARRAY|null[0]
+    enum entry BOOLEAN // com.ghost.serialization.types/RawJsonKind.BOOLEAN|null[0]
+    enum entry INVALID // com.ghost.serialization.types/RawJsonKind.INVALID|null[0]
+    enum entry NULL // com.ghost.serialization.types/RawJsonKind.NULL|null[0]
+    enum entry NUMBER // com.ghost.serialization.types/RawJsonKind.NUMBER|null[0]
+    enum entry OBJECT // com.ghost.serialization.types/RawJsonKind.OBJECT|null[0]
+    enum entry STRING // com.ghost.serialization.types/RawJsonKind.STRING|null[0]
+
+    final val entries // com.ghost.serialization.types/RawJsonKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.ghost.serialization.types/RawJsonKind> // com.ghost.serialization.types/RawJsonKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.ghost.serialization.types/RawJsonKind // com.ghost.serialization.types/RawJsonKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.ghost.serialization.types/RawJsonKind> // com.ghost.serialization.types/RawJsonKind.values|values#static(){}[0]
+}
+
+final class com.ghost.serialization.types/RawJson { // com.ghost.serialization.types/RawJson|null[0]
+    final val bytes // com.ghost.serialization.types/RawJson.bytes|{}bytes[0]
+        final fun <get-bytes>(): kotlin/ByteArray // com.ghost.serialization.types/RawJson.bytes.<get-bytes>|<get-bytes>(){}[0]
+    final val endExclusive // com.ghost.serialization.types/RawJson.endExclusive|{}endExclusive[0]
+        final fun <get-endExclusive>(): kotlin/Int // com.ghost.serialization.types/RawJson.endExclusive.<get-endExclusive>|<get-endExclusive>(){}[0]
+    final val isJsonNull // com.ghost.serialization.types/RawJson.isJsonNull|{}isJsonNull[0]
+        final fun <get-isJsonNull>(): kotlin/Boolean // com.ghost.serialization.types/RawJson.isJsonNull.<get-isJsonNull>|<get-isJsonNull>(){}[0]
+    final val storage // com.ghost.serialization.types/RawJson.storage|{}storage[0]
+        final fun <get-storage>(): kotlin/ByteArray // com.ghost.serialization.types/RawJson.storage.<get-storage>|<get-storage>(){}[0]
+    final val storageLength // com.ghost.serialization.types/RawJson.storageLength|{}storageLength[0]
+        final fun <get-storageLength>(): kotlin/Int // com.ghost.serialization.types/RawJson.storageLength.<get-storageLength>|<get-storageLength>(){}[0]
+    final val storageOffset // com.ghost.serialization.types/RawJson.storageOffset|{}storageOffset[0]
+        final fun <get-storageOffset>(): kotlin/Int // com.ghost.serialization.types/RawJson.storageOffset.<get-storageOffset>|<get-storageOffset>(){}[0]
+
+    final fun asBooleanOrNull(): kotlin/Boolean? // com.ghost.serialization.types/RawJson.asBooleanOrNull|asBooleanOrNull(){}[0]
+    final fun asDisplayString(): kotlin/String // com.ghost.serialization.types/RawJson.asDisplayString|asDisplayString(){}[0]
+    final fun asDoubleOrNull(): kotlin/Double? // com.ghost.serialization.types/RawJson.asDoubleOrNull|asDoubleOrNull(){}[0]
+    final fun asIntOrNull(): kotlin/Int? // com.ghost.serialization.types/RawJson.asIntOrNull|asIntOrNull(){}[0]
+    final fun asLongOrNull(): kotlin/Long? // com.ghost.serialization.types/RawJson.asLongOrNull|asLongOrNull(){}[0]
+    final fun asStringOrNull(): kotlin/String? // com.ghost.serialization.types/RawJson.asStringOrNull|asStringOrNull(){}[0]
+    final fun contentEquals(com.ghost.serialization.types/RawJson?): kotlin/Boolean // com.ghost.serialization.types/RawJson.contentEquals|contentEquals(com.ghost.serialization.types.RawJson?){}[0]
+    final fun contentHashCode(): kotlin/Int // com.ghost.serialization.types/RawJson.contentHashCode|contentHashCode(){}[0]
+    final fun decodeToString(): kotlin/String // com.ghost.serialization.types/RawJson.decodeToString|decodeToString(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.ghost.serialization.types/RawJson.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.ghost.serialization.types/RawJson.hashCode|hashCode(){}[0]
+    final fun kind(): com.ghost.serialization.types/RawJsonKind // com.ghost.serialization.types/RawJson.kind|kind(){}[0]
+    final fun toString(): kotlin/String // com.ghost.serialization.types/RawJson.toString|toString(){}[0]
+
+    final object Companion { // com.ghost.serialization.types/RawJson.Companion|null[0]
+        final fun fromBufferSlice(kotlin/ByteArray, kotlin/Int, kotlin/Int): com.ghost.serialization.types/RawJson // com.ghost.serialization.types/RawJson.Companion.fromBufferSlice|fromBufferSlice(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+        final fun fromString(kotlin/String): com.ghost.serialization.types/RawJson // com.ghost.serialization.types/RawJson.Companion.fromString|fromString(kotlin.String){}[0]
+        final fun fromUtf8Bytes(kotlin/ByteArray): com.ghost.serialization.types/RawJson // com.ghost.serialization.types/RawJson.Companion.fromUtf8Bytes|fromUtf8Bytes(kotlin.ByteArray){}[0]
+    }
+}

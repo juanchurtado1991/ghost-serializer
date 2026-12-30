@@ -1,0 +1,2875 @@
+public final class com/ghost/serialization/Ghost : com/ghost/serialization/contract/GhostRegistry {
+	public static final field INSTANCE Lcom/ghost/serialization/Ghost;
+	public static final field MISSING_ANN Ljava/lang/String;
+	public static final field NOT_FOUND Ljava/lang/String;
+	public final fun addRegistry (Lcom/ghost/serialization/contract/GhostRegistry;)V
+	public final fun decodeFromBytes ([BLkotlin/reflect/KClass;I)Ljava/lang/Object;
+	public static synthetic fun decodeFromBytes$default (Lcom/ghost/serialization/Ghost;[BLkotlin/reflect/KClass;IILjava/lang/Object;)Ljava/lang/Object;
+	public final fun decodeFromSource (Lokio/BufferedSource;Lkotlin/reflect/KClass;)Ljava/lang/Object;
+	public final fun deserialize (Lcom/ghost/serialization/contract/GhostSerializer;Ljava/lang/String;)Ljava/lang/Object;
+	public final fun deserialize (Lcom/ghost/serialization/contract/GhostSerializer;[B)Ljava/lang/Object;
+	public final fun deserializeStreaming (Lcom/ghost/serialization/contract/GhostSerializer;Lokio/BufferedSource;)Ljava/lang/Object;
+	public final fun encodeToBytes (Lcom/ghost/serialization/contract/GhostSerializer;Ljava/lang/Object;)[B
+	public final fun encodeToSink (Lokio/BufferedSink;Ljava/lang/Object;Lkotlin/reflect/KClass;)V
+	public final fun encodeToString (Lcom/ghost/serialization/contract/GhostSerializer;Ljava/lang/Object;)Ljava/lang/String;
+	public fun getAllSerializers ()Ljava/util/Map;
+	public fun getSerializer (Lkotlin/reflect/KClass;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public final fun getSerializer (Lkotlin/reflect/KType;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public final fun getSerializerByName (Ljava/lang/String;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public final fun getSerializerCache ()Ljava/util/Map;
+	public final fun getSerializerNames ()Ljava/util/List;
+	public final fun getTypeCache ()Ljava/util/Map;
+	public fun prewarm ()V
+	public final fun readSourceIntoFlatReader (Lokio/BufferedSource;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public fun registeredCount ()I
+	public final fun requireSerializer (Lkotlin/reflect/KClass;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public final fun resetForTest ()V
+	public final fun resolveSerializerByType (Lkotlin/reflect/KClass;Lkotlin/jvm/functions/Function0;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public final fun schema (Lcom/ghost/serialization/contract/GhostSerializer;)Ljava/lang/String;
+	public final fun serialize (Lcom/ghost/serialization/contract/GhostSerializer;Lokio/BufferedSink;Ljava/lang/Object;)V
+	public final fun throwError (Ljava/lang/String;)Ljava/lang/Void;
+}
+
+public final class com/ghost/serialization/GhostCharsetTranscoding_jvmAndroidKt {
+	public static final fun ghostInternalNeedsTranscoding (Ljava/nio/charset/Charset;)Z
+	public static final fun ghostInternalTranscodeToUtf8 ([BILjava/nio/charset/Charset;)[B
+}
+
+public final class com/ghost/serialization/GhostPoolsKt {
+	public static final field REQUEST_SCRATCH_INITIAL_SIZE I
+	public static final field RESPONSE_SCRATCH_INITIAL_SIZE I
+	public static final fun acquireScratchBuffer (I)[B
+	public static synthetic fun acquireScratchBuffer$default (IILjava/lang/Object;)[B
+	public static final fun getSCRATCH_BUFFER_SIZE_INT ()I
+	public static final fun growScratchBuffer ([BI)[B
+	public static final fun releaseScratchBuffer ([B)V
+}
+
+public final class com/ghost/serialization/GhostReaderOptionsKt {
+	public static final fun applyOptions (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;ZZ)V
+	public static final fun applyOptions (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;ZZ)V
+}
+
+public final class com/ghost/serialization/GhostReflectTypeSerializers {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostRegistry;ZLkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lcom/ghost/serialization/contract/GhostRegistry;ZLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun get (Ljava/lang/reflect/Type;)Lcom/ghost/serialization/contract/GhostSerializer;
+}
+
+public final class com/ghost/serialization/GhostSerializerLookupKt {
+	public static final fun getYamlPrimitiveSerializer (Lcom/ghost/serialization/Ghost;Lkotlin/reflect/KClass;)Lcom/ghost/serialization/yaml/contract/GhostYamlSerializer;
+}
+
+public final class com/ghost/serialization/GhostStreamBuffers {
+	public static final field INSTANCE Lcom/ghost/serialization/GhostStreamBuffers;
+	public final fun readToScratch (Ljava/io/InputStream;Ljava/nio/charset/Charset;ILkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/GhostYamlExtensionsKt {
+	public static final fun asYamlCapableSerializer (Lcom/ghost/serialization/contract/GhostSerializer;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public static final fun ghostYamlEncodeToBytes (Lcom/ghost/serialization/yaml/contract/GhostYamlSerializer;Ljava/lang/Object;)[B
+	public static final fun resolveYamlSerializer (Lcom/ghost/serialization/Ghost;Lkotlin/reflect/KClass;)Lcom/ghost/serialization/yaml/contract/GhostYamlSerializer;
+}
+
+public final class com/ghost/serialization/Ghost_jvmAndroidKt {
+	public static final fun acquireFlatWriterPair ()Lcom/ghost/serialization/writer/bytes/WriterSinkPair;
+	public static final fun acquireStringWriterPair ()Lcom/ghost/serialization/WriterStringPair;
+	public static final fun createAtomicMap ()Ljava/util/Map;
+	public static final fun getStringWriterPool ()Ljava/lang/ThreadLocal;
+	public static final fun getWriterPool ()Ljava/lang/ThreadLocal;
+	public static final fun ghostInternalEncodeAndDiscard (Lkotlin/jvm/functions/Function1;)V
+	public static final fun ghostInternalEncodeAndDrainTo (Lokio/BufferedSink;Lkotlin/jvm/functions/Function1;)V
+	public static final fun ghostInternalEncodeToString (Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
+	public static final fun ghostInternalEncodeWithWriter (Lkotlin/jvm/functions/Function1;)[B
+	public static final fun ghostInternalUseFlatReader ([BILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun ghostInternalUseFlatReader$default ([BILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun ghostInternalUseSource (Lokio/BufferedSource;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun ghostInternalUseStringReader (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun releaseFlatWriterPair (Lcom/ghost/serialization/writer/bytes/WriterSinkPair;)V
+	public static final fun releaseStringWriterPair (Lcom/ghost/serialization/WriterStringPair;)V
+	public static final fun runSynchronized (Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/Ghost_jvmKt {
+	public static final fun discoverRegistries ()Ljava/lang/Iterable;
+}
+
+public final class com/ghost/serialization/WriterStringPair {
+	public fun <init> ()V
+	public final fun getCharWriter ()Lcom/ghost/serialization/writer/strings/FlatCharArrayWriter;
+	public final fun getWriter ()Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+}
+
+public abstract class com/ghost/serialization/contract/AbstractGhostRegistry : com/ghost/serialization/contract/GhostRegistry {
+	public fun <init> ()V
+	public fun getAllSerializers ()Ljava/util/Map;
+	public fun prewarm ()V
+	public fun registeredCount ()I
+}
+
+public abstract class com/ghost/serialization/contract/AbstractGhostSerializer : com/ghost/serialization/contract/GhostSerializer {
+	public fun <init> ()V
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lokio/BufferedSource;)Ljava/lang/Object;
+	public fun isProto ()Z
+	public fun isResilient ()Z
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lokio/BufferedSink;Ljava/lang/Object;)V
+	public fun warmUp ()V
+}
+
+public abstract interface class com/ghost/serialization/contract/GhostJsonSchemaProvider {
+	public abstract fun getJsonSchema ()Ljava/lang/String;
+}
+
+public abstract interface class com/ghost/serialization/contract/GhostRegistry {
+	public abstract fun getAllSerializers ()Ljava/util/Map;
+	public abstract fun getSerializer (Lkotlin/reflect/KClass;)Lcom/ghost/serialization/contract/GhostSerializer;
+	public abstract fun prewarm ()V
+	public abstract fun registeredCount ()I
+}
+
+public abstract interface class com/ghost/serialization/contract/GhostSerializer {
+	public abstract fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public abstract fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public abstract fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public abstract fun deserialize (Lokio/BufferedSource;)Ljava/lang/Object;
+	public abstract fun getTypeName ()Ljava/lang/String;
+	public abstract fun isProto ()Z
+	public abstract fun isResilient ()Z
+	public abstract fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public abstract fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public abstract fun serialize (Lokio/BufferedSink;Ljava/lang/Object;)V
+	public abstract fun warmUp ()V
+}
+
+public final class com/ghost/serialization/exception/GhostJsonException : java/lang/RuntimeException {
+	public static final field Companion Lcom/ghost/serialization/exception/GhostJsonException$Companion;
+	public fun <init> (Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getColumn ()I
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getLine ()I
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/exception/GhostJsonException$Companion {
+}
+
+public final class com/ghost/serialization/exception/GhostJsonHintMessages {
+	public static final field HINT_COERCE_BOOLEANS Ljava/lang/String;
+	public static final field HINT_COERCION_DISABLED Ljava/lang/String;
+	public static final field HINT_DEPTH_EXCEEDED Ljava/lang/String;
+	public static final field HINT_EXPECTED_ARRAY Ljava/lang/String;
+	public static final field HINT_EXPECTED_NUMBER Ljava/lang/String;
+	public static final field HINT_EXPECTED_OBJECT Ljava/lang/String;
+	public static final field HINT_EXPECTED_STRING Ljava/lang/String;
+	public static final field HINT_INVALID_BASE64 Ljava/lang/String;
+	public static final field HINT_INVALID_ENUM_VALUE Ljava/lang/String;
+	public static final field HINT_LEADING_ZEROS Ljava/lang/String;
+	public static final field HINT_MAX_COLLECTION_SIZE Ljava/lang/String;
+	public static final field HINT_MISSING_DISCRIMINATOR Ljava/lang/String;
+	public static final field HINT_NON_FINITE Ljava/lang/String;
+	public static final field HINT_PROTO_INT_RANGE Ljava/lang/String;
+	public static final field HINT_REQUIRED_FIELD Ljava/lang/String;
+	public static final field HINT_UNEXPECTED_COMMA Ljava/lang/String;
+	public static final field HINT_UNKNOWN_DISCRIMINATOR Ljava/lang/String;
+	public static final field HINT_UNKNOWN_ENUM Ljava/lang/String;
+	public static final field HINT_UNKNOWN_FIELD Ljava/lang/String;
+	public static final field HINT_UNTERMINATED Ljava/lang/String;
+	public static final field INSTANCE Lcom/ghost/serialization/exception/GhostJsonHintMessages;
+}
+
+public class com/ghost/serialization/parser/bytes/ByteArrayGhostSource : com/ghost/serialization/parser/common/AbstractGhostSource {
+	public fun <init> ([B)V
+	public fun contentEquals (ILokio/ByteString;)Z
+	public fun contentEqualsString (IILjava/lang/String;)Z
+	public fun decodeToString (II)Ljava/lang/String;
+	public fun findClosingQuote (II)I
+	public fun findNextNonWhitespace (II)I
+	public fun get (I)I
+	public final fun getData ()[B
+	public fun getRawSourceData ()[B
+	public fun getSize ()I
+	public fun scanString (II)J
+	public final fun setData ([B)V
+}
+
+public class com/ghost/serialization/parser/bytes/GhostJsonFlatReader {
+	public fun <init> ([BIZZZIZ)V
+	public synthetic fun <init> ([BIZZZIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun _getPosition ()I
+	public final fun _getRawData ()[B
+	public final fun _setNextTokenByte (I)V
+	public final fun _setPosition (I)V
+	public final fun beginArray ()V
+	public final fun beginObject ()V
+	public final fun consumeArraySeparator ()V
+	public final fun consumeKeySeparator ()V
+	public final fun consumeNull ()V
+	public final fun endArray ()V
+	public final fun endObject ()V
+	public final fun getByte (I)I
+	public final fun getCoerceBooleans ()Z
+	public final fun getCoerceStringsToNumbers ()Z
+	public final fun getCommaConsumedMask ()J
+	public final fun getDepth ()I
+	public final fun getLimit ()I
+	public final fun getMaterializeRawJsonCaptures ()Z
+	public final fun getMaxCollectionSize ()I
+	public final fun getMaxDepth ()I
+	public final fun getNeedsCommaMask ()J
+	public final fun getNextTokenByte ()I
+	public final fun getPosition ()I
+	public final fun getRawData ()[B
+	public final fun getResilientDepth ()I
+	public final fun getSource ()Lcom/ghost/serialization/parser/bytes/ByteArrayGhostSource;
+	public final fun getStrictMode ()Z
+	public final fun hasNext ()Z
+	public final fun internalSkip (I)V
+	public final fun isNextNullValue ()Z
+	public final fun nextBoolean ()Z
+	public final fun nextBooleanOrNull ()Ljava/lang/Boolean;
+	public final fun nextByte ()B
+	public fun nextDouble ()D
+	public fun nextFloat ()F
+	public fun nextInt ()I
+	public final fun nextIntOrNull ()Ljava/lang/Integer;
+	public final fun nextKey ()Ljava/lang/String;
+	public fun nextLong ()J
+	public final fun nextLongOrNull ()Ljava/lang/Long;
+	public final fun nextNonWhitespace ()I
+	public fun nextProtoUInt64-s-VKNKU ()J
+	public final fun nextShort ()S
+	public final fun nextString ()Ljava/lang/String;
+	public final fun nextStringOrNull ()Ljava/lang/String;
+	public fun nextULong-s-VKNKU ()J
+	public final fun nextULongOrNull-6VbMDqA ()Lkotlin/ULong;
+	public final fun peekByte ()B
+	public final fun peekDiscriminator (Ljava/lang/String;)Ljava/lang/String;
+	public final fun peekDiscriminator (Lokio/ByteString;)Ljava/lang/String;
+	public static synthetic fun peekDiscriminator$default (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun peekNextToken ()I
+	public final fun peekStringField (Ljava/lang/String;)Ljava/lang/String;
+	public final fun requireEndOfInput ()V
+	public final fun reset ([BI)V
+	public static synthetic fun reset$default (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;[BIILjava/lang/Object;)V
+	public final fun resetSlice ([BII)V
+	public final fun selectNameAndConsume (Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public final fun selectString (Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public final fun setCoerceBooleans (Z)V
+	public final fun setCoerceStringsToNumbers (Z)V
+	public final fun setCommaConsumedMask (J)V
+	public final fun setDepth (I)V
+	public final fun setLimit (I)V
+	public final fun setMaterializeRawJsonCaptures (Z)V
+	public final fun setMaxCollectionSize (I)V
+	public final fun setMaxDepth (I)V
+	public final fun setNeedsCommaMask (J)V
+	public final fun setNextTokenByte (I)V
+	public final fun setPosition (I)V
+	public final fun setRawData ([B)V
+	public final fun setResilientDepth (I)V
+	public final fun setStrictMode (Z)V
+	public final fun skipAndValidateLiteral (Lokio/ByteString;)V
+	public final fun skipValue ()V
+	public final fun skipWhitespace ()V
+	public final fun throwError (Ljava/lang/String;)Ljava/lang/Void;
+	public final fun throwMissingRequiredField (Ljava/lang/String;)Ljava/lang/Void;
+}
+
+public final class com/ghost/serialization/parser/bytes/extensions/GhostJsonFlatReaderCaptureKt {
+	public static final fun captureRawJson (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/types/RawJson;
+	public static final fun captureRawJsonBytes (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[B
+}
+
+public final class com/ghost/serialization/parser/bytes/extensions/GhostJsonFlatReaderCharsKt {
+	public static final fun nextChar (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)C
+}
+
+public final class com/ghost/serialization/parser/bytes/extensions/GhostJsonFlatReaderCollectionsKt {
+	public static final fun decodeResilient (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public static final fun readList (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;Lkotlin/jvm/functions/Function0;)Ljava/util/List;
+	public static final fun readMap (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Ljava/util/Map;
+	public static final fun readSet (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;Lkotlin/jvm/functions/Function0;)Ljava/util/Set;
+}
+
+public final class com/ghost/serialization/parser/bytes/extensions/GhostJsonFlatReaderNumbersKt {
+	public static final fun nextDoubleExtension (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)D
+	public static final fun nextFloatExtension (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)F
+	public static final fun nextIntExtension (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)I
+	public static final fun nextLongExtension (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)J
+	public static final fun nextULongExtension (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)J
+	public static final fun skipNumber (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)V
+}
+
+public final class com/ghost/serialization/parser/bytes/extensions/GhostJsonFlatReaderStringsKt {
+	public static final fun readQuotedString (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/String;
+	public static final fun skipQuotedString (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)V
+}
+
+public abstract class com/ghost/serialization/parser/common/AbstractGhostSource : com/ghost/serialization/parser/common/GhostSource {
+	public fun <init> ()V
+	public fun byteOrEof (I)I
+	public fun decodeJsonStringRange (IIZ)Ljava/lang/String;
+	public fun decodeUtf8 ([BII)Ljava/lang/String;
+	public fun getRawSourceData ()[B
+}
+
+public final class com/ghost/serialization/parser/common/GhostBase64Kt {
+	public static final fun decodeBase64String (Ljava/lang/String;)[B
+	public static final fun decodeBase64String (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)[B
+	public static final fun decodeBase64StringOrNull (Ljava/lang/String;)[B
+	public static final fun encodeBase64String ([B)Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/parser/common/GhostDiscriminatorPeeker {
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/GhostDiscriminatorPeeker;
+	public final fun peek (Lcom/ghost/serialization/parser/common/GhostSource;[BZIILokio/ByteString;)Ljava/lang/String;
+	public final fun peekChars ([CLjava/lang/String;IILjava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/parser/common/GhostHeuristics {
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/GhostHeuristics;
+	public final fun getEncodeToStringViaUtf8Bytes ()Z
+	public final fun getInitialCollectionCapacity ()I
+	public final fun getMaxCollectionSize ()I
+	public final fun getMaxDiscriminatorPeekDistance ()I
+	public final fun getMaxStringPoolLength ()I
+	public final fun getMaxWarmCharWriteBufferCapacity ()I
+	public final fun getMaxWarmWriteBufferCapacity ()I
+}
+
+public abstract interface class com/ghost/serialization/parser/common/GhostSource {
+	public abstract fun byteOrEof (I)I
+	public abstract fun contentEquals (ILokio/ByteString;)Z
+	public abstract fun contentEqualsString (IILjava/lang/String;)Z
+	public abstract fun decodeJsonStringRange (IIZ)Ljava/lang/String;
+	public abstract fun decodeToString (II)Ljava/lang/String;
+	public abstract fun decodeUtf8 ([BII)Ljava/lang/String;
+	public abstract fun findClosingQuote (II)I
+	public abstract fun findNextNonWhitespace (II)I
+	public abstract fun get (I)I
+	public abstract fun getRawSourceData ()[B
+	public abstract fun getSize ()I
+	public abstract fun scanString (II)J
+}
+
+public final class com/ghost/serialization/parser/common/GhostSourceKt {
+	public static final fun createSourceBridge (Lokio/BufferedSource;)Lcom/ghost/serialization/parser/common/GhostSource;
+}
+
+public final class com/ghost/serialization/parser/common/GhostSource_jvmAndroidKt {
+	public static final fun createByteArraySource ([B)Lcom/ghost/serialization/parser/common/GhostSource;
+}
+
+public final class com/ghost/serialization/parser/common/GhostUtf8PositionBridgeKt {
+	public static final fun byteToCharPosition (Ljava/lang/String;I)I
+	public static final fun charToBytePosition (Ljava/lang/String;I)I
+}
+
+public final class com/ghost/serialization/parser/common/GhostWrappedKeysCapture {
+	public fun <init> (I)V
+	public final fun materializeWrappedObject ([[BZ[I)[B
+	public final fun put (ILcom/ghost/serialization/types/RawJson;)V
+}
+
+public final class com/ghost/serialization/parser/common/GhostWrappedKeysCaptureKt {
+	public static final fun captureWrappedKey (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;Lcom/ghost/serialization/parser/common/GhostWrappedKeysCapture;I)V
+	public static final fun captureWrappedKey (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lcom/ghost/serialization/parser/common/GhostWrappedKeysCapture;I)V
+	public static final fun captureWrappedKey (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Lcom/ghost/serialization/parser/common/GhostWrappedKeysCapture;I)V
+}
+
+public final class com/ghost/serialization/parser/common/JvmByteArraySource : com/ghost/serialization/parser/bytes/ByteArrayGhostSource {
+	public fun <init> ([B)V
+	public fun decodeJsonStringRange (IIZ)Ljava/lang/String;
+	public fun decodeUtf8 ([BII)Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/parser/common/constants/GhostJsonErrorMessages {
+	public static final field ERR_AT_POSITION_PREFIX Ljava/lang/String;
+	public static final field ERR_BYTE_OVERFLOW Ljava/lang/String;
+	public static final field ERR_CAPACITY_OVERFLOW_PREFIX Ljava/lang/String;
+	public static final field ERR_COERCION_DISABLED Ljava/lang/String;
+	public static final field ERR_DECODE_START_BELOW_DISCARDED_MID Ljava/lang/String;
+	public static final field ERR_DECODE_START_BELOW_DISCARDED_PREFIX Ljava/lang/String;
+	public static final field ERR_DEPTH_EXCEEDED Ljava/lang/String;
+	public static final field ERR_EXPECTED_BEGIN_ARR Ljava/lang/String;
+	public static final field ERR_EXPECTED_BEGIN_OBJ Ljava/lang/String;
+	public static final field ERR_EXPECTED_BOOLEAN Ljava/lang/String;
+	public static final field ERR_EXPECTED_CHAR_MID Ljava/lang/String;
+	public static final field ERR_EXPECTED_CHAR_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_CHAR_SUFFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_COERCION_QUOTE Ljava/lang/String;
+	public static final field ERR_EXPECTED_COLON Ljava/lang/String;
+	public static final field ERR_EXPECTED_COMMA Ljava/lang/String;
+	public static final field ERR_EXPECTED_COMMA_OR_CLOSE_ARR Ljava/lang/String;
+	public static final field ERR_EXPECTED_COMMA_OR_CLOSE_OBJ Ljava/lang/String;
+	public static final field ERR_EXPECTED_DECIMAL_DIGITS Ljava/lang/String;
+	public static final field ERR_EXPECTED_END_ARR Ljava/lang/String;
+	public static final field ERR_EXPECTED_END_OBJ Ljava/lang/String;
+	public static final field ERR_EXPECTED_EOF Ljava/lang/String;
+	public static final field ERR_EXPECTED_EXPONENT_DIGITS Ljava/lang/String;
+	public static final field ERR_EXPECTED_INT_PART Ljava/lang/String;
+	public static final field ERR_EXPECTED_JSON_VALUE Ljava/lang/String;
+	public static final field ERR_EXPECTED_KEY Ljava/lang/String;
+	public static final field ERR_EXPECTED_KEY_BEFORE_OBJECT_END Ljava/lang/String;
+	public static final field ERR_EXPECTED_LITERAL Ljava/lang/String;
+	public static final field ERR_EXPECTED_NUMBER Ljava/lang/String;
+	public static final field ERR_EXPECTED_QUOTE Ljava/lang/String;
+	public static final field ERR_EXPECTED_SINGLE_CHAR_STRING Ljava/lang/String;
+	public static final field ERR_EXPECTED_STRING Ljava/lang/String;
+	public static final field ERR_FRACTIONAL_INTEGER Ljava/lang/String;
+	public static final field ERR_HIGH_SURROGATE Ljava/lang/String;
+	public static final field ERR_INDEX_BELOW_DISCARDED_MID Ljava/lang/String;
+	public static final field ERR_INDEX_BELOW_DISCARDED_PREFIX Ljava/lang/String;
+	public static final field ERR_INDEX_BELOW_DISCARDED_SUFFIX Ljava/lang/String;
+	public static final field ERR_INDEX_OOB Ljava/lang/String;
+	public static final field ERR_INDEX_OOB_PREFIX Ljava/lang/String;
+	public static final field ERR_INT_OVERFLOW Ljava/lang/String;
+	public static final field ERR_INVALID_ENUM_VALUE Ljava/lang/String;
+	public static final field ERR_INVALID_ESCAPE Ljava/lang/String;
+	public static final field ERR_INVALID_JSON_ENCODING Ljava/lang/String;
+	public static final field ERR_INVALID_ULONG Ljava/lang/String;
+	public static final field ERR_INVALID_UNICODE_AT Ljava/lang/String;
+	public static final field ERR_ISOLATED_MINUS Ljava/lang/String;
+	public static final field ERR_LEADING_ZEROS Ljava/lang/String;
+	public static final field ERR_LONG_OVERFLOW Ljava/lang/String;
+	public static final field ERR_LOW_SURROGATE Ljava/lang/String;
+	public static final field ERR_MAX_COLLECTION_SIZE Ljava/lang/String;
+	public static final field ERR_MISSING_DISCRIMINATOR Ljava/lang/String;
+	public static final field ERR_NEGATIVE_UNSIGNED Ljava/lang/String;
+	public static final field ERR_NON_FINITE Ljava/lang/String;
+	public static final field ERR_NUMERIC_OVERFLOW Ljava/lang/String;
+	public static final field ERR_REQUIRED_FIELD_PREFIX Ljava/lang/String;
+	public static final field ERR_REQUIRED_FIELD_SUFFIX Ljava/lang/String;
+	public static final field ERR_SHORT_OVERFLOW Ljava/lang/String;
+	public static final field ERR_SINGLE_CHAR_STRING_WRONG_LENGTH Ljava/lang/String;
+	public static final field ERR_TRAILING_COMMA Ljava/lang/String;
+	public static final field ERR_UBYTE_OVERFLOW Ljava/lang/String;
+	public static final field ERR_UINT_OVERFLOW Ljava/lang/String;
+	public static final field ERR_ULONG_OVERFLOW Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_COMMA Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_ENUM_INDEX_PREFIX Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_EOF Ljava/lang/String;
+	public static final field ERR_UNKNOWN_DISCRIMINATOR_PREFIX Ljava/lang/String;
+	public static final field ERR_UNKNOWN_ENUM Ljava/lang/String;
+	public static final field ERR_USHORT_OVERFLOW Ljava/lang/String;
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/constants/GhostJsonErrorMessages;
+	public static final field STRICT_MODE_UNKNOWN_FIELD Ljava/lang/String;
+	public static final field UNESCAPED_CONTROL_CHAR_ERROR Ljava/lang/String;
+	public static final field UNTERMINATED_ESCAPE_ERROR Ljava/lang/String;
+	public static final field UNTERMINATED_STRING_ERROR Ljava/lang/String;
+	public static final field UNTERMINATED_UNICODE_ERROR Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/parser/common/constants/GhostJsonNumericLimits {
+	public static final field DEFAULT_PRIMITIVE_COLLECTION_CAPACITY I
+	public static final field DOUBLE_PRECISION_LIMIT I
+	public static final field EXPONENT_CLAMP_THRESHOLD I
+	public static final field FLOAT_PRECISION_LIMIT I
+	public static final field HUNDRED_LONG J
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/constants/GhostJsonNumericLimits;
+	public static final field INT_MAX_LAST_DIGIT I
+	public static final field INT_MAX_MAGNITUDE J
+	public static final field INT_MIN_LAST_DIGIT I
+	public static final field INT_MIN_MAGNITUDE J
+	public static final field INT_OVERFLOW_LIMIT I
+	public static final field INT_SAFE_DIGITS I
+	public static final field LONG_MAX_LAST_DIGIT I
+	public static final field LONG_MAX_MAGNITUDE J
+	public static final field LONG_MIN_LAST_DIGIT I
+	public static final field LONG_MIN_MAGNITUDE J
+	public static final field LONG_OVERFLOW_LIMIT J
+	public static final field LONG_SAFE_DIGITS I
+	public static final field MAX_DEPTH I
+	public static final field MAX_EXACT_DOUBLE_MANTISSA J
+	public static final field MAX_EXACT_DOUBLE_POWER_OF_TEN I
+	public static final field MAX_SAFE_INTEGER_DOUBLE D
+	public static final field MIN_INT_STR Ljava/lang/String;
+	public static final field MIN_LONG_STR Ljava/lang/String;
+	public static final field MIN_SAFE_INTEGER_DOUBLE D
+	public static final field NUMERIC_HEADER_NEGATIVE I
+	public static final field NUMERIC_HEADER_QUOTED I
+	public static final field SINGLE_CHAR_JSON_LENGTH I
+	public static final field SINGLE_CHAR_SIZE I
+	public static final field TEN_LONG J
+	public static final field ULONG_MAX_LAST_DIGIT I
+	public static final field ULONG_OVERFLOW_LIMIT J
+	public static final field UNICODE_ESCAPE_PREFIX_SIZE I
+	public static final field WHOLE_NUMBER_CHECK D
+	public static final field ZERO_DOUBLE D
+	public final fun getPOWERS_OF_TEN ()[D
+}
+
+public final class com/ghost/serialization/parser/common/constants/GhostJsonScanConstants {
+	public static final field BITMASK_INDEX_MASK I
+	public static final field BITMASK_SHIFT I
+	public static final field BITMASK_UNIT J
+	public static final field BYTE_SHIFT_UNIT J
+	public static final field COLLISION_HASH_MULTIPLIER I
+	public static final field DEFAULT_DISPATCH_MULTIPLIER I
+	public static final field DEFAULT_DISPATCH_SHIFT I
+	public static final field DEFAULT_DISPATCH_TABLE_SIZE I
+	public static final field EIGHT_DIGITS_ASCII_ZERO J
+	public static final field EIGHT_DIGITS_CHECK_ADD J
+	public static final field EIGHT_DIGITS_MASK J
+	public static final field EIGHT_DIGITS_MUL1 J
+	public static final field EIGHT_DIGITS_MUL2 J
+	public static final field FIELD_PREDICTION_START I
+	public static final field HASH_SHIFT I
+	public static final field HUNDRED_MILLION J
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/constants/GhostJsonScanConstants;
+	public static final field KEY_HASH_WORD_BYTES I
+	public static final field LONG_BYTES I
+	public static final field LONG_BYTE_OFFSET_1 I
+	public static final field LONG_BYTE_OFFSET_2 I
+	public static final field LONG_BYTE_OFFSET_3 I
+	public static final field LONG_BYTE_OFFSET_4 I
+	public static final field LONG_BYTE_OFFSET_5 I
+	public static final field LONG_BYTE_OFFSET_6 I
+	public static final field LONG_BYTE_OFFSET_7 I
+	public static final field LONG_CHARS I
+	public static final field MATCH_END I
+	public static final field MATCH_NONE I
+	public static final field MAX_BITMASK_DEPTH I
+	public static final field MAX_CHAR_FASTPATH_LEN I
+	public static final field RESET_TOKEN_BYTE I
+	public static final field RESULT_NONE J
+	public static final field SCAN_7BIT_BIT J
+	public static final field SCAN_HASH_MASK J
+	public static final field SCAN_HASH_NONE I
+	public static final field SCAN_LENGTH_MASK J
+	public static final field SCAN_LENGTH_SHIFT I
+	public static final field SHIFT_12 I
+	public static final field SHIFT_16 I
+	public static final field SHIFT_24 I
+	public static final field SHIFT_32 I
+	public static final field SHIFT_4 I
+	public static final field SHIFT_40 I
+	public static final field SHIFT_48 I
+	public static final field SHIFT_56 I
+	public static final field SHIFT_8 I
+	public static final field SPACE_RUN_LONG J
+	public static final field STR_POOL_HASH_MULTIPLIER I
+	public static final field STR_POOL_SIZE I
+	public static final field SWAR_BACKSLASHES J
+	public static final field SWAR_HIGHS J
+	public static final field SWAR_ONES J
+	public static final field SWAR_QUOTES J
+	public static final field UNKNOWN_LINE_COLUMN I
+	public static final field UNROLL_OFFSET_1 I
+	public static final field UNROLL_OFFSET_2 I
+	public static final field UNROLL_OFFSET_3 I
+	public static final field UNROLL_STEP I
+	public static final field WHITESPACE_MASK J
+	public static final field WORD_HASH_FINAL_MULTIPLIER J
+	public static final field WORD_HASH_FINAL_SHIFT I
+	public static final field WORD_HASH_MULTIPLIER J
+	public static final field WORD_HASH_ROTATION I
+	public final fun getEIGHT_DIGITS_HIGH_BIT ()J
+	public final fun packScanResult (IIZ)J
+}
+
+public final class com/ghost/serialization/parser/common/constants/GhostJsonTokens {
+	public static final field ABSENT_BYTE I
+	public static final field ASCII_LIMIT I
+	public static final field A_BYTE_INT I
+	public static final field BACKSLASH B
+	public static final field BACKSLASH_INT I
+	public static final field BMP_LIMIT I
+	public static final field BOM_PROBE_MIN I
+	public static final field BOM_PROBE_SIZE I
+	public static final field BOOL_STR_LEN_1 I
+	public static final field BOOL_STR_LEN_2 I
+	public static final field BOOL_STR_LEN_3 I
+	public static final field BOOL_STR_LEN_4 I
+	public static final field BOOL_STR_LEN_5 I
+	public static final field BS_CHAR C
+	public static final field BS_INT I
+	public static final field BYTE_MASK I
+	public static final field BYTE_ORDER_MARK_CHAR C
+	public static final field BYTE_ORDER_MARK_CHAR_COUNT I
+	public static final field B_BYTE_INT I
+	public static final field CASE_INSENSITIVE_MASK I
+	public static final field CHAR_A C
+	public static final field CHAR_BACKSLASH C
+	public static final field CHAR_COLON C
+	public static final field CHAR_COMMA C
+	public static final field CHAR_DOT C
+	public static final field CHAR_E C
+	public static final field CHAR_F C
+	public static final field CHAR_HYPHEN C
+	public static final field CHAR_L C
+	public static final field CHAR_N C
+	public static final field CHAR_PLUS C
+	public static final field CHAR_QUOTE C
+	public static final field CHAR_R C
+	public static final field CHAR_S C
+	public static final field CHAR_T C
+	public static final field CHAR_T_UPPER C
+	public static final field CHAR_U C
+	public static final field CHAR_UNDERSCORE C
+	public static final field CHAR_ZERO C
+	public static final field CHAR_Z_LOWER C
+	public static final field CHAR_Z_UPPER C
+	public static final field CLOSE_ARR B
+	public static final field CLOSE_ARR_INT I
+	public static final field CLOSE_OBJ B
+	public static final field CLOSE_OBJ_INT I
+	public static final field COLON_INT I
+	public static final field COMMA_INT I
+	public static final field CONTROL_CHAR_LIMIT_INT I
+	public static final field CONTROL_CHAR_START_INT I
+	public static final field CR_CHAR C
+	public static final field CR_INT I
+	public static final field DEFAULT_DISCRIMINATOR_KEY Ljava/lang/String;
+	public static final field DOT B
+	public static final field DOT_INT I
+	public static final field EQUALS_BYTE B
+	public static final field EQUALS_INT I
+	public static final field EXP_LOWER_INT I
+	public static final field EXP_UPPER_INT I
+	public static final field E_BYTE_INT I
+	public static final field FALSE_CHAR_INT I
+	public static final field FF_CHAR C
+	public static final field FF_INT I
+	public static final field FOLD_A I
+	public static final field FOLD_E I
+	public static final field FOLD_F I
+	public static final field FOLD_L I
+	public static final field FOLD_N I
+	public static final field FOLD_O I
+	public static final field FOLD_R I
+	public static final field FOLD_S I
+	public static final field FOLD_T I
+	public static final field FOLD_U I
+	public static final field FOLD_Y I
+	public static final field F_BYTE_INT I
+	public static final field HEX_MASK I
+	public static final field HIGH_SURROGATE_END I
+	public static final field HIGH_SURROGATE_START I
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/constants/GhostJsonTokens;
+	public static final field LF_CHAR C
+	public static final field LF_INT I
+	public static final field LITERAL_FALSE Ljava/lang/String;
+	public static final field LITERAL_NULL Ljava/lang/String;
+	public static final field LITERAL_NULL_LEN I
+	public static final field LITERAL_TRUE Ljava/lang/String;
+	public static final field LONG_BYTE_MASK J
+	public static final field LOW_SURROGATE_END I
+	public static final field LOW_SURROGATE_START I
+	public static final field L_BYTE_INT I
+	public static final field MINUS B
+	public static final field MINUS_INT I
+	public static final field NEWLINE_INT I
+	public static final field NINE_INT I
+	public static final field NO_BOM I
+	public static final field NULL_CHAR_INT I
+	public static final field NUL_BYTE I
+	public static final field N_BYTE_INT I
+	public static final field ONE_INT I
+	public static final field OPEN_ARR_INT I
+	public static final field OPEN_OBJ_INT I
+	public static final field PLUS_INT I
+	public static final field QUOTE_BYTE B
+	public static final field QUOTE_INT I
+	public static final field R_BYTE_INT I
+	public static final field SHIFT_10 I
+	public static final field SLASH_INT I
+	public static final field SPACE_INT I
+	public static final field SURROGATE_OFFSET I
+	public static final field S_BYTE_INT I
+	public static final field TAB_CHAR C
+	public static final field TAB_INT I
+	public static final field TRUE_CHAR_INT I
+	public static final field TYPE_NAME_BOOLEAN Ljava/lang/String;
+	public static final field TYPE_NAME_BOOLEAN_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_BYTE Ljava/lang/String;
+	public static final field TYPE_NAME_CHAR Ljava/lang/String;
+	public static final field TYPE_NAME_CHAR_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_DOUBLE Ljava/lang/String;
+	public static final field TYPE_NAME_DOUBLE_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_FLOAT Ljava/lang/String;
+	public static final field TYPE_NAME_FLOAT_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_GENERIC_SUFFIX Ljava/lang/String;
+	public static final field TYPE_NAME_INT Ljava/lang/String;
+	public static final field TYPE_NAME_INT_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_LIST_PREFIX Ljava/lang/String;
+	public static final field TYPE_NAME_LONG Ljava/lang/String;
+	public static final field TYPE_NAME_LONG_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_MAP_STRING_PREFIX Ljava/lang/String;
+	public static final field TYPE_NAME_NULLABLE_SUFFIX Ljava/lang/String;
+	public static final field TYPE_NAME_RAW_JSON Ljava/lang/String;
+	public static final field TYPE_NAME_SET_PREFIX Ljava/lang/String;
+	public static final field TYPE_NAME_SHORT Ljava/lang/String;
+	public static final field TYPE_NAME_SHORT_ARRAY Ljava/lang/String;
+	public static final field TYPE_NAME_STRING Ljava/lang/String;
+	public static final field TYPE_NAME_UBYTE Ljava/lang/String;
+	public static final field TYPE_NAME_UINT Ljava/lang/String;
+	public static final field TYPE_NAME_ULONG Ljava/lang/String;
+	public static final field TYPE_NAME_USHORT Ljava/lang/String;
+	public static final field T_BYTE_INT I
+	public static final field UNICODE_BASE I
+	public static final field UNICODE_ESCAPE_LENGTH I
+	public static final field UNICODE_HEX_LENGTH I
+	public static final field UNICODE_MAX_CODE_POINT I
+	public static final field UNICODE_PREFIX_U B
+	public static final field UNICODE_PREFIX_U_INT I
+	public static final field UTF16_BE_BOM_0 I
+	public static final field UTF16_LE_BOM_0 I
+	public static final field UTF16_UNIT_SIZE I
+	public static final field UTF32_UNIT_SIZE I
+	public static final field UTF8_BOM_0 I
+	public static final field UTF8_BOM_1 I
+	public static final field UTF8_BOM_2 I
+	public static final field UTF8_BOM_SIZE I
+	public static final field U_BYTE_INT I
+	public static final field WARM_RAW_JSON_PAYLOAD Ljava/lang/String;
+	public static final field ZERO B
+	public static final field ZERO_INT I
+	public final fun getEMPTY_BYTES ()[B
+	public final fun getHEX_CHARS ()[B
+	public final fun getHEX_CHARS_CHARS ()[C
+	public final fun getHEX_LUT ()[I
+}
+
+public final class com/ghost/serialization/parser/common/constants/GhostJsonWriterConstants {
+	public static final field ASCII_OFFSET I
+	public static final field BASE_HUNDRED I
+	public static final field BASE_TEN I
+	public static final field BUFFER_SCALE_FACTOR I
+	public static final field CAPACITY_GROWTH_SHIFT I
+	public static final field ESCAPE_CHUNK_CHARS I
+	public static final field INITIAL_WRITE_BUFFER_SIZE I
+	public static final field INSTANCE Lcom/ghost/serialization/parser/common/constants/GhostJsonWriterConstants;
+	public static final field LONG_SCRATCH_SIZE I
+	public static final field NEEDS_ESCAPE_MASK_HIGH J
+	public static final field NEEDS_ESCAPE_MASK_LOW J
+	public static final field PLAIN_ASCII_FAST_PATH_LIMIT I
+	public static final field SCRATCH_BUFFER_SIZE I
+	public static final field STREAMING_BUFFER_SIZE I
+	public static final field STRING_ESCAPE_SCRATCH_SIZE I
+	public static final field STRING_QUOTE_PAIR_BYTES I
+	public static final field SURROGATE_PAIR_MASK I
+	public static final field TIER_SMALL_INT I
+	public static final field UTF8_1BYTE_LIMIT I
+	public static final field UTF8_1BYTE_MAX I
+	public static final field UTF8_1BYTE_SIZE I
+	public static final field UTF8_2BYTE_LEAD_SHIFT I
+	public static final field UTF8_2BYTE_LEAD_TAG I
+	public static final field UTF8_2BYTE_LIMIT I
+	public static final field UTF8_2BYTE_MAX I
+	public static final field UTF8_2BYTE_PAYLOAD_MASK I
+	public static final field UTF8_2BYTE_PREFIX I
+	public static final field UTF8_2BYTE_SIZE I
+	public static final field UTF8_3BYTE_LEAD_SHIFT I
+	public static final field UTF8_3BYTE_LEAD_TAG I
+	public static final field UTF8_3BYTE_PAYLOAD_MASK I
+	public static final field UTF8_3BYTE_PREFIX I
+	public static final field UTF8_3BYTE_SIZE I
+	public static final field UTF8_4BYTE_PAYLOAD_MASK I
+	public static final field UTF8_4BYTE_PREFIX I
+	public static final field UTF8_4BYTE_SIZE I
+	public static final field UTF8_CONT_MASK I
+	public static final field UTF8_CONT_PREFIX I
+	public static final field UTF8_MAX_BMP_BYTES I
+	public static final field UTF8_SHIFT_12 I
+	public static final field UTF8_SHIFT_18 I
+	public static final field UTF8_SHIFT_6 I
+	public static final field WRITER_SCRATCH_SIZE I
+	public final fun getCOLON_QUOTE_BS ()Lokio/ByteString;
+	public final fun getDOT_ZERO ()[B
+	public final fun getDOUBLE_DIGIT_LUT ()[B
+	public final fun getDOUBLE_DIGIT_LUT_CHARS ()[C
+	public final fun getESCAPE_MASKS ()[J
+	public final fun getESCAPE_REPLACEMENTS ()[[B
+	public final fun getFALSE_BS ()Lokio/ByteString;
+	public final fun getMIN_INT_BS ()Lokio/ByteString;
+	public final fun getMIN_LONG_BS ()Lokio/ByteString;
+	public final fun getNULL_BS ()Lokio/ByteString;
+	public final fun getTRUE_BS ()Lokio/ByteString;
+	public final fun getTYPE_BS ()Lokio/ByteString;
+	public final fun getUTF8_REPLACEMENT_CHAR ()[B
+}
+
+public final class com/ghost/serialization/parser/common/json/GhostJsonPathTracker {
+	public static final field INDEX_BIAS I
+	public static final field INDEX_BRACKET_CLOSE C
+	public static final field INDEX_BRACKET_OPEN C
+	public static final field INDEX_SHIFT I
+	public static final field INDEX_UNIT I
+	public static final field KEY_BRACKET_CLOSE Ljava/lang/String;
+	public static final field KEY_BRACKET_OPEN Ljava/lang/String;
+	public static final field KEY_DOT C
+	public static final field KIND_ARRAY I
+	public static final field KIND_KEY I
+	public static final field KIND_MASK I
+	public static final field KIND_OBJECT I
+	public static final field MAX_BIASED_INDEX I
+	public static final field ROOT Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun enterArrayElement ()V
+	public final fun finishArrayValue ()V
+	public final fun finishObjectValue ()V
+	public final fun finishScalarValue ()V
+	public final fun formatPath ()Ljava/lang/String;
+	public final fun mark ()I
+	public final fun pushArray ()V
+	public final fun pushKey (Ljava/lang/String;)V
+	public final fun pushObject ()V
+	public final fun reset ()V
+	public final fun resetTo (I)V
+}
+
+public final class com/ghost/serialization/parser/common/json/JsonReaderOptions {
+	public static final field Companion Lcom/ghost/serialization/parser/common/json/JsonReaderOptions$Companion;
+	public fun <init> ([[BIII[Ljava/lang/String;ZLjava/lang/Boolean;)V
+	public synthetic fun <init> ([[BIII[Ljava/lang/String;ZLjava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun findOptionIndex (Ljava/lang/String;)I
+	public final fun getDispatch ()[I
+	public final fun getEnableStringDispatch ()Z
+	public final fun getExtendedKeyHash ()Ljava/lang/Boolean;
+	public final fun getHasCollisions ()Z
+	public final fun getMultiplier ()I
+	public final fun getPredictedCharWord0 ()[J
+	public final fun getPredictedCharWord1 ()[J
+	public final fun getPredictedKeyPadded ()[[B
+	public final fun getRawBytes ()[[B
+	public final fun getRawChars ()[[C
+	public final fun getRawStrings ()[Ljava/lang/String;
+	public final fun getShift ()I
+	public final fun getStringDispatch ()[I
+	public final fun getStringDispatchIsExact ()Z
+	public final fun getTableSize ()I
+	public final fun setStringDispatch ([I)V
+}
+
+public final class com/ghost/serialization/parser/common/json/JsonReaderOptions$Companion {
+	public final fun of (IIIZZ[Ljava/lang/String;)Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;
+	public final fun of (IIIZ[Ljava/lang/String;)Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;
+	public final fun of (III[Ljava/lang/String;)Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;
+	public final fun of (IIZ[Ljava/lang/String;)Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;
+	public final fun of (II[Ljava/lang/String;)Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;
+	public final fun of ([Ljava/lang/String;)Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;
+}
+
+public final class com/ghost/serialization/parser/proto/GhostProtoJsonFlatReader : com/ghost/serialization/parser/bytes/GhostJsonFlatReader {
+	public fun <init> ([BII)V
+	public synthetic fun <init> ([BIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun nextDouble ()D
+	public fun nextFloat ()F
+	public fun nextInt ()I
+	public fun nextLong ()J
+	public final fun nextProtoBytes ()[B
+	public final fun nextProtoEnum (Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public final fun nextProtoUInt32 ()J
+	public fun nextProtoUInt64-s-VKNKU ()J
+}
+
+public final class com/ghost/serialization/parser/streaming/GhostJsonReader {
+	public fun <init> (Lcom/ghost/serialization/parser/common/GhostSource;IIZZZI)V
+	public synthetic fun <init> (Lcom/ghost/serialization/parser/common/GhostSource;IIZZZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lokio/BufferedSource;IZZZI)V
+	public synthetic fun <init> (Lokio/BufferedSource;IZZZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> ([BIZZZI)V
+	public synthetic fun <init> ([BIZZZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun _getPosition ()I
+	public final fun _getRawData ()[B
+	public final fun _setNextTokenByte (I)V
+	public final fun _setPosition (I)V
+	public final fun expectByte (I)V
+	public final fun getByte (I)I
+	public final fun getCoerceBooleans ()Z
+	public final fun getCoerceStringsToNumbers ()Z
+	public final fun getCommaConsumedMask ()J
+	public final fun getDepth ()I
+	public final fun getLimit ()I
+	public final fun getMaxCollectionSize ()I
+	public final fun getMaxDepth ()I
+	public final fun getNeedsCommaMask ()J
+	public final fun getNextTokenByte ()I
+	public final fun getPathTracker ()Lcom/ghost/serialization/parser/common/json/GhostJsonPathTracker;
+	public final fun getPosition ()I
+	public final fun getRawData ()[B
+	public final fun getSource ()Lcom/ghost/serialization/parser/common/GhostSource;
+	public final fun getStrictMode ()Z
+	public final fun internalSkip (I)V
+	public final fun isStreaming ()Z
+	public final fun nextByte ()B
+	public final fun nextNonWhitespace ()I
+	public final fun nextShort ()S
+	public final fun numberByteAt (I)I
+	public final fun peekByte ()B
+	public final fun peekDiscriminator (Ljava/lang/String;)Ljava/lang/String;
+	public final fun peekDiscriminator (Lokio/ByteString;)Ljava/lang/String;
+	public static synthetic fun peekDiscriminator$default (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun peekNextToken ()I
+	public final fun readQuotedString ()Ljava/lang/String;
+	public final fun releaseStreamingPrefix ()V
+	public final fun requireEndOfInput ()V
+	public final fun reset (Lcom/ghost/serialization/parser/common/GhostSource;I)V
+	public final fun reset (Lokio/BufferedSource;)V
+	public final fun reset ([BI)V
+	public static synthetic fun reset$default (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lcom/ghost/serialization/parser/common/GhostSource;IILjava/lang/Object;)V
+	public static synthetic fun reset$default (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;[BIILjava/lang/Object;)V
+	public final fun setCoerceBooleans (Z)V
+	public final fun setCoerceStringsToNumbers (Z)V
+	public final fun setCommaConsumedMask (J)V
+	public final fun setDepth (I)V
+	public final fun setLimit (I)V
+	public final fun setMaxCollectionSize (I)V
+	public final fun setMaxDepth (I)V
+	public final fun setNeedsCommaMask (J)V
+	public final fun setNextTokenByte (I)V
+	public final fun setPosition (I)V
+	public final fun setRawData ([B)V
+	public final fun setSource (Lcom/ghost/serialization/parser/common/GhostSource;)V
+	public final fun setStrictMode (Z)V
+	public final fun skipAndValidateLiteral (Lokio/ByteString;)V
+	public final fun skipQuotedString ()V
+	public final fun skipWhitespace ()V
+	public final fun throwError (Ljava/lang/String;)Ljava/lang/Void;
+	public final fun throwMissingRequiredField (Ljava/lang/String;)Ljava/lang/Void;
+}
+
+public final class com/ghost/serialization/parser/streaming/GhostJsonReaderCaptureKt {
+	public static final fun captureRawJson (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/types/RawJson;
+	public static final fun captureRawJsonBytes (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[B
+}
+
+public final class com/ghost/serialization/parser/streaming/GhostJsonReaderNumbersKt {
+	public static final fun nextDouble (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)D
+	public static final fun nextFloat (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)F
+	public static final fun nextInt (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)I
+	public static final fun nextLong (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public static final fun nextULong (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public static final fun skipNumber (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+}
+
+public final class com/ghost/serialization/parser/streaming/GhostJsonReaderSubsystemKt {
+	public static final fun beginArray (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun beginObject (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun consumeArraySeparator (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun consumeKeySeparator (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun consumeNull (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun decodeResilient (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public static final fun endArray (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun endObject (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+	public static final fun hasNext (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Z
+	public static final fun isNextNullValue (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Z
+	public static final fun nextBoolean (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Z
+	public static final fun nextBooleanOrNull (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Boolean;
+	public static final fun nextChar (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)C
+	public static final fun nextIntOrNull (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Integer;
+	public static final fun nextKey (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/String;
+	public static final fun nextLongOrNull (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Long;
+	public static final fun nextProtoUInt64 (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public static final fun nextString (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/String;
+	public static final fun nextStringOrNull (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/String;
+	public static final fun nextULongOrNull (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lkotlin/ULong;
+	public static final fun peekStringField (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun readList (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lkotlin/jvm/functions/Function0;)Ljava/util/List;
+	public static final fun readMap (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Ljava/util/Map;
+	public static final fun readSet (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lkotlin/jvm/functions/Function0;)Ljava/util/Set;
+	public static final fun selectNameAndConsume (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public static final fun selectString (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public static final fun skipValue (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)V
+}
+
+public final class com/ghost/serialization/parser/streaming/StreamingGhostSource : com/ghost/serialization/parser/common/AbstractGhostSource {
+	public static final field PIN_STACK_INITIAL_CAPACITY I
+	public fun <init> (Lokio/BufferedSource;)V
+	public fun byteOrEof (I)I
+	public fun contentEquals (ILokio/ByteString;)Z
+	public fun contentEqualsString (IILjava/lang/String;)Z
+	public fun decodeJsonStringRange (IIZ)Ljava/lang/String;
+	public fun decodeToString (II)Ljava/lang/String;
+	public fun decodeUtf8 ([BII)Ljava/lang/String;
+	public fun findClosingQuote (II)I
+	public fun findNextNonWhitespace (II)I
+	public fun get (I)I
+	public final fun getOkioSource ()Lokio/BufferedSource;
+	public fun getSize ()I
+	public final fun pin (I)V
+	public final fun releaseBefore (I)V
+	public fun scanString (II)J
+	public final fun unpin ()V
+}
+
+public final class com/ghost/serialization/parser/strings/GhostJsonStringReader {
+	public fun <init> (Ljava/lang/String;IZZZI)V
+	public synthetic fun <init> (Ljava/lang/String;IZZZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun bytePositionToCharPosition (I)I
+	public final fun charPositionToBytePosition (I)I
+	public final fun decodeResilient (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+	public final fun ensureUtf8Bytes ()[B
+	public final fun getByte (I)I
+	public final fun getCoerceBooleans ()Z
+	public final fun getCoerceStringsToNumbers ()Z
+	public final fun getCommaConsumedMask ()J
+	public final fun getDepth ()I
+	public final fun getLastScanContentWas7BitOnly ()Z
+	public final fun getLimit ()I
+	public final fun getMaxCollectionSize ()I
+	public final fun getMaxDepth ()I
+	public final fun getNeedsCommaMask ()J
+	public final fun getNextTokenByte ()I
+	public final fun getPosition ()I
+	public final fun getRawChars ()[C
+	public final fun getRawData ()Ljava/lang/String;
+	public final fun getSlowPathChars ()[C
+	public final fun getStrictMode ()Z
+	public final fun getStringPool ()[Ljava/lang/String;
+	public final fun getStringPoolHashes ()[I
+	public final fun internalSkip (I)V
+	public final fun nextByte ()B
+	public final fun nextNonWhitespace ()I
+	public final fun nextShort ()S
+	public final fun peekByte ()B
+	public final fun peekNextToken ()I
+	public final fun requireEndOfInput ()V
+	public final fun reset (Ljava/lang/String;I)V
+	public static synthetic fun reset$default (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Ljava/lang/String;IILjava/lang/Object;)V
+	public final fun setCoerceBooleans (Z)V
+	public final fun setCoerceStringsToNumbers (Z)V
+	public final fun setCommaConsumedMask (J)V
+	public final fun setDepth (I)V
+	public final fun setLastScanContentWas7BitOnly (Z)V
+	public final fun setLimit (I)V
+	public final fun setMaxCollectionSize (I)V
+	public final fun setMaxDepth (I)V
+	public final fun setNeedsCommaMask (J)V
+	public final fun setNextTokenByte (I)V
+	public final fun setPosition (I)V
+	public final fun setRawChars ([C)V
+	public final fun setRawData (Ljava/lang/String;)V
+	public final fun setSlowPathChars ([C)V
+	public final fun setStrictMode (Z)V
+	public final fun skipAndValidateLiteral (Lokio/ByteString;)V
+	public final fun skipWhitespace ()V
+	public final fun sliceUtf8Bytes (II)[B
+	public final fun throwError (Ljava/lang/String;)Ljava/lang/Void;
+	public final fun throwMissingRequiredField (Ljava/lang/String;)Ljava/lang/Void;
+}
+
+public final class com/ghost/serialization/parser/strings/GhostJsonStringReaderCaptureKt {
+	public static final fun captureRawJson (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/types/RawJson;
+	public static final fun captureRawJsonBytes (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[B
+}
+
+public final class com/ghost/serialization/parser/strings/GhostJsonStringReaderNumbersKt {
+	public static final fun nextDouble (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)D
+	public static final fun nextFloat (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)F
+	public static final fun nextInt (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)I
+	public static final fun nextLong (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)J
+	public static final fun nextULong (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)J
+	public static final fun skipNumber (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+}
+
+public final class com/ghost/serialization/parser/strings/GhostJsonStringReaderQuotedStringsKt {
+	public static final fun readQuotedString (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/String;
+	public static final fun skipQuotedString (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+}
+
+public final class com/ghost/serialization/parser/strings/GhostJsonStringReaderSubsystemKt {
+	public static final fun beginArray (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun beginObject (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun consumeArraySeparator (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun consumeKeySeparator (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun consumeNull (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun endArray (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun endObject (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+	public static final fun hasNext (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Z
+	public static final fun isNextNullValue (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Z
+	public static final fun nextBoolean (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Z
+	public static final fun nextBooleanOrNull (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Boolean;
+	public static final fun nextChar (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)C
+	public static final fun nextIntOrNull (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Integer;
+	public static final fun nextKey (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/String;
+	public static final fun nextLongOrNull (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Long;
+	public static final fun nextString (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/String;
+	public static final fun nextStringOrNull (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/String;
+	public static final fun nextULongOrNull (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lkotlin/ULong;
+	public static final fun peekStringField (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun readList (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Lkotlin/jvm/functions/Function0;)Ljava/util/List;
+	public static final fun readMap (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Ljava/util/Map;
+	public static final fun readSet (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Lkotlin/jvm/functions/Function0;)Ljava/util/Set;
+	public static final fun selectNameAndConsume (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public static final fun selectString (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public static final fun skipValue (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)V
+}
+
+public final class com/ghost/serialization/parser/yaml/GhostYamlDocumentReadingKt {
+	public static final fun readAllDocuments (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/util/List;
+	public static final fun readAllDocuments (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+	public static final fun readDocument (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public static final fun reset (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;[B)V
+}
+
+public class com/ghost/serialization/parser/yaml/GhostYamlFlatReader {
+	public static final field INDENT_LINE_UNKNOWN I
+	public fun <init> ([B)V
+	public final fun beginArray ()V
+	public final fun beginObject ()V
+	public final fun consumeKeySeparator ()V
+	public final fun consumeNull ()V
+	public final fun endArray ()V
+	public final fun endObject ()V
+	public final fun getCoerceBooleans ()Z
+	public final fun getCoerceStringsToNumbers ()Z
+	public final fun getCurrentEntry ()Ljava/util/Map$Entry;
+	public final fun getCurrentList ()Ljava/util/List;
+	public final fun getCurrentMap ()Ljava/util/Map;
+	public final fun getLimit ()I
+	public final fun getListIterator ()Ljava/util/Iterator;
+	public final fun getMapIterator ()Ljava/util/Iterator;
+	public final fun getMaxCollectionSize ()I
+	public final fun getMaxDepth ()I
+	public final fun getNextValue ()Ljava/lang/Object;
+	public final fun getPosition ()I
+	public final fun getRawData ()[B
+	public final fun getStrictMode ()Z
+	public final fun getTokenEndObject ()I
+	public final fun getTokenUnknownName ()I
+	public final fun getTraversalStack ()Ljava/util/ArrayList;
+	public final fun hasNext ()Z
+	public final fun hasNextArrayElement ()Z
+	public final fun isNextCloseArray ()Z
+	public final fun isNextNullValue ()Z
+	public final fun nextBoolean ()Z
+	public final fun nextBooleanOrNull ()Ljava/lang/Boolean;
+	public final fun nextByte ()B
+	public final fun nextChar ()C
+	public final fun nextDouble ()D
+	public final fun nextFloat ()F
+	public final fun nextInt ()I
+	public final fun nextIntOrNull ()Ljava/lang/Integer;
+	public final fun nextKey ()Ljava/lang/String;
+	public fun nextLong ()J
+	public fun nextLongOrNull ()Ljava/lang/Long;
+	public fun nextProtoUInt64-s-VKNKU ()J
+	public final fun nextShort ()S
+	public final fun nextString ()Ljava/lang/String;
+	public final fun nextStringOrNull ()Ljava/lang/String;
+	public fun nextULong-s-VKNKU ()J
+	public fun nextULongOrNull-6VbMDqA ()Lkotlin/ULong;
+	public final fun peekStringField (Ljava/lang/String;)Ljava/lang/String;
+	public final fun readList (Lkotlin/jvm/functions/Function0;)Ljava/util/List;
+	public final fun readMap (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Ljava/util/Map;
+	public final fun readSet (Lkotlin/jvm/functions/Function0;)Ljava/util/Set;
+	public final fun selectNameAndConsume (Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public final fun selectString (Lcom/ghost/serialization/parser/common/json/JsonReaderOptions;)I
+	public final fun setCoerceBooleans (Z)V
+	public final fun setCoerceStringsToNumbers (Z)V
+	public final fun setCurrentEntry (Ljava/util/Map$Entry;)V
+	public final fun setCurrentList (Ljava/util/List;)V
+	public final fun setCurrentMap (Ljava/util/Map;)V
+	public final fun setLimit (I)V
+	public final fun setListIterator (Ljava/util/Iterator;)V
+	public final fun setMapIterator (Ljava/util/Iterator;)V
+	public final fun setMaxCollectionSize (I)V
+	public final fun setMaxDepth (I)V
+	public final fun setNextValue (Ljava/lang/Object;)V
+	public final fun setPosition (I)V
+	public final fun setRawData ([B)V
+	public final fun setStrictMode (Z)V
+	public final fun skipValue ()V
+	public final fun throwError (Ljava/lang/String;)Ljava/lang/Void;
+	public final fun throwMissingRequiredField (Ljava/lang/String;)Ljava/lang/Void;
+}
+
+public final class com/ghost/serialization/parser/yaml/GhostYamlFlatReader$StateFrame {
+	public fun <init> (Ljava/util/Map;Ljava/util/Iterator;Ljava/util/Map$Entry;Ljava/util/List;Ljava/util/Iterator;)V
+	public final fun getEntry ()Ljava/util/Map$Entry;
+	public final fun getList ()Ljava/util/List;
+	public final fun getListIterator ()Ljava/util/Iterator;
+	public final fun getMap ()Ljava/util/Map;
+	public final fun getMapIterator ()Ljava/util/Iterator;
+}
+
+public final class com/ghost/serialization/proto/GhostProto {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/GhostProto;
+	public final fun deserialize ([BLkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;)Ljava/lang/Object;
+	public static synthetic fun deserialize$default (Lcom/ghost/serialization/proto/GhostProto;[BLkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun encodeToBytes (Lcom/ghost/serialization/contract/GhostSerializer;Ljava/lang/Object;)[B
+}
+
+public final class com/ghost/serialization/proto/GhostProtoConstants {
+	public static final field A_LOWER_BYTE_INT I
+	public static final field B64_BYTE_MASK I
+	public static final field B64_INVALID_CODE I
+	public static final field B64_MASK_2BITS I
+	public static final field B64_MASK_4BITS I
+	public static final field B64_MASK_6BITS I
+	public static final field B64_OFFSET_1 I
+	public static final field B64_OFFSET_2 I
+	public static final field B64_PADDING_CODE I
+	public static final field B64_PAD_DIVISOR I
+	public static final field B64_PAD_MULTIPLIER I
+	public static final field B64_SHIFT_2 I
+	public static final field B64_SHIFT_4 I
+	public static final field B64_SHIFT_6 I
+	public static final field BASE64_ALPHABET Ljava/lang/String;
+	public static final field DAYS_PER_YEAR I
+	public static final field DUR_BUFFER_SIZE I
+	public static final field DUR_MAX_SECONDS J
+	public static final field DUR_MIN_LENGTH I
+	public static final field ERR_DURATION_FORMAT Ljava/lang/String;
+	public static final field ERR_DURATION_RANGE Ljava/lang/String;
+	public static final field ERR_DURATION_SIGN Ljava/lang/String;
+	public static final field ERR_DURATION_SUFFIX Ljava/lang/String;
+	public static final field ERR_FRACTION_DIGITS Ljava/lang/String;
+	public static final field ERR_INVALID_BASE64 Ljava/lang/String;
+	public static final field ERR_MALFORMED_DIGIT Ljava/lang/String;
+	public static final field ERR_PROTO_FRACTIONAL_INT Ljava/lang/String;
+	public static final field ERR_PROTO_UINT32_OVERFLOW Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_HOUR_COLON Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_MINUTE_COLON Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_MONTH_HYPHEN Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_SHORT Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_T Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_TZ Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_TZ_SUPPORT Ljava/lang/String;
+	public static final field ERR_TIMESTAMP_YEAR_HYPHEN Ljava/lang/String;
+	public static final field F_LOWER_BYTE_INT I
+	public static final field HINNANT_DAYS_CYCLE_100 I
+	public static final field HINNANT_DAYS_CYCLE_4 I
+	public static final field HINNANT_DAYS_CYCLE_ERA I
+	public static final field HINNANT_DAYS_PER_ERA J
+	public static final field HINNANT_EPOCH_OFFSET J
+	public static final field HINNANT_ERA_YEARS J
+	public static final field HINNANT_MONTH_COEFF I
+	public static final field INFINITY_QUOTED_LEN I
+	public static final field INSTANCE Lcom/ghost/serialization/proto/GhostProtoConstants;
+	public static final field I_BYTE_INT I
+	public static final field I_LOWER_BYTE_INT I
+	public static final field LONG_BUFFER_SIZE I
+	public static final field NANOS_DIGITS I
+	public static final field NANOS_PER_MICRO I
+	public static final field NANOS_PER_MILLI I
+	public static final field NAN_QUOTED_LEN I
+	public static final field NEG_INFINITY_QUOTED_LEN I
+	public static final field N_LOWER_BYTE_INT I
+	public static final field N_UPPER_BYTE_INT I
+	public static final field PROTO_TYPE_URL_KEY Ljava/lang/String;
+	public static final field PROTO_UINT32_MAX J
+	public static final field PROTO_VALUE_KEY Ljava/lang/String;
+	public static final field SECONDS_PER_DAY J
+	public static final field SECONDS_PER_HOUR J
+	public static final field SECONDS_PER_MINUTE J
+	public static final field STR_INFINITY Ljava/lang/String;
+	public static final field STR_NAN Ljava/lang/String;
+	public static final field STR_NEGATIVE_INFINITY Ljava/lang/String;
+	public static final field TS_BUFFER_SIZE I
+	public static final field TS_DAY_END I
+	public static final field TS_DAY_START I
+	public static final field TS_HOUR_END I
+	public static final field TS_HOUR_START I
+	public static final field TS_MIN_END I
+	public static final field TS_MIN_LENGTH I
+	public static final field TS_MIN_START I
+	public static final field TS_MONTH_END I
+	public static final field TS_MONTH_START I
+	public static final field TS_SEC_END I
+	public static final field TS_SEC_START I
+	public static final field TS_TZ_OFFSET_LEN I
+	public static final field TS_YEAR_END I
+	public static final field TS_YEAR_START I
+	public static final field T_LOWER_BYTE_INT I
+	public static final field WKT_ANY_TYPE Ljava/lang/String;
+	public static final field WKT_BOOL_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_BYTES_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_DOUBLE_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_DURATION_TYPE Ljava/lang/String;
+	public static final field WKT_EMPTY_TYPE Ljava/lang/String;
+	public static final field WKT_FIELDMASK_TYPE Ljava/lang/String;
+	public static final field WKT_FLOAT_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_INT32_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_INT64_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_STRING_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_STRUCT_TYPE Ljava/lang/String;
+	public static final field WKT_TIMESTAMP_TYPE Ljava/lang/String;
+	public static final field WKT_UINT32_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_UINT64_VALUE_TYPE Ljava/lang/String;
+	public static final field WKT_VALUE_TYPE Ljava/lang/String;
+	public static final field Y_LOWER_BYTE_INT I
+	public final fun getBASE64_ALPHABET_BYTES ()[B
+	public final fun getBASE64_LUT ()[I
+}
+
+public final class com/ghost/serialization/proto/GhostProtoFloatingValuesKt {
+	public static final fun protoValue (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;D)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public static final fun protoValue (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;F)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public static final fun protoValue (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;D)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public static final fun protoValue (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;F)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public static final fun protoValue (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;D)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public static final fun protoValue (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;F)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+}
+
+public final class com/ghost/serialization/proto/GhostProtoPools_jvmAndroidKt {
+	public static final fun ghostProtoInternalUseFlatReader ([BIILkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static synthetic fun ghostProtoInternalUseFlatReader$default ([BIILkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoAny {
+	public fun <init> (Ljava/lang/String;[B)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()[B
+	public final fun copy (Ljava/lang/String;[B)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoAny;Ljava/lang/String;[BILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTypeUrl ()Ljava/lang/String;
+	public final fun getValue ()[B
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoAnyRegistry {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoAnyRegistry;
+	public final fun classFor (Ljava/lang/String;)Lkotlin/reflect/KClass;
+	public final fun pack (Ljava/lang/Object;Lkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public static synthetic fun pack$default (Lcom/ghost/serialization/proto/wkt/ProtoAnyRegistry;Ljava/lang/Object;Lkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;ILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public final fun register (Ljava/lang/String;Lkotlin/reflect/KClass;)V
+	public final fun resetForTest ()V
+	public final fun typeUrlFor (Lkotlin/reflect/KClass;)Ljava/lang/String;
+	public final fun unpack (Lcom/ghost/serialization/proto/wkt/ProtoAny;Lkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;)Ljava/lang/Object;
+	public static synthetic fun unpack$default (Lcom/ghost/serialization/proto/wkt/ProtoAnyRegistry;Lcom/ghost/serialization/proto/wkt/ProtoAny;Lkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun unpackDynamic (Lcom/ghost/serialization/proto/wkt/ProtoAny;Lcom/ghost/serialization/contract/GhostRegistry;)Ljava/lang/Object;
+	public static synthetic fun unpackDynamic$default (Lcom/ghost/serialization/proto/wkt/ProtoAnyRegistry;Lcom/ghost/serialization/proto/wkt/ProtoAny;Lcom/ghost/serialization/contract/GhostRegistry;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoAnySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoAnySerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/proto/wkt/ProtoAny;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/proto/wkt/ProtoAny;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/proto/wkt/ProtoAny;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoBoolValue {
+	public static final synthetic fun box-impl (Z)Lcom/ghost/serialization/proto/wkt/ProtoBoolValue;
+	public static fun constructor-impl (Z)Z
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ZLjava/lang/Object;)Z
+	public static final fun equals-impl0 (ZZ)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public static fun hashCode-impl (Z)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Z)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Z
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoBoolValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoBoolValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-qb4kjQs (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Z
+	public fun deserialize-qb4kjQs (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Z
+	public fun deserialize-qb4kjQs (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Z
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-Kawv9ec (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Z)V
+	public fun serialize-Kawv9ec (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Z)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoBytesValue {
+	public static final synthetic fun box-impl ([B)Lcom/ghost/serialization/proto/wkt/ProtoBytesValue;
+	public static fun constructor-impl ([B)[B
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl ([BLjava/lang/Object;)Z
+	public static final fun equals-impl0 ([B[B)Z
+	public final fun getValue ()[B
+	public fun hashCode ()I
+	public static fun hashCode-impl ([B)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl ([B)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()[B
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoBytesValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoBytesValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-7CoMqUw (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[B
+	public fun deserialize-7CoMqUw (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[B
+	public fun deserialize-7CoMqUw (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[B
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-UPXxOzU (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[B)V
+	public fun serialize-UPXxOzU (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[B)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoDoubleValue {
+	public static final synthetic fun box-impl (D)Lcom/ghost/serialization/proto/wkt/ProtoDoubleValue;
+	public static fun constructor-impl (D)D
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (DLjava/lang/Object;)Z
+	public static final fun equals-impl0 (DD)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public static fun hashCode-impl (D)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (D)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()D
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoDoubleValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoDoubleValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-1cSRIDE (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)D
+	public fun deserialize-1cSRIDE (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)D
+	public fun deserialize-1cSRIDE (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)D
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-EWSEwP0 (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;D)V
+	public fun serialize-EWSEwP0 (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;D)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoDuration {
+	public fun <init> (JI)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun copy (JI)Lcom/ghost/serialization/proto/wkt/ProtoDuration;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoDuration;JIILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoDuration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNanos ()I
+	public final fun getSeconds ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoDurationSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoDurationSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/proto/wkt/ProtoDuration;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/proto/wkt/ProtoDuration;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/proto/wkt/ProtoDuration;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/proto/wkt/ProtoDuration;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/proto/wkt/ProtoDuration;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoEmpty {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoEmpty;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoEmptySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoEmptySerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/proto/wkt/ProtoEmpty;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/proto/wkt/ProtoEmpty;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/proto/wkt/ProtoEmpty;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/proto/wkt/ProtoEmpty;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/proto/wkt/ProtoEmpty;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoFieldMask {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;Ljava/util/List;ILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPaths ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoFieldMaskSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoFieldMaskSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/proto/wkt/ProtoFieldMask;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoFloatValue {
+	public static final synthetic fun box-impl (F)Lcom/ghost/serialization/proto/wkt/ProtoFloatValue;
+	public static fun constructor-impl (F)F
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (FLjava/lang/Object;)Z
+	public static final fun equals-impl0 (FF)Z
+	public final fun getValue ()F
+	public fun hashCode ()I
+	public static fun hashCode-impl (F)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (F)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()F
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoFloatValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoFloatValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-JAz19qg (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)F
+	public fun deserialize-JAz19qg (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)F
+	public fun deserialize-JAz19qg (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)F
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-Gl-hs48 (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;F)V
+	public fun serialize-Gl-hs48 (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;F)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoInt32Value {
+	public static final synthetic fun box-impl (I)Lcom/ghost/serialization/proto/wkt/ProtoInt32Value;
+	public static fun constructor-impl (I)I
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public final fun getValue ()I
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoInt32ValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoInt32ValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-QedjLF8 (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)I
+	public fun deserialize-QedjLF8 (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)I
+	public fun deserialize-QedjLF8 (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)I
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-KqTFkFo (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;I)V
+	public fun serialize-KqTFkFo (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;I)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoInt64Value {
+	public static final synthetic fun box-impl (J)Lcom/ghost/serialization/proto/wkt/ProtoInt64Value;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoInt64ValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoInt64ValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-woDYCqo (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)J
+	public fun deserialize-woDYCqo (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public fun deserialize-woDYCqo (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)J
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-Q-ffeUc (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;J)V
+	public fun serialize-Q-ffeUc (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;J)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoStringValue {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/ghost/serialization/proto/wkt/ProtoStringValue;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoStringValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoStringValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-_MeGcTQ (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/String;
+	public fun deserialize-_MeGcTQ (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/String;
+	public fun deserialize-_MeGcTQ (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-IJMVhPs (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/String;)V
+	public fun serialize-IJMVhPs (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/String;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoStructSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoStructSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/util/Map;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/Map;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/Map;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/Map;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/Map;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoTimestamp {
+	public fun <init> (JI)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun copy (JI)Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;JIILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNanos ()I
+	public final fun getSeconds ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoTimestampSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoTimestampSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/proto/wkt/ProtoTimestamp;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoUInt32Value {
+	public static final synthetic fun box-impl (J)Lcom/ghost/serialization/proto/wkt/ProtoUInt32Value;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoUInt32ValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoUInt32ValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-nv_NC5U (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)J
+	public fun deserialize-nv_NC5U (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public fun deserialize-nv_NC5U (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)J
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-u37DIdU (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;J)V
+	public fun serialize-u37DIdU (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;J)V
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoUInt64Value {
+	public static final synthetic fun box-impl (J)Lcom/ghost/serialization/proto/wkt/ProtoUInt64Value;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue-s-VKNKU ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoUInt64ValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoUInt64ValueSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-96dr2ws (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)J
+	public fun deserialize-96dr2ws (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public fun deserialize-96dr2ws (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)J
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-swKThnY (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;J)V
+	public fun serialize-swKThnY (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;J)V
+}
+
+public abstract class com/ghost/serialization/proto/wkt/ProtoValue {
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValue$Bool : com/ghost/serialization/proto/wkt/ProtoValue {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ghost/serialization/proto/wkt/ProtoValue$Bool;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoValue$Bool;ZILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoValue$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValue$List : com/ghost/serialization/proto/wkt/ProtoValue {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcom/ghost/serialization/proto/wkt/ProtoValue$List;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoValue$List;Ljava/util/List;ILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoValue$List;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValue$Null : com/ghost/serialization/proto/wkt/ProtoValue {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoValue$Null;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValue$Number : com/ghost/serialization/proto/wkt/ProtoValue {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lcom/ghost/serialization/proto/wkt/ProtoValue$Number;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoValue$Number;DILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoValue$Number;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValue$Str : com/ghost/serialization/proto/wkt/ProtoValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ghost/serialization/proto/wkt/ProtoValue$Str;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoValue$Str;Ljava/lang/String;ILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoValue$Str;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValue$Struct : com/ghost/serialization/proto/wkt/ProtoValue {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lcom/ghost/serialization/proto/wkt/ProtoValue$Struct;
+	public static synthetic fun copy$default (Lcom/ghost/serialization/proto/wkt/ProtoValue$Struct;Ljava/util/Map;ILjava/lang/Object;)Lcom/ghost/serialization/proto/wkt/ProtoValue$Struct;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/proto/wkt/ProtoValueSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/proto/wkt/ProtoValueSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/proto/wkt/ProtoValue;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/proto/wkt/ProtoValue;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/proto/wkt/ProtoValue;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/proto/wkt/ProtoValue;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/proto/wkt/ProtoValue;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/BooleanArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/BooleanArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[Z
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[Z
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[Z
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[Z)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[Z)V
+}
+
+public final class com/ghost/serialization/serializers/BooleanSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/BooleanSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Boolean;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Boolean;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Boolean;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Z)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Z)V
+}
+
+public final class com/ghost/serialization/serializers/ByteSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/ByteSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Byte;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Byte;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Byte;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;B)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;B)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/CharArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/CharArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[C
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[C
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[C
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[C)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[C)V
+}
+
+public final class com/ghost/serialization/serializers/CharSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/CharSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Character;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Character;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Character;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;C)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;C)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/DoubleArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/DoubleArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[D
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[D
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[D
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[D)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[D)V
+}
+
+public final class com/ghost/serialization/serializers/DoubleSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/DoubleSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Double;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Double;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Double;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;D)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;D)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/FloatArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/FloatArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[F
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[F
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[F
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[F)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[F)V
+}
+
+public final class com/ghost/serialization/serializers/FloatSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/FloatSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Float;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Float;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Float;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;F)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;F)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/GhostFastPrimitiveArrayHelpersKt {
+	public static final fun matchesLiteral (Lkotlin/jvm/functions/Function1;IILokio/ByteString;)Z
+}
+
+public final class com/ghost/serialization/serializers/GhostListAccessKt {
+	public static final fun asRandomAccessList (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class com/ghost/serialization/serializers/IntArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/IntArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[I
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[I
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[I
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[I)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[I)V
+}
+
+public final class com/ghost/serialization/serializers/IntSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/IntSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Integer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Integer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Integer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;I)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;I)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/ListSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/util/List;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/List;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/List;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/List;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/List;)V
+}
+
+public final class com/ghost/serialization/serializers/LongArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/LongArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[J
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[J
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[J
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[J)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[J)V
+}
+
+public final class com/ghost/serialization/serializers/LongSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/LongSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Long;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Long;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Long;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;J)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;J)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/MapSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/util/Map;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/Map;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/Map;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/Map;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/Map;)V
+}
+
+public class com/ghost/serialization/serializers/NullableSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/serializers/SetSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/util/Set;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/Set;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/Set;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/Set;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/Set;)V
+}
+
+public final class com/ghost/serialization/serializers/ShortArraySerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/ShortArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)[S
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)[S
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)[S
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;[S)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;[S)V
+}
+
+public final class com/ghost/serialization/serializers/ShortSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/ShortSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Short;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Short;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Short;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;S)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;S)V
+}
+
+public final class com/ghost/serialization/serializers/StringSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/StringSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/String;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/String;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/String;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/String;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/String;)V
+}
+
+public final class com/ghost/serialization/serializers/UByteSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/UByteSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-Wa3L5BU (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)B
+	public fun deserialize-Wa3L5BU (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)B
+	public fun deserialize-Wa3L5BU (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)B
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-EK-6454 (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;B)V
+	public fun serialize-EK-6454 (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;B)V
+}
+
+public final class com/ghost/serialization/serializers/UIntSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/UIntSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-OGnWXxg (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)I
+	public fun deserialize-OGnWXxg (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)I
+	public fun deserialize-OGnWXxg (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)I
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-Qn1smSk (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;I)V
+	public fun serialize-Qn1smSk (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;I)V
+}
+
+public final class com/ghost/serialization/serializers/ULongSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/ULongSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-I7RO_PI (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)J
+	public fun deserialize-I7RO_PI (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)J
+	public fun deserialize-I7RO_PI (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)J
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-2TYgG_w (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;J)V
+	public fun serialize-2TYgG_w (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;J)V
+}
+
+public final class com/ghost/serialization/serializers/UShortSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/serializers/UShortSerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize-BwKQO78 (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)S
+	public fun deserialize-BwKQO78 (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)S
+	public fun deserialize-BwKQO78 (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)S
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize-i8woANY (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;S)V
+	public fun serialize-i8woANY (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;S)V
+}
+
+public abstract class com/ghost/serialization/types/AbstractRawJsonTransformer : com/ghost/serialization/types/RawJsonTransformer {
+	public fun <init> ()V
+	public fun shouldDescend (Lcom/ghost/serialization/types/RawJson;)Z
+	public fun transformElements (Ljava/util/List;)Ljava/util/List;
+	public fun transformMembers (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class com/ghost/serialization/types/RawJsonChildCursor {
+	public final fun nextElementOrNull ()Lcom/ghost/serialization/types/RawJson;
+	public final fun nextMemberOrNull ()Lcom/ghost/serialization/types/RawJsonMember;
+}
+
+public final class com/ghost/serialization/types/RawJsonChildCursorKt {
+	public static final fun elementCursor (Lcom/ghost/serialization/types/RawJson;)Lcom/ghost/serialization/types/RawJsonChildCursor;
+	public static final fun forEachElement (Lcom/ghost/serialization/types/RawJson;Lkotlin/jvm/functions/Function1;)V
+	public static final fun forEachMember (Lcom/ghost/serialization/types/RawJson;Lkotlin/jvm/functions/Function2;)V
+	public static final fun memberCursor (Lcom/ghost/serialization/types/RawJson;)Lcom/ghost/serialization/types/RawJsonChildCursor;
+}
+
+public final class com/ghost/serialization/types/RawJsonDecode {
+	public static final field INSTANCE Lcom/ghost/serialization/types/RawJsonDecode;
+	public final fun decode (Lcom/ghost/serialization/types/RawJson;Lcom/ghost/serialization/contract/GhostSerializer;)Ljava/lang/Object;
+	public final fun decode (Lcom/ghost/serialization/types/RawJson;Lkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;)Ljava/lang/Object;
+	public static synthetic fun decode$default (Lcom/ghost/serialization/types/RawJsonDecode;Lcom/ghost/serialization/types/RawJson;Lkotlin/reflect/KClass;Lcom/ghost/serialization/contract/GhostRegistry;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/types/RawJsonDecodeKt {
+	public static final fun decodeAs (Lcom/ghost/serialization/types/RawJson;Lcom/ghost/serialization/contract/GhostSerializer;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/types/RawJsonKey {
+	public final fun contentEquals (Lcom/ghost/serialization/types/RawJsonKey;)Z
+	public final fun decodeToString ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStorage ()[B
+	public final fun getStorageLength ()I
+	public final fun getStorageOffset ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/types/RawJsonMember {
+	public fun <init> (Lcom/ghost/serialization/types/RawJsonKey;Lcom/ghost/serialization/types/RawJson;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Lcom/ghost/serialization/types/RawJsonKey;
+	public final fun getValue ()Lcom/ghost/serialization/types/RawJson;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/types/RawJsonParseKt {
+	public static final fun parseUtf8 (Lcom/ghost/serialization/types/RawJson$Companion;[BII)Lcom/ghost/serialization/types/RawJson;
+	public static synthetic fun parseUtf8$default (Lcom/ghost/serialization/types/RawJson$Companion;[BIIILjava/lang/Object;)Lcom/ghost/serialization/types/RawJson;
+	public static final fun parseUtf8OrNull (Lcom/ghost/serialization/types/RawJson$Companion;[BII)Lcom/ghost/serialization/types/RawJson;
+	public static synthetic fun parseUtf8OrNull$default (Lcom/ghost/serialization/types/RawJson$Companion;[BIIILjava/lang/Object;)Lcom/ghost/serialization/types/RawJson;
+}
+
+public final class com/ghost/serialization/types/RawJsonSerializer : com/ghost/serialization/contract/AbstractGhostSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/types/RawJsonSerializer;
+	public fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Lcom/ghost/serialization/types/RawJson;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/bytes/GhostJsonFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Lcom/ghost/serialization/types/RawJson;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Lcom/ghost/serialization/types/RawJson;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun getTypeName ()Ljava/lang/String;
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Lcom/ghost/serialization/types/RawJson;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Lcom/ghost/serialization/types/RawJson;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun warmUp ()V
+}
+
+public final class com/ghost/serialization/types/RawJsonTransformKt {
+	public static final fun transform (Lcom/ghost/serialization/types/RawJson;Lcom/ghost/serialization/types/RawJsonTransformer;)Lcom/ghost/serialization/types/RawJson;
+	public static final fun transformTo (Lcom/ghost/serialization/types/RawJson;Lokio/BufferedSink;Lcom/ghost/serialization/types/RawJsonTransformer;)V
+}
+
+public abstract interface class com/ghost/serialization/types/RawJsonTransformer {
+	public abstract fun shouldDescend (Lcom/ghost/serialization/types/RawJson;)Z
+	public abstract fun transformElements (Ljava/util/List;)Ljava/util/List;
+	public abstract fun transformMembers (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class com/ghost/serialization/util/PlatformKt {
+	public static final fun isJvm ()Z
+}
+
+public final class com/ghost/serialization/writer/bytes/FlatByteArrayWriter : com/ghost/serialization/writer/bytes/GhostByteSink {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun flush ()V
+	public final fun getArray ()[B
+	public final fun getSize ()I
+	public final fun reset ()V
+	public final fun toByteArray ()[B
+	public final fun toStringUtf8 ()Ljava/lang/String;
+	public fun write (Lokio/ByteString;)V
+	public fun write ([B)V
+	public fun write ([BII)V
+	public fun write2Bytes (II)V
+	public fun writeByte (I)V
+	public fun writeDotZero ()V
+	public fun writeFalse ()V
+	public fun writeNull ()V
+	public fun writeQuotedAscii (Ljava/lang/String;I)V
+	public fun writeQuotedBmpCodeUnit (I)V
+	public fun writeTrue ()V
+	public fun writeUtf8 (Ljava/lang/String;)V
+	public fun writeUtf8 (Ljava/lang/String;II)V
+}
+
+public abstract interface class com/ghost/serialization/writer/bytes/GhostByteSink : com/ghost/serialization/writer/bytes/GhostGenericByteSink {
+	public abstract fun writeDotZero ()V
+	public abstract fun writeFalse ()V
+	public abstract fun writeNull ()V
+	public abstract fun writeQuotedAscii (Ljava/lang/String;I)V
+	public abstract fun writeQuotedBmpCodeUnit (I)V
+	public abstract fun writeTrue ()V
+}
+
+public abstract interface class com/ghost/serialization/writer/bytes/GhostGenericByteSink {
+	public abstract fun flush ()V
+	public abstract fun write (Lokio/ByteString;)V
+	public abstract fun write ([B)V
+	public abstract fun write ([BII)V
+	public abstract fun write2Bytes (II)V
+	public abstract fun writeByte (I)V
+	public abstract fun writeUtf8 (Ljava/lang/String;)V
+	public abstract fun writeUtf8 (Ljava/lang/String;II)V
+}
+
+public final class com/ghost/serialization/writer/bytes/GhostJsonWriter {
+	public fun <init> (Lcom/ghost/serialization/writer/bytes/FlatByteArrayWriter;)V
+	public fun <init> (Lokio/BufferedSink;)V
+	public final fun beginArray ()Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun beginObject ()Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun emit (Lokio/ByteString;)V
+	public final fun emit ([B)V
+	public final fun emit ([BII)V
+	public final fun emit2Bytes (II)V
+	public final fun emitByte (I)V
+	public final fun emitDotZero ()V
+	public final fun emitFalse ()V
+	public final fun emitNull ()V
+	public final fun emitQuotedAscii (Ljava/lang/String;I)V
+	public final fun emitQuotedBmpCodeUnit (I)V
+	public final fun emitTrue ()V
+	public final fun emitUtf8 (Ljava/lang/String;)V
+	public final fun emitUtf8 (Ljava/lang/String;II)V
+	public final fun endArray ()Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun endObject ()Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun flush ()V
+	public final fun getFlatSink ()Lcom/ghost/serialization/writer/bytes/FlatByteArrayWriter;
+	public final fun getSink ()Lcom/ghost/serialization/writer/bytes/GhostByteSink;
+	public final fun name (Lcom/ghost/serialization/types/RawJsonKey;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun name (Ljava/lang/String;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun name (Lokio/ByteString;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun nullValue ()Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun rawValue (Lcom/ghost/serialization/types/RawJson;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun rawValue ([B)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun rawValue ([BII)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun release ()V
+	public final fun reset ()V
+	public final fun value (C)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value (D)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value (F)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value (I)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value (J)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value (Ljava/lang/String;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value (Z)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun value-VKZWuLQ (J)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeBooleanValueRaw (Z)V
+	public final fun writeDoubleValueRaw (D)V
+	public final fun writeField (Lokio/ByteString;D)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeField (Lokio/ByteString;F)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeField (Lokio/ByteString;I)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeField (Lokio/ByteString;J)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeField (Lokio/ByteString;Ljava/lang/String;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeField (Lokio/ByteString;Z)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeField-2TYgG_w (Lokio/ByteString;J)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeFloatValueRaw (F)V
+	public final fun writeIntValueRaw (I)V
+	public final fun writeLongValueRaw (J)V
+	public final fun writeNameRaw (Lokio/ByteString;)Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+	public final fun writeStringValueRaw (Ljava/lang/String;)V
+	public final fun writeULongValueRaw-VKZWuLQ (J)V
+}
+
+public final class com/ghost/serialization/writer/bytes/WriterSinkPair {
+	public fun <init> ()V
+	public final fun getByteWriter ()Lcom/ghost/serialization/writer/bytes/FlatByteArrayWriter;
+	public final fun getWriter ()Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;
+}
+
+public final class com/ghost/serialization/writer/strings/FlatCharArrayWriter {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun appendUtf8 ([BII)V
+	public final fun getArray ()[C
+	public final fun getSize ()I
+	public final fun reset ()V
+	public final fun toCharArray ()[C
+	public fun toString ()Ljava/lang/String;
+	public final fun write ([C)V
+	public final fun write ([CII)V
+	public final fun write2Chars (II)V
+	public final fun writeAscii (Lokio/ByteString;)V
+	public final fun writeAscii ([BI)V
+	public final fun writeChar (I)V
+	public final fun writeDotZero ()V
+	public final fun writeFalse ()V
+	public final fun writeNull ()V
+	public final fun writeQuotedAscii (Ljava/lang/String;I)V
+	public final fun writeString (Ljava/lang/String;)V
+	public final fun writeString (Ljava/lang/String;II)V
+	public final fun writeTrue ()V
+}
+
+public final class com/ghost/serialization/writer/strings/GhostJsonStringWriter {
+	public fun <init> (Lcom/ghost/serialization/writer/strings/FlatCharArrayWriter;)V
+	public final fun appendSeparator ()V
+	public final fun beginArray ()Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun beginObject ()Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun endArray ()Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun endObject ()Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun flush ()V
+	public final fun getBuffer ()Lcom/ghost/serialization/writer/strings/FlatCharArrayWriter;
+	public final fun getNeedsComma ()Z
+	public final fun name (Ljava/lang/String;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun name (Lokio/ByteString;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun nullValue ()Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun rawValue (Lcom/ghost/serialization/types/RawJson;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun rawValue ([B)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun rawValue ([BII)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun reset ()V
+	public final fun setNeedsComma (Z)V
+	public final fun value (C)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value (D)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value (F)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value (I)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value (J)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value (Ljava/lang/String;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value (Z)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun value-VKZWuLQ (J)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeBooleanValueRaw (Z)V
+	public final fun writeDoubleValueRaw (D)V
+	public final fun writeField (Ljava/lang/String;D)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Ljava/lang/String;F)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Ljava/lang/String;I)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Ljava/lang/String;J)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Ljava/lang/String;Ljava/lang/String;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Ljava/lang/String;Z)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Lokio/ByteString;D)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Lokio/ByteString;F)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Lokio/ByteString;I)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Lokio/ByteString;J)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Lokio/ByteString;Ljava/lang/String;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField (Lokio/ByteString;Z)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField-2TYgG_w (Ljava/lang/String;J)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeField-2TYgG_w (Lokio/ByteString;J)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeFloatValueRaw (F)V
+	public final fun writeIntValueRaw (I)V
+	public final fun writeLongValueRaw (J)V
+	public final fun writeNameRaw (Ljava/lang/String;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeNameRaw (Lokio/ByteString;)Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;
+	public final fun writeStringValueRaw (Ljava/lang/String;)V
+	public final fun writeULongValueRaw-VKZWuLQ (J)V
+}
+
+public final class com/ghost/serialization/writer/yaml/GhostYamlWriter {
+	public fun <init> (Lcom/ghost/serialization/writer/bytes/FlatByteArrayWriter;)V
+	public fun <init> (Lokio/BufferedSink;)V
+	public final fun beginArray ()Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun beginObject ()Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun endArray ()Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun endObject ()Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun flush ()V
+	public final fun getSink ()Lcom/ghost/serialization/writer/bytes/GhostGenericByteSink;
+	public final fun name (Ljava/lang/String;)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun name (Lokio/ByteString;)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun nullValue ()Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun release ()V
+	public final fun reset ()V
+	public final fun value (C)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value (D)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value (F)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value (I)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value (J)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value (Ljava/lang/String;)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value (Z)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun value-VKZWuLQ (J)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField (Lokio/ByteString;D)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField (Lokio/ByteString;F)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField (Lokio/ByteString;I)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField (Lokio/ByteString;J)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField (Lokio/ByteString;Ljava/lang/String;)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField (Lokio/ByteString;Z)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeField-2TYgG_w (Lokio/ByteString;J)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeNameRaw (Lokio/ByteString;)Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;
+	public final fun writeStringValueRaw (Ljava/lang/String;)V
+}
+
+public final class com/ghost/serialization/yaml/GhostYamlErrorMessages {
+	public static final field ERR_ANCHOR_FOLLOWED_BY_ALIAS_PREFIX Ljava/lang/String;
+	public static final field ERR_ANCHOR_FOLLOWED_BY_ALIAS_SUFFIX Ljava/lang/String;
+	public static final field ERR_ANCHOR_FOLLOWED_BY_SEQ_SUFFIX Ljava/lang/String;
+	public static final field ERR_ANCHOR_NOT_FOUND_PREFIX Ljava/lang/String;
+	public static final field ERR_ANCHOR_NOT_FOUND_SUFFIX Ljava/lang/String;
+	public static final field ERR_ANCHOR_TAG_PREFIX_NEEDS_KEY Ljava/lang/String;
+	public static final field ERR_BLOCK_INDENT_INDICATOR_DIGIT Ljava/lang/String;
+	public static final field ERR_BLOCK_INDENT_RANGE_1_9 Ljava/lang/String;
+	public static final field ERR_BLOCK_SEQUENCE_ON_KEY_LINE Ljava/lang/String;
+	public static final field ERR_COMMENT_AFTER_BLOCK_INDICATOR_WS Ljava/lang/String;
+	public static final field ERR_COMMENT_NEEDS_WHITESPACE Ljava/lang/String;
+	public static final field ERR_DIRECTIVES_NEED_DOC_END Ljava/lang/String;
+	public static final field ERR_DIRECTIVES_NEED_DOC_START Ljava/lang/String;
+	public static final field ERR_DOC_MARKER_IN_QUOTED_SCALAR_PREFIX Ljava/lang/String;
+	public static final field ERR_DOC_MARKER_IN_QUOTED_SCALAR_SUFFIX Ljava/lang/String;
+	public static final field ERR_DUPLICATE_YAML_DIRECTIVE Ljava/lang/String;
+	public static final field ERR_EOF_AFTER_TAG Ljava/lang/String;
+	public static final field ERR_EXPECTED_BOOLEAN_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_COLON_AFTER_FLOW_KEY_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_COLON_AFTER_KEY_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_COMMA_OR_CLOSE_FLOW_MAP Ljava/lang/String;
+	public static final field ERR_EXPECTED_COMMA_OR_CLOSE_FLOW_SEQ Ljava/lang/String;
+	public static final field ERR_EXPECTED_DOUBLE_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_FLOAT_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_INT_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_LIST_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_LONG_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_MAP_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_SINGLE_CHAR_LEN_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_STRING_PREFIX Ljava/lang/String;
+	public static final field ERR_EXPECTED_ULONG_PREFIX Ljava/lang/String;
+	public static final field ERR_IMPLICIT_KEY_MULTILINE Ljava/lang/String;
+	public static final field ERR_INCOMPLETE_U32_ESCAPE Ljava/lang/String;
+	public static final field ERR_INCOMPLETE_U_ESCAPE Ljava/lang/String;
+	public static final field ERR_INCOMPLETE_X_ESCAPE Ljava/lang/String;
+	public static final field ERR_INVALID_CHAR_AFTER_TAG Ljava/lang/String;
+	public static final field ERR_INVALID_HEX_IN_ESCAPE Ljava/lang/String;
+	public static final field ERR_INVALID_TEXT_AFTER_BLOCK_INDICATOR Ljava/lang/String;
+	public static final field ERR_LEADING_EMPTY_LINE_OVERINDENTED Ljava/lang/String;
+	public static final field ERR_LONE_DASH_IN_FLOW Ljava/lang/String;
+	public static final field ERR_MALFORMED_YAML_VERSION_PREFIX Ljava/lang/String;
+	public static final field ERR_MAX_DEPTH_EXCEEDED Ljava/lang/String;
+	public static final field ERR_MAX_NESTING_DEPTH_PREFIX Ljava/lang/String;
+	public static final field ERR_MAX_NESTING_DEPTH_SUFFIX Ljava/lang/String;
+	public static final field ERR_NAME_OUTSIDE_OBJECT Ljava/lang/String;
+	public static final field ERR_NOT_YAML_SERIALIZER_PREFIX Ljava/lang/String;
+	public static final field ERR_NOT_YAML_SERIALIZER_SUFFIX Ljava/lang/String;
+	public static final field ERR_PARSER_NO_PROGRESS Ljava/lang/String;
+	public static final field ERR_PLAIN_CONTINUATION_MAPPING_KEY Ljava/lang/String;
+	public static final field ERR_PLAIN_SCALAR_PERCENT Ljava/lang/String;
+	public static final field ERR_SERIALIZER_NOT_FOUND_PREFIX Ljava/lang/String;
+	public static final field ERR_TAB_IN_BLOCK_MAPPING_INDENT Ljava/lang/String;
+	public static final field ERR_TAB_IN_BLOCK_SEQUENCE_INDENT Ljava/lang/String;
+	public static final field ERR_TAG_HANDLE_UNDEFINED_PREFIX Ljava/lang/String;
+	public static final field ERR_TAG_HANDLE_UNDEFINED_SUFFIX Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_AFTER_DOCUMENT_VALUE Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_AFTER_DOC_END Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_AFTER_YAML_DIRECTIVE Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_COMMA_FLOW_MAPPING Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_COMMA_FLOW_SEQUENCE Ljava/lang/String;
+	public static final field ERR_UNEXPECTED_INLINE_NESTED_MAPPING_COLON Ljava/lang/String;
+	public static final field ERR_UNKNOWN_ESCAPE_PREFIX Ljava/lang/String;
+	public static final field ERR_UNTERMINATED_DOUBLE_QUOTED Ljava/lang/String;
+	public static final field ERR_UNTERMINATED_SINGLE_QUOTED Ljava/lang/String;
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/GhostYamlErrorMessages;
+	public static final field STR_UNKNOWN_TYPE Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/yaml/GhostYamlPools_jvmAndroidKt {
+	public static final fun ghostYamlInternalUseFlatReader ([BLkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public static final fun ghostYamlInternalUseFlatWriter (Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;
+}
+
+public final class com/ghost/serialization/yaml/GhostYamlScanConstants {
+	public static final field ASCII_TO_LOWER_MASK I
+	public static final field BINARY_SHIFT I
+	public static final field BUFFER_SCALE_FACTOR I
+	public static final field CODE_BEL I
+	public static final field CODE_BS I
+	public static final field CODE_CR I
+	public static final field CODE_ESC I
+	public static final field CODE_FF I
+	public static final field CODE_LINE_SEP I
+	public static final field CODE_NBSP I
+	public static final field CODE_NEXT_LINE I
+	public static final field CODE_PARA_SEP I
+	public static final field CODE_REPLACEMENT_CHAR I
+	public static final field CODE_TAB I
+	public static final field CODE_VTAB I
+	public static final field CODE_ZERO I
+	public static final field DECIMAL_RADIX I
+	public static final field DEFAULT_MAP_CAPACITY I
+	public static final field DIGIT_LOWER_BOUND B
+	public static final field DIGIT_UPPER_BOUND B
+	public static final field HEX_ESCAPE_U32_LEN I
+	public static final field HEX_ESCAPE_U_LEN I
+	public static final field HEX_ESCAPE_X_LEN I
+	public static final field HEX_RADIX_10 I
+	public static final field HEX_SHIFT I
+	public static final field HEX_SHIFT_4 I
+	public static final field HIGH_SURROGATE_END I
+	public static final field HIGH_SURROGATE_START I
+	public static final field INDENT_UNSET I
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/GhostYamlScanConstants;
+	public static final field LOW_SURROGATE_END I
+	public static final field LOW_SURROGATE_START I
+	public static final field MAX_DEPTH I
+	public static final field OCTAL_SHIFT I
+	public static final field SCRATCH_BUFFER_SIZE I
+	public static final field SEQUENCE_ENTRY_INDENT I
+	public static final field SHIFT_12 I
+	public static final field SHIFT_18_BITS I
+	public static final field SHIFT_6_BITS I
+	public static final field SUPPLEMENTARY_PLANE_START I
+	public static final field SURROGATE_PAYLOAD_BITS I
+	public static final field UTF8_1BYTE_MAX I
+	public static final field UTF8_2BYTE_MAX I
+	public static final field UTF8_2BYTE_PREFIX I
+	public static final field UTF8_3BYTE_MAX I
+	public static final field UTF8_3BYTE_PREFIX I
+	public static final field UTF8_4BYTE_PREFIX I
+	public static final field UTF8_CONT_MASK I
+	public static final field UTF8_CONT_PREFIX I
+	public static final field U_ESCAPE_PREFIX_LEN I
+}
+
+public final class com/ghost/serialization/yaml/GhostYamlTokens {
+	public static final field AMPERSAND_BYTE B
+	public static final field ASTERISK_BYTE B
+	public static final field BACKSLASH_BYTE B
+	public static final field BACKSLASH_INT I
+	public static final field CHAR_BS_INT I
+	public static final field CHAR_B_BYTE B
+	public static final field CHAR_B_INT I
+	public static final field CHAR_CR_INT I
+	public static final field CHAR_FF_INT I
+	public static final field CHAR_F_INT I
+	public static final field CHAR_I_BYTE B
+	public static final field CHAR_M_BYTE B
+	public static final field CHAR_N_INT I
+	public static final field CHAR_O_BYTE B
+	public static final field CHAR_P_BYTE B
+	public static final field CHAR_Q_BYTE B
+	public static final field CHAR_R_INT I
+	public static final field CHAR_TAB_INT I
+	public static final field CHAR_T_INT I
+	public static final field CHAR_U_INT I
+	public static final field COLON_BYTE B
+	public static final field COLON_INT I
+	public static final field COMMA_BYTE B
+	public static final field CR_BYTE B
+	public static final field DASH_BYTE B
+	public static final field DASH_INT I
+	public static final field DOC_MARKER_LEN I
+	public static final field DOT_BYTE B
+	public static final field DOUBLE_QUOTE_BYTE B
+	public static final field DOUBLE_QUOTE_INT I
+	public static final field ESCAPE_SLASH_BYTE B
+	public static final field EXCLAMATION_BYTE B
+	public static final field GT_BYTE B
+	public static final field HASH_BYTE B
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/GhostYamlTokens;
+	public static final field LEFT_BRACE_BYTE B
+	public static final field LEFT_BRACE_INT I
+	public static final field LEFT_BRACKET_BYTE B
+	public static final field LEFT_BRACKET_INT I
+	public static final field LOWERCASE_A_BYTE B
+	public static final field LOWERCASE_B_BYTE B
+	public static final field LOWERCASE_E_BYTE B
+	public static final field LOWERCASE_F_BYTE B
+	public static final field LOWERCASE_L_BYTE B
+	public static final field LOWERCASE_N_BYTE B
+	public static final field LOWERCASE_O_BYTE B
+	public static final field LOWERCASE_R_BYTE B
+	public static final field LOWERCASE_S_BYTE B
+	public static final field LOWERCASE_T_BYTE B
+	public static final field LOWERCASE_U_BYTE B
+	public static final field LOWERCASE_V_BYTE B
+	public static final field LOWERCASE_X_BYTE B
+	public static final field LT_BYTE B
+	public static final field NEWLINE_BYTE B
+	public static final field NEWLINE_INT I
+	public static final field NINE_BYTE B
+	public static final field ONE_BYTE B
+	public static final field PERCENT_BYTE B
+	public static final field PIPE_BYTE B
+	public static final field PLUS_BYTE B
+	public static final field QUESTION_BYTE B
+	public static final field RIGHT_BRACE_BYTE B
+	public static final field RIGHT_BRACE_INT I
+	public static final field RIGHT_BRACKET_BYTE B
+	public static final field RIGHT_BRACKET_INT I
+	public static final field SEVEN_BYTE B
+	public static final field SINGLE_QUOTE_BYTE B
+	public static final field SPACE_BYTE B
+	public static final field SPACE_INT I
+	public static final field STR_DOC_END Ljava/lang/String;
+	public static final field STR_DOC_START Ljava/lang/String;
+	public static final field STR_DOT_INF Ljava/lang/String;
+	public static final field STR_DOT_NAN Ljava/lang/String;
+	public static final field STR_EXCLAMATION Ljava/lang/String;
+	public static final field STR_FALSE Ljava/lang/String;
+	public static final field STR_MERGE_KEY Ljava/lang/String;
+	public static final field STR_MINUS_DOT_INF Ljava/lang/String;
+	public static final field STR_NULL Ljava/lang/String;
+	public static final field STR_PLUS_DOT_INF Ljava/lang/String;
+	public static final field STR_TAG_DIRECTIVE Ljava/lang/String;
+	public static final field STR_TAG_KEY Ljava/lang/String;
+	public static final field STR_TRUE Ljava/lang/String;
+	public static final field STR_YAML_DIRECTIVE Ljava/lang/String;
+	public static final field TAB_BYTE B
+	public static final field TILDE_BYTE B
+	public static final field TILDE_INT I
+	public static final field UNDERSCORE_BYTE B
+	public static final field UPPERCASE_A_BYTE B
+	public static final field UPPERCASE_B_BYTE B
+	public static final field UPPERCASE_E_BYTE B
+	public static final field UPPERCASE_F_BYTE B
+	public static final field UPPERCASE_L_BYTE B
+	public static final field UPPERCASE_N_BYTE B
+	public static final field UPPERCASE_O_BYTE B
+	public static final field UPPERCASE_P_BYTE B
+	public static final field UPPERCASE_U_BYTE B
+	public static final field UPPERCASE_X_BYTE B
+	public static final field ZERO_BYTE B
+	public static final field ZERO_INT I
+}
+
+public final class com/ghost/serialization/yaml/GhostYamlWriterConstants {
+	public static final field ASCII_LIMIT I
+	public static final field HEADER_COLON_OFFSET_SUB I
+	public static final field HEADER_MIN_SIZE I
+	public static final field HEADER_QUOTE_END_OFFSET_SUB I
+	public static final field HEADER_QUOTE_START_OFFSET I
+	public static final field HEX_MASK I
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/GhostYamlWriterConstants;
+	public static final field PLAIN_ASCII_LIMIT I
+	public static final field SHIFT_12 I
+	public static final field SHIFT_4 I
+	public static final field SHIFT_8 I
+	public static final field SPACES_PER_LEVEL I
+	public static final field STR_HEX_CHARS Ljava/lang/String;
+	public static final field STR_MIN_LONG_ABS Ljava/lang/String;
+	public static final field SUBSTRING_START_OFFSET I
+	public static final field TYPE_ARRAY I
+	public static final field TYPE_OBJECT I
+	public final fun getHEX_CHARS_ARR ()[B
+}
+
+public abstract interface class com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public abstract fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public abstract fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+}
+
+public final class com/ghost/serialization/yaml/exception/GhostYamlException : java/lang/RuntimeException {
+	public static final field Companion Lcom/ghost/serialization/yaml/exception/GhostYamlException$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getColumn ()I
+	public final fun getHint ()Ljava/lang/String;
+	public final fun getLine ()I
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getPosition ()I
+}
+
+public final class com/ghost/serialization/yaml/exception/GhostYamlException$Companion {
+}
+
+public final class com/ghost/serialization/yaml/exception/GhostYamlHintMessages {
+	public static final field HINT_ANCHOR_NOT_FOUND Ljava/lang/String;
+	public static final field HINT_COERCE_BOOLEANS Ljava/lang/String;
+	public static final field HINT_EXPECTED_LIST Ljava/lang/String;
+	public static final field HINT_EXPECTED_MAP Ljava/lang/String;
+	public static final field HINT_EXPECTED_SCALAR Ljava/lang/String;
+	public static final field HINT_MAX_NESTING_DEPTH Ljava/lang/String;
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/exception/GhostYamlHintMessages;
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlBooleanArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlBooleanArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[Z
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[Z)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlCharArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlCharArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[C
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[C)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlDoubleArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlDoubleArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[D
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[D)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlFloatArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlFloatArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[F
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[F)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlIntArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlIntArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[I
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[I)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlListSerializer : com/ghost/serialization/contract/AbstractGhostSerializer, com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/List;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/List;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/util/List;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/List;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/List;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/util/List;)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlLongArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlLongArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[J
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[J)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlMapSerializer : com/ghost/serialization/contract/AbstractGhostSerializer, com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/Map;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/Map;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/util/Map;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/Map;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/Map;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/util/Map;)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlSetSerializer : com/ghost/serialization/contract/AbstractGhostSerializer, com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/streaming/GhostJsonReader;)Ljava/util/Set;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/strings/GhostJsonStringReader;)Ljava/util/Set;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/util/Set;
+	public fun getTypeName ()Ljava/lang/String;
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/bytes/GhostJsonWriter;Ljava/util/Set;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/strings/GhostJsonStringWriter;Ljava/util/Set;)V
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/util/Set;)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/GhostYamlShortArraySerializer : com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public static final field INSTANCE Lcom/ghost/serialization/yaml/serializer/GhostYamlShortArraySerializer;
+	public synthetic fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)[S
+	public synthetic fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;[S)V
+}
+
+public final class com/ghost/serialization/yaml/serializer/NullableYamlSerializer : com/ghost/serialization/serializers/NullableSerializer, com/ghost/serialization/yaml/contract/GhostYamlSerializer {
+	public fun <init> (Lcom/ghost/serialization/contract/GhostSerializer;)V
+	public fun deserialize (Lcom/ghost/serialization/parser/yaml/GhostYamlFlatReader;)Ljava/lang/Object;
+	public fun serialize (Lcom/ghost/serialization/writer/yaml/GhostYamlWriter;Ljava/lang/Object;)V
+}
+

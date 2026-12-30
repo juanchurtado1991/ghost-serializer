@@ -1,0 +1,129 @@
+public abstract interface annotation class com/ghost/serialization/ExperimentalGhostRawJsonApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/InternalGhostApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostCoerce : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostDecoder : java/lang/annotation/Annotation {
+	public abstract fun functionName ()Ljava/lang/String;
+	public abstract fun provider ()Ljava/lang/Class;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostDescription : java/lang/annotation/Annotation {
+	public abstract fun text ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostEncoder : java/lang/annotation/Annotation {
+	public abstract fun functionName ()Ljava/lang/String;
+	public abstract fun provider ()Ljava/lang/Class;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostEnvelopeFallback : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostEnvelopePayload : java/lang/annotation/Annotation {
+	public abstract fun target ()Ljava/lang/Class;
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostFallback : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostFlatten : java/lang/annotation/Annotation {
+	public abstract fun path ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostIgnore : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostJsonEnvelope : java/lang/annotation/Annotation {
+	public abstract fun dataField ()Ljava/lang/String;
+	public abstract fun discriminator ()Ljava/lang/String;
+	public abstract fun timeField ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostJsonSchema : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostName : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostProtoSerialization : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostResilient : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostSerialization : java/lang/annotation/Annotation {
+	public abstract fun discriminator ()Ljava/lang/String;
+	public abstract fun inferred ()Z
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun textChannel ()Z
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostSignature : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostStrict : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostWrap : java/lang/annotation/Annotation {
+	public abstract fun path ()Ljava/lang/String;
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostWrappedKeys : java/lang/annotation/Annotation {
+	public abstract fun keys ()[Ljava/lang/String;
+	public abstract fun omitIfAbsent ()[Ljava/lang/String;
+	public abstract fun omitIfEmpty ()Z
+}
+
+public abstract interface annotation class com/ghost/serialization/annotations/GhostYamlSerialization : java/lang/annotation/Annotation {
+}
+
+public final class com/ghost/serialization/types/RawJson {
+	public static final field Companion Lcom/ghost/serialization/types/RawJson$Companion;
+	public final fun asBooleanOrNull ()Ljava/lang/Boolean;
+	public final fun asDisplayString ()Ljava/lang/String;
+	public final fun asDoubleOrNull ()Ljava/lang/Double;
+	public final fun asIntOrNull ()Ljava/lang/Integer;
+	public final fun asLongOrNull ()Ljava/lang/Long;
+	public final fun asStringOrNull ()Ljava/lang/String;
+	public final fun contentEquals (Lcom/ghost/serialization/types/RawJson;)Z
+	public final fun contentHashCode ()I
+	public final fun decodeToString ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()[B
+	public final fun getEndExclusive ()I
+	public final fun getStorage ()[B
+	public final fun getStorageLength ()I
+	public final fun getStorageOffset ()I
+	public fun hashCode ()I
+	public final fun isJsonNull ()Z
+	public final fun kind ()Lcom/ghost/serialization/types/RawJsonKind;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ghost/serialization/types/RawJson$Companion {
+	public final fun fromBufferSlice ([BII)Lcom/ghost/serialization/types/RawJson;
+	public final fun fromString (Ljava/lang/String;)Lcom/ghost/serialization/types/RawJson;
+	public final fun fromUtf8Bytes ([B)Lcom/ghost/serialization/types/RawJson;
+}
+
+public final class com/ghost/serialization/types/RawJsonKind : java/lang/Enum {
+	public static final field ARRAY Lcom/ghost/serialization/types/RawJsonKind;
+	public static final field BOOLEAN Lcom/ghost/serialization/types/RawJsonKind;
+	public static final field INVALID Lcom/ghost/serialization/types/RawJsonKind;
+	public static final field NULL Lcom/ghost/serialization/types/RawJsonKind;
+	public static final field NUMBER Lcom/ghost/serialization/types/RawJsonKind;
+	public static final field OBJECT Lcom/ghost/serialization/types/RawJsonKind;
+	public static final field STRING Lcom/ghost/serialization/types/RawJsonKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ghost/serialization/types/RawJsonKind;
+	public static fun values ()[Lcom/ghost/serialization/types/RawJsonKind;
+}
+

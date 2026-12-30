@@ -2,6 +2,7 @@
 
 package com.ghost.serialization.writer.bytes
 
+import com.ghost.serialization.ExperimentalGhostRawJsonApi
 import com.ghost.serialization.InternalGhostApi
 import com.ghost.serialization.acquireScratchBuffer
 import com.ghost.serialization.exception.GhostJsonException
@@ -17,6 +18,7 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.WRITER_SCRATCH_SIZE
 import com.ghost.serialization.releaseScratchBuffer
 import com.ghost.serialization.types.RawJson
+import com.ghost.serialization.types.RawJsonKey
 import com.ghost.serialization.writer.common.GhostJsonEscapeHelpers
 import okio.BufferedSink
 import okio.ByteString
@@ -246,6 +248,23 @@ class GhostJsonWriter private constructor(
     fun name(key: ByteString): GhostJsonWriter {
         appendSeparator()
         emit(key)
+        needsComma = false
+        return this
+    }
+
+    /** Writes a key captured from another document with the bytes it had there, escapes included. */
+    @ExperimentalGhostRawJsonApi
+    fun name(
+        key: RawJsonKey
+    ): GhostJsonWriter {
+        appendSeparator()
+        emitByte(byteAsInt = QUOTE_INT)
+        emit(
+            bytes = key.storage,
+            offset = key.storageOffset,
+            length = key.storageLength
+        )
+        emit(byteString = COLON_QUOTE_BS)
         needsComma = false
         return this
     }

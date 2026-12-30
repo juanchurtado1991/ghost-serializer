@@ -80,6 +80,7 @@ private fun runProtoSuite(): Boolean = GhostProtoBenchmark.run()
 
 private fun runRawJsonSuite(): Boolean {
     RawJsonCaptureBenchmark.run()
+    RawJsonTransformBenchmark.run()
     return true
 }
 

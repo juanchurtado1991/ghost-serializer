@@ -150,14 +150,13 @@ object RawJsonCaptureBenchmark {
 
     private fun buildEnvelopeJson(depth: Int, width: Int): String {
         fun nested(level: Int): String {
-            if (level == 0) return "\"leaf\":true"
+            if (level == 0) return "{\"leaf\":true}"
             val inner = buildString {
                 append('{')
                 repeat(width) { index ->
                     if (index > 0) append(',')
-                    append("\"k$level$index\":{")
+                    append("\"k$level$index\":")
                     append(nested(level = level - 1))
-                    append('}')
                 }
                 append('}')
             }
