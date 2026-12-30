@@ -11,6 +11,7 @@ import com.ghost.serialization.yaml.exception.hintForYamlError
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -181,7 +182,7 @@ class GhostYamlPathErrorTest {
             expected = "$",
             actual = ex.path
         )
-        assertTrue(actual = ex.message.contains("position="))
+        assertFalse(actual = ex.message.contains("[path"))
         assertNotNull(actual = ex.hint)
         assertTrue(actual = ex.hint!!.contains("anchor") || ex.hint!!.contains("&"))
     }

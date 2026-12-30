@@ -97,7 +97,7 @@ private inline fun <T> GhostYamlFlatReader.readAllDocumentsImpl(readOneDocument:
 
 /** Thrown by both [readAllDocuments] overloads when a document consumed no input. */
 private fun GhostYamlFlatReader.noProgressError(): Nothing {
-    yamlError(message = "${EM.ERR_PARSER_NO_PROGRESS_PREFIX}$position${EM.ERR_PARSER_NO_PROGRESS_SUFFIX}")
+    yamlError(message = EM.ERR_PARSER_NO_PROGRESS)
 }
 
 /**

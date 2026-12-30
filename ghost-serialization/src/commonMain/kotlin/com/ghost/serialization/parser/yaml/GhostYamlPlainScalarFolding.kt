@@ -83,10 +83,22 @@ internal fun GhostYamlFlatReader.readPlainScalarOrMapping(
         }
         if (folded != null) {
             val foldedBytes = folded.encodeToByteArray()
-            return interpretScalar(data = foldedBytes, start = 0, end = foldedBytes.size, expectedTag = expectedTag)
+            return interpretScalar(
+                data = foldedBytes,
+                start = 0,
+                end = foldedBytes.size,
+                expectedTag = expectedTag,
+                errorPosition = startPosition
+            )
         }
     }
-    return interpretScalar(data = localRawData, start = startPosition, end = endPosition, expectedTag = expectedTag)
+    return interpretScalar(
+        data = localRawData,
+        start = startPosition,
+        end = endPosition,
+        expectedTag = expectedTag,
+        errorPosition = startPosition
+    )
 }
 
 internal fun GhostYamlFlatReader.readPlainScalar(
