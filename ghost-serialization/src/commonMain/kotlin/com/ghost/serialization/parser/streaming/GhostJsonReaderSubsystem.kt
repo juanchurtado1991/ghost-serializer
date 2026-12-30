@@ -410,18 +410,7 @@ private fun GhostJsonReader.internalSelect(
             } else {
                 // The stream's limit is unknown (Int.MAX_VALUE), so the bounds check above
                 // cannot rule out a candidate longer than the remaining document.
-                if (source.byteOrEof(index = keyEnd) != TOK.QUOTE_INT) {
-                    false
-                } else {
-                    var matchedOffset = 0
-                    while (matchedOffset < candidateLength &&
-                        getByte(start + matchedOffset) ==
-                        (candidate[matchedOffset].toInt() and TOK.BYTE_MASK)
-                    ) {
-                        matchedOffset++
-                    }
-                    matchedOffset == candidateLength
-                }
+                streamingSource?.isQuotedKeyAt(start = start, key = candidate) == true
             }
             if (matched) {
                 predictedFieldIndex = predicted + 1

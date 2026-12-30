@@ -71,6 +71,9 @@ class GhostJsonReader(
     @PublishedApi
     internal val isStreaming: Boolean = source is StreamingGhostSource
 
+    internal var streamingSource: StreamingGhostSource? = source as? StreamingGhostSource
+        private set
+
     @PublishedApi
     internal var position: Int = 0
 
@@ -296,7 +299,7 @@ class GhostJsonReader(
      */
     @PublishedApi
     internal fun releaseStreamingPrefix() {
-        val streaming = source as? StreamingGhostSource ?: return
+        val streaming = streamingSource ?: return
         val pos = position
         if (pos == Int.MAX_VALUE || pos <= 0) return
         streaming.releaseBefore(absoluteIndex = pos)
@@ -518,6 +521,7 @@ class GhostJsonReader(
 
     fun reset(newSource: GhostSource, newLimit: Int = newSource.size) {
         this.source = newSource
+        this.streamingSource = newSource as? StreamingGhostSource
         this.rawData = newSource.rawSourceData
         this.position = 0
         this.limit = newLimit
