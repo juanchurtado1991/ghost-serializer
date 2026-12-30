@@ -36,6 +36,20 @@ class GhostFlatWriterEscapeParityTest {
         }
     }
 
+    @Test
+    fun reusedWriterKeepsNothingFromTheChunksOfEarlierStrings() {
+        val longText = "日\"".repeat(400)
+        val shortText = "é\n"
+        val flat = FlatByteArrayWriter(initialCapacity = 2)
+        val writer = GhostJsonWriter(flatBuffer = flat)
+        writer.writeStringValueRaw(value = longText)
+        writer.writeStringValueRaw(value = shortText)
+        assertEquals(
+            expected = "\"" + "日\\\"".repeat(400) + "\"\"é\\n\"",
+            actual = flat.toByteArray().decodeToString()
+        )
+    }
+
     private fun assertSameOutput(text: String) {
         val sink = Buffer()
         GhostJsonWriter(sink = sink).apply {
