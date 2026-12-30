@@ -464,6 +464,36 @@ val product = record.metadata?.decodeAs<Product>()
 | `asDisplayString()` | **0–1** | UI/scalar display; objects return full JSON text |
 | `decodeAs<T>()` | **0** copy on slice | Uses `GhostJsonFlatReader.resetSlice` (ghost-serialization) |
 
+### Validate, walk and rebuild (experimental)
+
+A service that checks a body, reorders parts of it and sends it back does not need a tree. These functions work on the bytes; they need `@OptIn(ExperimentalGhostRawJsonApi::class)` and may change in any release.
+
+```kotlin
+@OptIn(ExperimentalGhostRawJsonApi::class)
+class NewestFirst : AbstractRawJsonTransformer() {
+    override fun transformElements(elements: List<RawJson>): List<RawJson> = elements.reversed()
+}
+
+@OptIn(ExperimentalGhostRawJsonApi::class)
+fun newestFirst(body: ByteArray): ByteArray? {
+    val document = RawJson.parseUtf8OrNull(body) ?: return null // malformed: answer 400
+    return document.transform(NewestFirst()).bytes
+}
+```
+
+| API | What it does |
+|:---|:---|
+| `RawJson.parseUtf8(bytes)` | Accepts exactly one JSON value, with optional whitespace around it, and returns a slice of `bytes`. Throws `GhostJsonException` otherwise |
+| `RawJson.parseUtf8OrNull(bytes)` | The same check, returning `null` without creating an exception |
+| `forEachElement { }` / `forEachMember { key, value -> }` | Visits children in order as slices. `IllegalArgumentException` if the value is not an array / object |
+| `transform(transformer)` | Returns the rebuilt document as a new `RawJson` |
+| `transformTo(sink, transformer)` | Writes the same bytes to an Okio `BufferedSink`, without flushing or closing it |
+| `GhostJsonWriter.name(key: RawJsonKey)` | Writes a key with the bytes it had in its source document |
+
+A `RawJsonTransformer` can reorder, drop or replace the elements of an array and the members of an object. Containers it opens are written without whitespace. Scalars, keys, and containers for which `shouldDescend` returns `false` are copied as they are, so `1.0`, `1e400` and `"\u0061"` keep their form. Return `false` where nothing needs to change: every level that is opened is scanned again, so the cost grows with depth.
+
+The slices share the input array, so do not change or reuse it while they are in use. Unlike `captureRawJson()`, these functions reject unescaped control characters inside strings; neither checks that the text is valid UTF-8.
+
 See also: **[Type System — Opaque JSON & alternatives](type-system.md#1-supported-out-of-the-box)** and **[Not supported](type-system.md#3-not-supported)**.
 
 ---

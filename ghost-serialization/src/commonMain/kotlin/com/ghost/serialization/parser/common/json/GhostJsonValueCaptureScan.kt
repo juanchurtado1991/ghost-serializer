@@ -27,11 +27,15 @@ private const val LEVEL_WORD_SHIFT = 6
  * syntax only: surrogate pairing is applied when the captured value is decoded. String scans
  * start after the opening quote and return the index after the closing one.
  *
+ * [rejectsControlCharacters] also refuses unescaped control characters inside strings, which RFC 8259
+ * forbids. `RawJson` capture has always let them through, so it leaves the check off.
+ *
  * [onError] receives the message and the position of the offending unit.
  */
 internal inline fun captureJsonValueScan(
     startPosition: Int,
     limit: Int,
+    rejectsControlCharacters: Boolean = false,
     getUnit: (Int) -> Int,
     onError: (message: String, position: Int) -> Nothing,
 ): Int {
@@ -84,6 +88,7 @@ internal inline fun captureJsonValueScan(
                     position = scanCaptureObjectKey(
                         position = position,
                         limit = limit,
+                        rejectsControlCharacters = rejectsControlCharacters,
                         getUnit = getUnit,
                         onError = onError
                     )
@@ -94,6 +99,7 @@ internal inline fun captureJsonValueScan(
                 position = position,
                 unit = unit,
                 limit = limit,
+                rejectsControlCharacters = rejectsControlCharacters,
                 getUnit = getUnit,
                 onError = onError
             )
@@ -128,6 +134,7 @@ internal inline fun captureJsonValueScan(
                             getUnit = getUnit
                         ),
                         limit = limit,
+                        rejectsControlCharacters = rejectsControlCharacters,
                         getUnit = getUnit,
                         onError = onError
                     )
@@ -194,7 +201,7 @@ private inline fun matchCaptureLiteral(
     return position + literal.length
 }
 
-private inline fun requireCaptureUnit(
+internal inline fun requireCaptureUnit(
     position: Int,
     limit: Int,
     getUnit: (Int) -> Int,
@@ -271,6 +278,54 @@ private inline fun scanCaptureEscape(
     }
 }
 
+internal inline fun scanCaptureKeySeparator(
+    position: Int,
+    limit: Int,
+    getUnit: (Int) -> Int,
+    onError: (message: String, position: Int) -> Nothing,
+): Int {
+    val separatorPosition = skipCaptureWhitespace(
+        position = position,
+        limit = limit,
+        getUnit = getUnit
+    )
+    val separator = requireCaptureUnit(
+        position = separatorPosition,
+        limit = limit,
+        getUnit = getUnit,
+        onError = onError
+    )
+    if (separator != TOK.COLON_INT) {
+        onError(EM.ERR_EXPECTED_COLON, separatorPosition)
+    }
+    return separatorPosition + 1
+}
+
+internal inline fun scanCaptureKeyString(
+    position: Int,
+    limit: Int,
+    rejectsControlCharacters: Boolean,
+    getUnit: (Int) -> Int,
+    onError: (message: String, position: Int) -> Nothing,
+): Int {
+    val unit = requireCaptureUnit(
+        position = position,
+        limit = limit,
+        getUnit = getUnit,
+        onError = onError
+    )
+    if (unit != TOK.QUOTE_INT) {
+        onError(EM.ERR_EXPECTED_KEY + unit.toChar(), position)
+    }
+    return scanCaptureString(
+        position = position + 1,
+        limit = limit,
+        rejectsControlCharacters = rejectsControlCharacters,
+        getUnit = getUnit,
+        onError = onError
+    )
+}
+
 private inline fun scanCaptureNumber(
     position: Int,
     unit: Int,
@@ -335,50 +390,34 @@ private inline fun scanCaptureNumber(
 private inline fun scanCaptureObjectKey(
     position: Int,
     limit: Int,
+    rejectsControlCharacters: Boolean,
     getUnit: (Int) -> Int,
     onError: (message: String, position: Int) -> Nothing,
-): Int {
-    val unit = requireCaptureUnit(
+): Int = scanCaptureKeySeparator(
+    position = scanCaptureKeyString(
         position = position,
         limit = limit,
+        rejectsControlCharacters = rejectsControlCharacters,
         getUnit = getUnit,
         onError = onError
-    )
-    if (unit != TOK.QUOTE_INT) {
-        onError(EM.ERR_EXPECTED_KEY + unit.toChar(), position)
-    }
-    val afterKey = skipCaptureWhitespace(
-        position = scanCaptureString(
-            position = position + 1,
-            limit = limit,
-            getUnit = getUnit,
-            onError = onError
-        ),
-        limit = limit,
-        getUnit = getUnit
-    )
-    val separator = requireCaptureUnit(
-        position = afterKey,
-        limit = limit,
-        getUnit = getUnit,
-        onError = onError
-    )
-    if (separator != TOK.COLON_INT) {
-        onError(EM.ERR_EXPECTED_COLON, afterKey)
-    }
-    return afterKey + 1
-}
+    ),
+    limit = limit,
+    getUnit = getUnit,
+    onError = onError
+)
 
 private inline fun scanCaptureScalar(
     position: Int,
     unit: Int,
     limit: Int,
+    rejectsControlCharacters: Boolean,
     getUnit: (Int) -> Int,
     onError: (message: String, position: Int) -> Nothing,
 ): Int = when (unit) {
     TOK.QUOTE_INT -> scanCaptureString(
         position = position + 1,
         limit = limit,
+        rejectsControlCharacters = rejectsControlCharacters,
         getUnit = getUnit,
         onError = onError
     )
@@ -419,6 +458,7 @@ private inline fun scanCaptureScalar(
 private inline fun scanCaptureString(
     position: Int,
     limit: Int,
+    rejectsControlCharacters: Boolean,
     getUnit: (Int) -> Int,
     onError: (message: String, position: Int) -> Nothing,
 ): Int {
@@ -439,7 +479,12 @@ private inline fun scanCaptureString(
                 onError = onError
             )
 
-            else -> current + 1
+            else -> {
+                if (rejectsControlCharacters && unit < TOK.SPACE_INT) {
+                    onError(EM.UNESCAPED_CONTROL_CHAR_ERROR, current)
+                }
+                current + 1
+            }
         }
     }
 }
@@ -454,7 +499,7 @@ private inline fun setCaptureLevelKind(
     levels[word] = if (isObject) levels[word] or bit else levels[word] and bit.inv()
 }
 
-private inline fun skipCaptureWhitespace(
+internal inline fun skipCaptureWhitespace(
     position: Int,
     limit: Int,
     getUnit: (Int) -> Int,
