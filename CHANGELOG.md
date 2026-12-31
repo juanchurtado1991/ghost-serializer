@@ -12,6 +12,9 @@
 - **A subclass declared before its sealed parent keeps its own serializer.** The parent took its place in the generated registry, so `Ghost.deserialize<Car>` could return another subclass of `Vehicle` (`ClassCastException`), or refuse JSON without the discriminator and any YAML, depending on the order of the declarations.
 - **A subclass that names its sealed parent through a `typealias` writes its discriminator.** It was left out, so Ghost could not read that JSON back as the parent.
 
+### Performance
+- **`Ghost.deserializeStreaming` matches field names eight bytes at a time.** The expected name was compared byte by byte through the streaming window. `benchmarkTwitter`: Decode (Streaming) 1,191 → 1,064 µs (−11%), same allocation.
+
 ## [1.3.6] - 2026-12-29
 
 Fixes for wrong data in `RawJson` and in serializers that call Ghost themselves, several quadratic-time cases made linear, and less memory for text, `Double` values and Spring MVC bodies. Update the Gradle plugin and the runtime together and compile the models again.
