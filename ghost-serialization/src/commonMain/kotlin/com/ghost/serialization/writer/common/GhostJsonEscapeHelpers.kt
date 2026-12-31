@@ -2,9 +2,6 @@
 
 package com.ghost.serialization.writer.common
 
-import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.BITMASK_INDEX_MASK
-import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.BITMASK_SHIFT
-import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.BITMASK_UNIT
 import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.SHIFT_12
 import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.SHIFT_4
 import com.ghost.serialization.parser.common.constants.GhostJsonScanConstants.SHIFT_8
@@ -18,9 +15,10 @@ import com.ghost.serialization.parser.common.constants.GhostJsonTokens.HEX_CHARS
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.HEX_CHARS_CHARS
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.HEX_MASK
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.QUOTE_BYTE
+import com.ghost.serialization.parser.common.constants.GhostJsonTokens.QUOTE_INT
+import com.ghost.serialization.parser.common.constants.GhostJsonTokens.SPACE_INT
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.UNICODE_ESCAPE_LENGTH
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens.UNICODE_PREFIX_U
-import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.ESCAPE_MASKS
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.ESCAPE_REPLACEMENTS
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.UTF8_REPLACEMENT_CHAR
 
@@ -34,21 +32,19 @@ internal object GhostJsonEscapeHelpers {
 
     /**
      * True when [code] is a plain ASCII character that can be emitted unescaped
-     * (not a control char, `"`, `\`, or non-ASCII). Single source of truth for the
-     * bitmask check duplicated across both byte JSON writers and this file.
+     * (not a control char, `"`, `\`, or non-ASCII). Single source of truth for the byte JSON
+     * writers; compared directly, which needs no table read.
      */
     inline fun isPlainAsciiSafe(code: Int): Boolean =
-        code < ASCII_LIMIT &&
-                (ESCAPE_MASKS[code shr BITMASK_SHIFT] shr (code and BITMASK_INDEX_MASK)) and BITMASK_UNIT == 0L
+        code in SPACE_INT..<ASCII_LIMIT && code != QUOTE_INT && code != BACKSLASH_INT
 
     /**
      * True when [code] can be emitted verbatim inside a JSON string on the char channel.
      * Code units `>= ASCII_LIMIT` never need escaping there (unlike the byte writers, which
-     * must UTF-8 encode them) — below that, [ESCAPE_MASKS] rejects controls, `"`, and `\`.
+     * must UTF-8 encode them) — below that, controls, `"` and `\` are rejected.
      */
     inline fun isSafeUnescapedChar(code: Int): Boolean =
-        code >= ASCII_LIMIT ||
-                (ESCAPE_MASKS[code shr BITMASK_SHIFT] shr (code and BITMASK_INDEX_MASK)) and BITMASK_UNIT == 0L
+        code >= SPACE_INT && code != QUOTE_INT && code != BACKSLASH_INT
 
     /**
      * True when a single [char] value can be written between quotes as is: no escape needed and

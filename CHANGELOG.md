@@ -12,6 +12,10 @@
 - **A subclass declared before its sealed parent keeps its own serializer.** The parent took its place in the generated registry, so `Ghost.deserialize<Car>` could return another subclass of `Vehicle` (`ClassCastException`), or refuse JSON without the discriminator and any YAML, depending on the order of the declarations.
 - **A subclass that names its sealed parent through a `typealias` writes its discriminator.** It was left out, so Ghost could not read that JSON back as the parent.
 
+### Performance
+- **Text with escapes or non-ASCII characters is written faster to bytes.** The in-memory byte writer copies it to a reused char buffer in blocks of 256 instead of reading the `String` one character at a time. `benchmarkTwitter`: Encode (Bytes) 313 → 274 µs (−12%) and Encode (Streaming) 318 → 276 µs (−13%), same allocation. Text that is mostly non-ASCII takes about 10% less; short text that mixes letters and escapes every few characters takes 3% to 6% longer.
+- **Plain ASCII text is written to bytes as one block on JVM and Android**, instead of one character at a time. `benchmarkTwitter`, on top of the change above: Encode (Bytes) 271 → 229 µs (−15%) and Encode (Streaming) 281 → 240 µs (−15%), same allocation. A list of 70-character strings without escapes takes about half the time. Measured on the JVM only; iOS and Wasm keep the loop they had.
+
 ## [1.3.6] - 2026-12-29
 
 Fixes for wrong data in `RawJson` and in serializers that call Ghost themselves, several quadratic-time cases made linear, and less memory for text, `Double` values and Spring MVC bodies. Update the Gradle plugin and the runtime together and compile the models again.

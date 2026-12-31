@@ -25,6 +25,7 @@ import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.UTF8_SHIFT_18
 import com.ghost.serialization.parser.common.constants.GhostJsonWriterConstants.UTF8_SHIFT_6
 import com.ghost.serialization.writer.common.GhostJsonEscapeHelpers
+import com.ghost.serialization.writer.strings.copyRangeToCharArray
 import okio.ByteString
 import com.ghost.serialization.parser.common.constants.GhostJsonErrorMessages as EM
 import com.ghost.serialization.parser.common.constants.GhostJsonTokens as TOK
@@ -61,6 +62,8 @@ class FlatByteArrayWriter(
 
     var size: Int = 0
         private set
+
+    private var charScratch: CharArray? = null
 
     /**
      * Grows [array] until at least `extraBytes` more bytes can fit past
@@ -178,20 +181,12 @@ class FlatByteArrayWriter(
         val backingArray = array
         var writeIndex = size
         backingArray[writeIndex++] = TOK.QUOTE_INT.toByte()
-        var charIndex = 0
-        // Unrolled x4 for instruction-level parallelism
-        while (charIndex + 3 < length) {
-            backingArray[writeIndex] = text[charIndex].code.toByte()
-            backingArray[writeIndex + 1] = text[charIndex + 1].code.toByte()
-            backingArray[writeIndex + 2] = text[charIndex + 2].code.toByte()
-            backingArray[writeIndex + 3] = text[charIndex + 3].code.toByte()
-            writeIndex += 4
-            charIndex += 4
-        }
-        while (charIndex < length) {
-            backingArray[writeIndex++] = text[charIndex].code.toByte()
-            charIndex++
-        }
+        text.copyAsciiToByteArray(
+            dest = backingArray,
+            destOffset = writeIndex,
+            length = length
+        )
+        writeIndex += length
         backingArray[writeIndex++] = TOK.QUOTE_INT.toByte()
         size = writeIndex
     }
@@ -213,66 +208,30 @@ class FlatByteArrayWriter(
     ) {
         val length = text.length
         ensureCapacity(extraBytes = plainPrefixLength + WR.STRING_QUOTE_PAIR_BYTES)
-        var backingArray = array
         var writeIndex = size
-        backingArray[writeIndex++] = TOK.QUOTE_BYTE
+        val prefixArray = array
+        prefixArray[writeIndex++] = TOK.QUOTE_BYTE
 
-        var charIndex = 0
-        while (charIndex < plainPrefixLength) {
-            backingArray[writeIndex++] = text[charIndex++].code.toByte()
+        var textIndex = 0
+        while (textIndex < plainPrefixLength) {
+            prefixArray[writeIndex++] = text[textIndex++].code.toByte()
         }
-
-        while (charIndex < length) {
-            val chunkEnd = minOf(charIndex + WR.ESCAPE_CHUNK_CHARS, length)
-            size = writeIndex
-            ensureCapacity(
-                extraBytes = (chunkEnd - charIndex) * TOK.UNICODE_ESCAPE_LENGTH + WR.STRING_QUOTE_PAIR_BYTES
-            )
-            backingArray = array
-            while (charIndex < chunkEnd) {
-                val charCode = text[charIndex].code
-                when {
-                    GhostJsonEscapeHelpers.isPlainAsciiSafe(code = charCode) -> {
-                        backingArray[writeIndex++] = charCode.toByte()
-                    }
-
-                    charCode < UTF8_1BYTE_LIMIT -> {
-                        writeIndex = putAsciiEscape(
-                            target = backingArray,
-                            index = writeIndex,
-                            charCode = charCode
-                        )
-                    }
-
-                    charCode !in HIGH_SURROGATE_START..LOW_SURROGATE_END -> {
-                        writeIndex = putBmpCodeUnit(
-                            target = backingArray,
-                            index = writeIndex,
-                            charCode = charCode
-                        )
-                    }
-
-                    isSurrogatePairAt(text = text, index = charIndex) -> {
-                        writeIndex = putSurrogatePair(
-                            target = backingArray,
-                            index = writeIndex,
-                            highSurrogate = charCode,
-                            lowSurrogate = text[++charIndex].code
-                        )
-                    }
-
-                    else -> {
-                        writeIndex = putReplacementChar(
-                            target = backingArray,
-                            index = writeIndex
-                        )
-                    }
-                }
-                charIndex++
-            }
-        }
-        backingArray[writeIndex++] = TOK.QUOTE_BYTE
         size = writeIndex
+
+        val chars = acquireCharScratch()
+        while (textIndex < length) {
+            val chunkLength = copyChunk(
+                text = text,
+                start = textIndex,
+                chars = chars
+            )
+            writeEscapedChunk(
+                chars = chars,
+                length = chunkLength
+            )
+            textIndex += chunkLength
+        }
+        array[size++] = TOK.QUOTE_BYTE
     }
 
     override fun writeUtf8(text: String) {
@@ -368,12 +327,39 @@ class FlatByteArrayWriter(
         size = writeIndex
     }
 
-    private fun isSurrogatePairAt(
+    private fun acquireCharScratch(): CharArray {
+        val current = charScratch
+        if (current != null) return current
+        val created = CharArray(WR.ESCAPE_CHUNK_CHARS)
+        charScratch = created
+        return created
+    }
+
+    /** Copies the next chunk of [text] into [chars], never ending it between the halves of a surrogate pair. */
+    private fun copyChunk(
         text: String,
-        index: Int
-    ): Boolean = text[index].isHighSurrogate() &&
-        index + 1 < text.length &&
-        text[index + 1].isLowSurrogate()
+        start: Int,
+        chars: CharArray
+    ): Int {
+        val remaining = text.length - start
+        val chunkLength = minOf(remaining, chars.size)
+        text.copyRangeToCharArray(
+            dest = chars,
+            destOffset = 0,
+            startIndex = start,
+            endIndex = start + chunkLength
+        )
+        val mayCutSurrogatePair = chunkLength < remaining && chars[chunkLength - 1].isHighSurrogate()
+        return if (mayCutSurrogatePair) chunkLength - 1 else chunkLength
+    }
+
+    private fun isSurrogatePairAt(
+        chars: CharArray,
+        index: Int,
+        length: Int
+    ): Boolean = chars[index].isHighSurrogate() &&
+        index + 1 < length &&
+        chars[index + 1].isLowSurrogate()
 
     private fun putAsciiEscape(
         target: ByteArray,
@@ -438,6 +424,75 @@ class FlatByteArrayWriter(
         target[writeIndex++] = (UTF8_CONT_PREFIX or ((codePoint shr UTF8_SHIFT_6) and UTF8_CONT_MASK)).toByte()
         target[writeIndex++] = (UTF8_CONT_PREFIX or (codePoint and UTF8_CONT_MASK)).toByte()
         return writeIndex
+    }
+
+    /**
+     * Writes the plain ASCII run at the start first, so that text without escapes only reserves
+     * its own length, and leaves room for the closing quote.
+     */
+    private fun writeEscapedChunk(
+        chars: CharArray,
+        length: Int
+    ) {
+        ensureCapacity(extraBytes = length + WR.STRING_QUOTE_PAIR_BYTES)
+        var backingArray = array
+        var writeIndex = size
+        var charIndex = 0
+        while (charIndex < length) {
+            val charCode = chars[charIndex].code
+            if (!GhostJsonEscapeHelpers.isPlainAsciiSafe(code = charCode)) break
+            backingArray[writeIndex++] = charCode.toByte()
+            charIndex++
+        }
+        size = writeIndex
+        if (charIndex == length) return
+
+        ensureCapacity(
+            extraBytes = (length - charIndex) * TOK.UNICODE_ESCAPE_LENGTH + WR.STRING_QUOTE_PAIR_BYTES
+        )
+        backingArray = array
+        while (charIndex < length) {
+            val charCode = chars[charIndex].code
+            when {
+                GhostJsonEscapeHelpers.isPlainAsciiSafe(code = charCode) -> {
+                    backingArray[writeIndex++] = charCode.toByte()
+                }
+
+                charCode < UTF8_1BYTE_LIMIT -> {
+                    writeIndex = putAsciiEscape(
+                        target = backingArray,
+                        index = writeIndex,
+                        charCode = charCode
+                    )
+                }
+
+                charCode !in HIGH_SURROGATE_START..LOW_SURROGATE_END -> {
+                    writeIndex = putBmpCodeUnit(
+                        target = backingArray,
+                        index = writeIndex,
+                        charCode = charCode
+                    )
+                }
+
+                isSurrogatePairAt(chars = chars, index = charIndex, length = length) -> {
+                    writeIndex = putSurrogatePair(
+                        target = backingArray,
+                        index = writeIndex,
+                        highSurrogate = charCode,
+                        lowSurrogate = chars[++charIndex].code
+                    )
+                }
+
+                else -> {
+                    writeIndex = putReplacementChar(
+                        target = backingArray,
+                        index = writeIndex
+                    )
+                }
+            }
+            charIndex++
+        }
+        size = writeIndex
     }
 
     private fun writeBmpUtf8CodeUnit(codePoint: Int) {
