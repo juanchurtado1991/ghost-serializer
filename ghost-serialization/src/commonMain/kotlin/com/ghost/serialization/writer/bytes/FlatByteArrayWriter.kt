@@ -181,20 +181,12 @@ class FlatByteArrayWriter(
         val backingArray = array
         var writeIndex = size
         backingArray[writeIndex++] = TOK.QUOTE_INT.toByte()
-        var charIndex = 0
-        // Unrolled x4 for instruction-level parallelism
-        while (charIndex + 3 < length) {
-            backingArray[writeIndex] = text[charIndex].code.toByte()
-            backingArray[writeIndex + 1] = text[charIndex + 1].code.toByte()
-            backingArray[writeIndex + 2] = text[charIndex + 2].code.toByte()
-            backingArray[writeIndex + 3] = text[charIndex + 3].code.toByte()
-            writeIndex += 4
-            charIndex += 4
-        }
-        while (charIndex < length) {
-            backingArray[writeIndex++] = text[charIndex].code.toByte()
-            charIndex++
-        }
+        text.copyAsciiToByteArray(
+            dest = backingArray,
+            destOffset = writeIndex,
+            length = length
+        )
+        writeIndex += length
         backingArray[writeIndex++] = TOK.QUOTE_INT.toByte()
         size = writeIndex
     }
