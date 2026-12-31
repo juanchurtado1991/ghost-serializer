@@ -89,6 +89,34 @@ class StreamingGhostSource(val okioSource: BufferedSource) : AbstractGhostSource
         return getSlow(index = index)
     }
 
+    /** Whether [key] and its closing quote are at [start]. */
+    internal fun isQuotedKeyAt(
+        start: Int,
+        key: ByteArray
+    ): Boolean {
+        val keyEnd = start + key.size
+        val isInWindow = start >= bufferStart && keyEnd < bufferEnd
+        if (!isInWindow) return isQuotedKeyAtSlow(start = start, key = key)
+
+        val data = bufferBytes
+        val dataStart = start - bufferStart
+        val isClosed = data[dataStart + key.size] == TOK.QUOTE_BYTE
+        if (!isClosed) return false
+
+        var offset = 0
+        while (offset + SCN.LONG_BYTES <= key.size) {
+            val isSameWord = ghostReadLong8(data = data, index = dataStart + offset) ==
+                ghostReadLong8(data = key, index = offset)
+            if (!isSameWord) return false
+            offset += SCN.LONG_BYTES
+        }
+        while (offset < key.size) {
+            if (data[dataStart + offset] != key[offset]) return false
+            offset++
+        }
+        return true
+    }
+
     fun pin(absoluteIndex: Int) {
         if (pinCount == pinStack.size) {
             pinStack = pinStack.copyOf(pinStack.size * 2)
@@ -171,6 +199,17 @@ class StreamingGhostSource(val okioSource: BufferedSource) : AbstractGhostSource
         bufferEnd = windowStart + toCopy.toInt()
 
         return bufferBytes[index - bufferStart].toInt() and TOK.BYTE_MASK
+    }
+
+    private fun isQuotedKeyAtSlow(
+        start: Int,
+        key: ByteArray
+    ): Boolean {
+        if (byteOrEof(index = start + key.size) != TOK.QUOTE_INT) return false
+        for (offset in key.indices) {
+            if (get(index = start + offset) != (key[offset].toInt() and TOK.BYTE_MASK)) return false
+        }
+        return true
     }
 
     override fun contentEquals(start: Int, expected: ByteString): Boolean {
